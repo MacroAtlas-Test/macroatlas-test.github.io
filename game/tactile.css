@@ -74,3 +74,7 @@
 #mv:not(:has(.scr-monde)) .mv-gestes,#mv.cine-on .mv-gestes,#mv:has(.ci) .mv-gestes,#mv:has(.tk) .mv-gestes,#mv:has(.mv-modal) .mv-gestes{display:none}
 @media (max-height:760px) and (orientation:portrait){.titre-t{display:none}.logo .med{width:8em}.ti-1{display:flex;flex-wrap:wrap;gap:0 .6em}}
 @media (max-width:1000px) and (min-width:821px){.rg .seg:has(button:nth-child(4)){display:grid;grid-template-columns:1fr 1fr;justify-self:stretch;border-radius:1.4em}#mv .rg .seg:has(button:nth-child(4)) button{min-height:2.5em;padding:.2em .5em}}
+.sans3d{position:absolute;z-index:6;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);display:flex;align-items:center;gap:1em;width:min(44em,calc(100% - 24px));box-sizing:border-box;padding:.7em 1em;border:1px solid rgba(222,192,128,.7);border-radius:14px;background:rgba(14,23,48,.95);color:#fff;pointer-events:auto}.sans3d p{margin:0;flex:1;font-size:.95em;line-height:1.4}
+#mv .mv-perte p{max-width:26em;margin:.5em auto 1em;line-height:1.45}
+.ci-2d .ci-v mv-visage{width:min(46vh,340px);border-radius:50%;background:radial-gradient(circle at 42% 30%,#fdf8ec,#cfdcf0)}
+@media (max-height:520px) and (orientation:landscape){.ci-2d .ci-v{inset:6vh 0 38vh}.ci-2d .ci-v mv-visage{width:52vh}.cr-2d{left:0;right:52vw;top:4vh;bottom:16vh}.cr-2d svg,.cr-2d img{height:72vh}}
