@@ -22,6 +22,11 @@
 @keyframes g-marche{0%,100%{transform:none}40%,70%{transform:translateY(-26px)}}@keyframes g-vue{0%,100%{transform:translateX(-32px)}50%{transform:translateX(32px)}}
 #mv .mv-gestes button{grid-column:1/-1;justify-self:center;margin:.5em 0 0}.mv-gestes p{grid-column:1/-1;margin:.7em 0 0;font-size:.96em;color:var(--clair)}.mv-reduce .mv-gestes i::after{animation:none}
 
+/* ---------- téléphones : tout suit la taille de l’écran, rien ne défile ---------- */
+.mv-pages{position:absolute;z-index:57;display:grid;justify-items:center;gap:4px;transform:translateY(-50%);pointer-events:none}.mv-pages[hidden]{display:none}.mv-pages span{padding:.1em .5em;border-radius:99px;background:rgba(14,23,48,.82);color:#fff;font:600 11px/1.5 var(--texte)}
+#mv .mv-pages button{pointer-events:auto;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid rgba(222,192,128,.8);border-radius:50%;background:rgba(14,23,48,.88);color:#f6e4b3;box-shadow:0 4px 14px rgba(4,8,22,.4)}#mv .mv-pages button:disabled{opacity:.28}.mv-pages svg{width:20px;height:20px}
+@media (pointer:coarse) and (max-height:619px),(pointer:coarse) and (max-width:619px){#mv{font-size:calc(var(--mv-fs,1)*clamp(12.5px,3.9vmin,16px))}.mv-modal{width:100%}.mv-modal,.ms-grid,.ms-main,.ms-side,.cr-l,.ca-l,.ca-m,.cm-l,.cm-d,#mv-scr{scrollbar-width:none}.mv-modal::-webkit-scrollbar,.ms-grid::-webkit-scrollbar,.ms-main::-webkit-scrollbar,.cr-l::-webkit-scrollbar,.ca-l::-webkit-scrollbar,.ca-m::-webkit-scrollbar,.cm-d::-webkit-scrollbar,#mv-scr::-webkit-scrollbar{display:none}}
+@media (pointer:coarse) and (max-height:619px),(pointer:coarse) and (max-width:619px){#mv .long:not(.cm-l,.ca-l){padding-right:50px!important}#mv .ca-l.long,#mv .cm-l.long{padding-right:44px!important}.rg small{display:none}.cm-r span small{display:none}#mv .cm-r{min-height:0;padding-block:.16em}.rg{min-height:2.5em}.rgl{margin-bottom:.8em}}
 /* ---------- téléphone couché ---------- */
 @media (max-height:520px) and (orientation:landscape){
   #mv{--bord-g:max(10px,env(safe-area-inset-left));--bord-d:max(10px,env(safe-area-inset-right))}
@@ -43,10 +48,20 @@
   .q[class*="k-"]>.q-t{position:sticky;top:0}.a-bulle .ms-grid{padding-top:0!important}.a-bulle .ms-main>.q{padding-top:0!important}
   /* annonces : petites, en haut, hors du texte à lire */
   #mv-pops{top:3.3em;right:calc(var(--bord-d) + 6px);font-size:.86em;gap:5px}#mv-toast{bottom:calc(4.6em + env(safe-area-inset-bottom));font-size:.92em}
+  /* pause et réglages : menu à gauche, réglages sur deux colonnes */
+  .mv-modal .pa{grid-template-columns:10.5em minmax(0,1fr);gap:0 1.3em}.pa .pa-n{position:static;grid-template-columns:1fr;gap:0}.pa .pa-n .mv-btn{grid-column:auto;order:0;margin-bottom:.3em}#mv .pa .pa-l{min-height:2.35em;padding-block:.1em}.pa .pa-r{columns:2;column-gap:1.5em}.pa .rgl{margin-bottom:.5em}.pa .rgl legend{padding-bottom:.2em;font-size:1.05em}.pa .rg,#mv .pa .rg.mv-check{break-inside:avoid;grid-template-columns:minmax(0,1fr) auto;gap:.1em .8em;min-height:2.4em;padding:.05em 0}.pa .rg:has(.seg){grid-template-columns:1fr}.pa .rg .seg,.pa .rg .seg:has(button:nth-child(4)){display:flex;justify-self:stretch;margin:0 0 .25em;border-radius:99px}#mv .pa .rg .seg button{flex:1 1 auto;min-height:2.5em;padding:.1em .5em;font-size:.88em}.pa .rg-c{gap:.6em}.pa .rg:has(input[type=range]){grid-template-columns:minmax(0,1fr) 11.5em}.pa .rg input[type=range]{width:auto;flex:1;min-width:0}.pa .rg output{min-width:3em}
+  .cm-r>i{width:1.7em;height:1.7em}.cm-l li:not(:last-child)::before{left:1.25em}
+  /* missions : deux colonnes */
+  .ml{columns:2;column-gap:1.6em}.ml details{break-inside:avoid}
+  /* personnage : rubriques côte à côte */
+  .cr-l{padding:.4em .3em}.cr-s{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:0 .7em;align-items:center;margin-bottom:.45em}#mv .cr-s h3{margin:0;font-size:.95em;line-height:1.15}.cr-s:not(:has(h3)){display:block}.cr-v{gap:.3em;grid-template-columns:repeat(auto-fill,minmax(3.7em,1fr))}.cr-s[data-s=sex] .cr-v,.cr-s[data-s=body] .cr-v{grid-template-columns:repeat(4,minmax(0,1fr))}.cr-c{gap:.35em}#mv .pas{width:2.2em;height:2.2em}#mv .cr-o button{padding-block:.3em .5em}#mv .cr-p footer .mv-btn{min-height:2.9em}.cr-p footer{padding-top:.3em}
+  .ms-side.papier{border-width:9px!important}.ms-side summary{min-height:1.1em!important;font-size:.92em}
+  .ca{grid-template-columns:minmax(0,39fr) minmax(0,61fr)}.ca .fait span,.ca .et span{display:none}.ca aside .ca-q{font-size:.92em}#mv .papier .ca-q input{min-height:1.9em;padding:.1em 0 .2em}.ca .ca-t{min-height:0}#mv .ca .ca-t button{min-height:2.3em}#mv .ca .ca-c button{width:1.75em;height:2em}.ca .ca-c button::before{width:1.25em;height:1.25em;margin:-.62em 0 0 -.62em}.ca aside{gap:.3em}#mv .ca .ca-i{min-height:2.3em;padding-block:.2em}
   /* carte, carnet */
   .cm{inset:3.2em var(--bord-d) 8px var(--bord-g)}.cm-l{overflow:auto;overscroll-behavior:contain}.cm-d .aff{height:3.6em}.ca{inset:3.2em var(--bord-d) 8px var(--bord-g)}
 }
 @media (max-height:520px) and (max-width:780px) and (orientation:landscape){.titre{padding:8px 5vw 6px max(6.2vw,28px)}.titre::before{background:linear-gradient(90deg,rgba(9,15,36,.9),rgba(9,15,36,.78) 34%,rgba(9,15,36,.3) 62%,rgba(9,15,36,0) 82%)}.titre-t{display:none}.titre-m{width:min(24em,56vw)}.titre-f{position:absolute!important;margin:0}.ti-2{display:flex;flex-wrap:wrap}#mv .ms-b .ms-cours span{display:none}#mv .ms-b .ms-cours{width:42px;padding:0;justify-content:center}.ms-blocs li:not(:first-child)::before{width:.7em}#mv .q>footer .mv-btn.primary{flex:0 1 auto;min-width:9em}.q>footer .sp{display:block;flex:1}.cm-l{width:15.5em}#mv .cr-t0 h1{display:none}.cr-h{left:12px;right:auto;bottom:10px;flex-direction:row;gap:.4em;max-width:46vw}}
+@media (max-height:520px) and (min-width:700px) and (orientation:landscape){.mv-modal .pa{grid-template-columns:8.6em minmax(0,1fr);gap:0 1em}.mv-modal:has(.pa){width:min(100%,960px)}.pa .pa-r{columns:3;column-gap:1.1em}.pa .rg:has(input[type=range]){grid-template-columns:1fr}.pa .rg:has(input[type=range])>span:first-child{margin-bottom:-.35em}#mv .pa .rg .seg button{padding:.1em .35em;font-size:.78em;min-width:min-content}}
 /* ---------- téléphone debout ---------- */
 @media (max-width:820px) and (orientation:portrait){
   .mv-doigt .mv-prompt{max-width:min(17em,70vw)}.mv-doigt .mv-zone:not([hidden]){width:54%;height:56%}
