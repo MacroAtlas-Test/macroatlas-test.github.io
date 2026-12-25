@@ -1,0 +1,21 @@
+{
+  "id": "jeu.html",
+  "name": "Le Pouls des Nations",
+  "short_name": "Le Pouls",
+  "description": "Le jeu de rôle du cours de macroéconomie : dix villes, une enquête, et tout le programme.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "jeu.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#0e1730",
+  "theme_color": "#0e1730",
+  "categories": ["education", "games"],
+  "icons": [
+    { "src": "game/ui/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "game/ui/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "game/ui/icone-masque.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

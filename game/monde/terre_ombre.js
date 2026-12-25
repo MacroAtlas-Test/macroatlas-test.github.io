@@ -1,0 +1,20 @@
+/* LE POULS DES NATIONS · terre : ombre lointaine du relief. Les cascades de « rendu » s’arrêtent à ~500 m ; ici, un balayage de toute l’île (grille de 7 m)
+   donne pour chaque point l’altitude sous laquelle le soleil est caché par une montagne. Recalculé par tranches (< 1 ms par image) quand le soleil tourne.
+   MVT.ombre = { tex, maj(direction) } ; MVR.u.ombreRelief = la même texture (R16F : altitude de l’ombre + 200, en mètres), lue par tous les
+   matériaux éclairés dans rendu.js : mvRelief(P) → 0…1 (bloc mv_ombre). */
+(() => {
+  'use strict';
+  const W = window.MVW, T = window.THREE, MVT = window.MVT, { N, HALF } = W.T, M = 512, PAS = 2 * HALF / (M - 1), DEC = 200, q = window.MVR ? MVR.q : 0;
+  const vide = new T.DataTexture(new Uint16Array([0]), 1, 1, T.RedFormat, T.HalfFloatType); vide.needsUpdate = true; const u = window.MVR ? MVR.u.ombreRelief : { value: null }; u.value = vide;
+  if (q < 1) { MVT.ombre = { maj() { } }; return; }
+  let H = null, S = null, tex = null, sortie = null; const f32 = new Float32Array(1), u32 = new Uint32Array(f32.buffer), dir = new T.Vector3(), fait = new T.Vector3(); let rang = -1, ax = 0, sens = 1, dec = 0, chute = 0, premier = true;
+  /* tout se fait par tranches de rangées : hauteurs réduites (une fois), balayage, puis conversion en demi-flottants */
+  let prep = 0, conv = -1; const prepare = nb => { const Q = W.HQ, k = 1 / 80; if (!H) { H = new Float32Array(M * M); S = new Float32Array(M * M); sortie = new Uint16Array(M * M); tex = new T.DataTexture(sortie, M, M, T.RedFormat, T.HalfFloatType); tex.minFilter = tex.magFilter = T.LinearFilter; tex.generateMipmaps = false; tex.unpackAlignment = 2; tex.name = 'ombre du relief'; } const fin = Math.min(M, prep + nb); for (let j = prep; j < fin; j++) for (let i = 0; i < M; i++) { const a = Math.min(N - 2, Math.max(1, Math.round(i * PAS / 2))), b = Math.min(N - 2, Math.max(1, Math.round(j * PAS / 2))) * N + a; H[j * M + i] = (Q[b] * 2 + Q[b - 1] + Q[b + 1] + Q[b - N] + Q[b + N]) / 6 * k - 140; } prep = fin; return prep >= M; };
+  /* une rangée perpendiculaire à l’axe principal : dépend seulement de la rangée voisine, côté soleil */
+  const range = r => { const av = r - sens /* voisin côté soleil */, dep = av >= 0 && av < M; for (let k = 0; k < M; k++) { const o = ax ? r * M + k : k * M + r; let v = -150; if (dep) { let p = k + dec; p = p < 0 ? 0 : p > M - 1.001 ? M - 1.001 : p; const i = p | 0, t = p - i, a = ax ? av * M + i : i * M + av, b = ax ? a + 1 : a + M; const ha = H[a] > S[a] ? H[a] : S[a], hb = H[b] > S[b] ? H[b] : S[b]; v = ha + (hb - ha) * t - chute; } S[o] = v; } };
+  const convertis = nb => { const fin = Math.min(M, conv + nb); for (let i = conv * M; i < fin * M; i++) { f32[0] = S[i] + DEC; sortie[i] = (u32[0] >>> 13) - 0x1C000; } conv = fin; if (conv < M) return; conv = -1; rang = -1; tex.needsUpdate = true; u.value = tex; vite = false; };
+  /* « vite » : premier calcul, ou grand changement d’heure ou de lieu (une demi-douzaine d’images au lieu d’une vingtaine) */
+  let vite = true; MVT.ombre = { get tex() { return tex; }, get pret() { return u.value === tex; }, maj(d) { if (!W.HQ || !d) return; const nb = window.__run ? M : vite ? 104 : 40; /* bancs d’essai : tout de suite */ if (window.__run && !this.boucle) { this.boucle = 1; for (let i = 0; i < 4; i++) this.maj(d); this.boucle = 0; return; } if (prep < M) { prepare(nb); return; } if (conv >= 0) { convertis(nb * 2); return; }
+      if (rang < 0) { if (d.y <= 0.01) return; const c = premier ? 0 : fait.dot(d); if (!premier && c > 0.99998) return; vite = premier || c < 0.985; premier = false; dir.copy(d).normalize(); fait.copy(dir); const hx = Math.max(1e-4, Math.hypot(dir.x, dir.z)), tan = dir.y / hx; ax = Math.abs(dir.z) > Math.abs(dir.x) ? 1 : 0; const p = ax ? dir.z : dir.x, l = ax ? dir.x : dir.z; sens = p > 0 ? -1 : 1; dec = Math.abs(p) < 1e-5 ? 0 : l / Math.abs(p); chute = tan * PAS * Math.sqrt(1 + dec * dec); rang = 0; }
+      for (let n = 0; n < nb && rang < M; n++, rang++) range(sens > 0 ? rang : M - 1 - rang); if (rang >= M) conv = 0; } };
+})();

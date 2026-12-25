@@ -1,0 +1,60 @@
+/* LE POULS DES NATIONS · branchement : les personnages anime dans le jeu.
+   MVBranche.cree(look, options) → un personnage complet derrière l'interface que tout le jeu connaît (celle de MVAvatar.build3D) :
+     MVCorps (corps, vêtements) + MVTetes (tête) + MVMouv (mouvements, voix, gestes) ; rend null si rien ne va à ce look (l'ancien modèle sert alors de repli).
+   Règles : un personnage n'est montré que complet (corps, vêtements, tête, textures, programmes, première pose) ; av.pret (promesse) et av.la() le disent. jeu.html?anime=0 garde les anciens (essais).
+   MVBranche.portrait(look, humeur) → adresse d'image, ou promesse · MVBranche.precharge(looks) → promesse · MVBranche.moteur = moteur d'affichage du monde (posé par moteur.js) */
+(() => {
+  'use strict';
+  const B = window.MVBranche = { moteur: null, nombre: 0 }; const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
+  let coupe = false; try { coupe = /[?&]anime=0/.test(location.search); } catch (e) { }
+  B.actif = () => !coupe && !!(window.THREE && window.MVCorps && window.MVTetes && window.MVMouv && MVMouv.anime && window.MVGarde && window.MVAnime && window.MVA);
+
+  /* ================= la file des envois : quelqu'un la vide-t-il ? (menus sans monde : personne) ================= */
+  /* attend une promesse ; si personne ne vide la file depuis 120 ms, nous le faisons, une seule boucle pour tous (aucun moteur d'affichage n'est donné : les textures partent au premier dessin) */
+  let attente = 0, enMarche = false, mien = -1; const tourne = () => { if (!attente) { enMarche = false; return; } const v = MVDecoupe.vidage(); if (v === mien || performance.now() - v > 120) { MVA.envoie(null, 5); mien = MVDecoupe.vidage(); } setTimeout(tourne, 14); };
+  const patiente = async p => { attente++; if (!enMarche) { enMarche = true; setTimeout(tourne, 14); } try { return await p; } finally { attente--; } };
+  B.patiente = patiente;
+
+  /* ================= look complet : options du jeu + garde-robe ================= */
+  const estSora = l => { const S = window.MV && MV.SORA; if (!S) return false; for (const k in S) if (k !== 'id' && l[k] !== undefined && l[k] !== S[k]) return false; return l.outfit === S.outfit && l.hair === S.hair; };
+  B.look = (look, opts = {}) => { MVGarde.marque(); /* le joueur est parti de Sora puis s’est changé : ce n’est plus « sa » tenue (bottes, sacoche et masques cousus pour elle seule) */ if (look.id === 'sora' && !estSora(look)) look = Object.assign({}, look, { id: undefined }); if (!look.id && estSora(look)) look = Object.assign({ id: 'sora' }, look); const N = MVAvatar.normalize(look, opts.sex), L = MVGarde.habille(Object.assign(N, { id: look.id, vraie: look.height })); /* sans nom, c'est le joueur qui se compose un personnage : une étudiante ou un étudiant adulte, toujours le même visage */ if (!L.id) { L.id = undefined; L.joueur = 1; L.adulte = true; L.graine = 'joueur'; if (L.sex === 'f') L.visageDe = 'sora'; if (L.top === 'jacket' && !L.plus && (!L.back || L.back === 'none')) L.plus = ['attirail']; /* pas de sacoche sous une cape ou un sac à dos : sa sangle les traverserait */ } return L; };
+
+  /* ================= le personnage ================= */
+  const U3 = () => window.THREE;
+  /* création en deux images, pour la foule : prepare() fait le squelette et la tête, build3D(look, { prep }) y ajoute le mouvement à l'image suivante. Sans prep, tout se fait d'un coup, comme avant */
+  const SL = [8.5, 24], kqDe = () => window.MVR && MVR.q < 3 ? 0.72 : 1;
+  B.prepare = (look0, opts = {}) => { const L = B.look(look0, opts); MVCorps.moteur = B.moteur; if (!MVCorps.habille(L)) return null; const kq = kqDe(), d0 = opts.d || 0, n0 = opts.niveau !== undefined ? opts.niveau : d0 > SL[1] * kq ? 2 : d0 > SL[0] * kq ? 1 : 0, c = MVCorps.cree(L, { outline: opts.outline !== false, moteur: opts.moteur, niveau: n0, scale: opts.scale, ombre: opts.ombre }); if (!c) return null; c.montre(false); let pris = false; return { L, c, n0, prends() { pris = true; }, dispose() { if (!pris) c.dispose(); pris = true; } }; };
+  B.cree = (look0, opts = {}) => {
+    const T = U3(), P0 = opts.prep || B.prepare(look0, opts); if (!P0) return null; P0.prends(); const { L, c, n0 } = P0, kq = kqDe(), d0 = opts.d || 0;
+    const av = MVMouv.anime(c, L, opts), g = c.group, ech = g.scale.y || 1; let etat = 0 /* 1 mort, 2 montré */, vieux = null, niv = n0, dV = 0, reste = Math.random() * 0.03; B.nombre++;
+    /* tête : du menton au sommet des cheveux ; boîte à l'échelle 1 × look.height, comme avant */
+    const H = L.height || 1, kt = c.kTete || 1, cen = c.gabarit && c.gabarit.tete ? c.gabarit.tete.centre : [0, 1.6, 0.016], ep = c.tete && c.tete.gabarit ? c.tete.gabarit.cheveux || 0.02 : 0.02, r = 0.128 * kt;
+    const boite = new T.Box3(new T.Vector3(-0.115 * kt, cen[1] - r, -0.12 * kt).multiplyScalar(ech / H), new T.Vector3(0.115 * kt, cen[1] + r + ep + 0.01, 0.13 * kt).multiplyScalar(ech / H));
+    const M = c.tete && c.tete.mesure || { r: 0.125, dy: 0.08 }, tenir = { update: av.update, lod: av.lod, talk: av.talk, setMood: av.setMood, gesture: av.gesture, hold: av.hold, base: av.base, hush: av.hush };
+    Object.assign(av, { corps: c, tete: c.tete, vraiLook: L, look: MVAvatar.normalize(look0, opts.sex), headBox: boite, height: c.taille * 1.14, mesure: { r: M.r * kt * ech, dy: M.dy * kt * ech, haut: c.taille }, anime: 1,
+      la: () => etat === 2,
+      /* au loin la pose est refaite moins souvent (32, 22, 15 fois par seconde) ; le temps passé n'est pas perdu */ update(dt, v) { if (etat !== 2) return; reste += dt; if (reste < (dV > 45 ? 0.066 : dV > 28 ? 0.045 : dV > 16 ? 0.031 : 0)) return; const d = reste; reste = 0; tenir.update(Math.min(d, 0.25), v); if (vieux) vieux.update(d, v); },
+      /* distance à la caméra : détail des maillages, trait, finesse des mouvements */
+      lod(d) { dV = d; tenir.lod(d); const a = SL[0] * kq, b = SL[1] * kq, n = d < a * (niv === 0 ? 1.12 : 0.94) ? 0 : d < b * (niv <= 1 ? 1.1 : 0.94) ? 1 : 2; if (n !== niv) { niv = n; c.niveau(n); } c.contour(d < 40 * kq); if (vieux) vieux.lod(d); },
+      niveau(n) { niv = n; c.niveau(n); },
+      dispose() { if (etat === 1) return; etat = 1; B.nombre--; if (av.finMouv) av.finMouv(); if (vieux) vieux.dispose(); if (pk) { pk.geometry.dispose(); pk.material.dispose(); } c.dispose(); } });
+    /* zone de clic : fabriquée seulement si quelqu'un la demande */
+    let pk = null; Object.defineProperty(av, 'picker', { configurable: true, get() { if (!pk) { pk = new T.Mesh(new T.CylinderGeometry(0.42, 0.42, c.taille * 1.1 / ech, 8), new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false })); pk.position.y = c.taille * 0.55 / ech; g.add(pk); } return pk; } });
+    /* il manque une pièce (fichier abîmé) : l'ancien modèle prend sa place, dans le même groupe */
+    const repli = () => { try { vieux = MVAvatar.ancien3D(look0, opts); vieux.group.scale.multiplyScalar(1 / ech); g.add(vieux.group); c.montre(false); for (const n of ['talk', 'setMood', 'gesture', 'hold', 'base', 'hush']) { const f = av[n]; av[n] = (...a) => { try { vieux[n](...a); } catch (e) { } return f(...a); }; } } catch (e) { console.warn('repli', e.message); } };
+    av.pret = patiente(Promise.all([c.pret, MVMouv.paquet('base', 9).promesse])).then(async ([ok]) => { if (etat === 1) return false; if (!ok) repli(); else await programmes(av, opts.moteur); if (etat === 1) return false; /* première pose avant la première image */ etat = 2; if (dV) av.lod(dV); av.snap(); if (ok) c.montre(true); return true; });
+    return av;
+  };
+  /* programmes de la carte graphique : compilés avant la première image (sinon la tête, le trait ou le corps manqueraient un instant). Les mêmes servent ensuite à tout le monde. */
+  const VUS = new WeakMap(); const programmes = async (av, R0) => { const R = R0 || B.moteur; if (!R || !R.compile || !B.compile) return; const sc = (() => { let o = av.group; while (o.parent) o = o.parent; return o.isScene ? o : null; })(), cle = sc || B; let S = VUS.get(R); if (!S) VUS.set(R, S = new Set()); if (S.has(cle)) return; const L = []; av.group.traverse(o => { if (o.isSkinnedMesh) L.push(o); }); await patiente(new Promise(ok => { const t0 = performance.now(), f = () => { let n = 0; for (const o of L) { try { B.compile(R, o, sc); const P = R.properties.get(o.material), p = P && P.currentProgram; if (p && p.isReady && !p.isReady()) n++; } catch (e) { } } if (n && performance.now() - t0 < 6000) setTimeout(f, 30); else { if (sc) S.add(cle); ok(); } }; MVA.tache(f, 6); setTimeout(() => { if (performance.now() - t0 > 7000) ok(); }, 7100); })); };
+
+  /* ================= préchargement ================= */
+  B.precharge = async looks => { const L = [].concat(looks).filter(Boolean).map(l => B.look(l)).filter(l => MVCorps.habille(l)); MVCorps.moteur = B.moteur; await Promise.all([MVCorps.precharge(L), MVMouv.paquet('base', 9).promesse]); return true; };
+
+  /* ================= portraits : tête et épaules, fond transparent, regard vers nous ================= */
+  const COTE = 288, PC = new Map(); let at = null, queue = Promise.resolve();
+  const atelier = () => { /* la carte graphique a repris ce moteur (trop de moteurs ouverts, veille) : on en refait un */ if (at && at.R.getContext().isContextLost()) { MVCorps.oublie(at.R); try { at.R.dispose(); } catch (e) { } at = null; } if (at) return at; const T = U3(), cv = document.createElement('canvas'); cv.width = cv.height = COTE; const R = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, preserveDrawingBuffer: true }); R.setClearColor(0, 0); R.toneMapping = T.NoToneMapping; R.setSize(COTE, COTE, false); const sc = new T.Scene(); sc.add(new T.HemisphereLight(0xffffff, 0x99a4bb, 1.6)); const d = new T.DirectionalLight(0xfff4e4, 2); d.position.set(-1.4, 2.2, 3); sc.add(d); return at = { cv, R, sc, cam: new T.PerspectiveCamera(20, 1, 0.05, 20) }; };
+  /* lumière et trait propres à une photo : remis en place aussitôt après (le monde se sert des mêmes réglages) */
+  B.photo = (R, sc, cam, o = {}) => { const u = MVAnime.uniforms, l = u.uMvaL.value, l0 = l.clone(), x0 = u.uMvaR.value.x; l.set(...(o.lumiere || [-0.55, 0.62, 0.72])).normalize(); u.uMvaR.value.x = x0 * (o.trait || 1); try { R.render(sc, cam); } finally { l.copy(l0); u.uMvaR.value.x = x0; } };
+  B.portrait = (look, mood = 'neutral', opts = {}) => { const cle = JSON.stringify(look) + '|' + mood; if (PC.has(cle)) return PC.get(cle); const p = queue.then(async () => { const T = U3(); let A; try { A = atelier(); } catch (e) { return null; } const av = B.cree(look, Object.assign({ moteur: A.R, niveau: 0 }, opts)); if (!av) return null; try { A.sc.add(av.group); if (!await patiente(av.pret)) return null; const b = av.headBox, k = av.look.height || 1, h = (b.max.y - b.min.y) * k, yb = b.min.y * k - h * 0.62, yt = b.max.y * k + h * 0.10, yc = (yb + yt) / 2, z = (yt - yb) / 2 / Math.tan(10 * Math.PI / 180); A.cam.position.set(z * 0.10, yc + h * 0.16, z); A.cam.lookAt(0, yc, 0); av.setMood(mood); av.lookAt(A.cam.position); av.setPose(0.3); /* un bon instant : yeux ouverts, tête droite */ const w = av.tete, F = w ? ['AK_09_EyeBlinkLeft', 'AK_10_EyeBlinkRight', 'MV_RieurG', 'MV_RieurD'].map(n => w.formes.indexOf(n)).filter(i => i >= 0) : [], og = av.corps.os.LEye, od = av.corps.os.REye, pg = new T.Vector3(), pd = new T.Vector3(), bon = () => { if (F.some(i => w._w && w._w[i] > 0.22)) return false; og.getWorldPosition(pg); od.getWorldPosition(pd); return Math.abs(pg.y - pd.y) < 0.006 && Math.abs(pg.z - pd.z) < 0.022; }; for (let i = 0; i < 110; i++) { av.update(0.05, 0); if (i > 18 && bon()) break; } av.group.updateMatrixWorld(true); B.photo(A.R, A.sc, A.cam, { trait: 2.4 }); let u = A.cv.toDataURL('image/webp', 0.92); if (!/^data:image\/webp/.test(u)) u = A.cv.toDataURL('image/png'); return u; } finally { A.sc.remove(av.group); av.dispose(); } }).catch(e => { console.warn('portrait', e.message); return null; }).then(u => { if (u) PC.set(cle, u); else PC.delete(cle); return u; }); queue = p; PC.set(cle, p); return p; };
+})();

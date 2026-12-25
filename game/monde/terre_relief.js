@@ -1,0 +1,49 @@
+/* LE POULS DES NATIONS · terre : affichage du relief. Un seul carré de 16 × 16 mailles, instancié autour de la caméra par un arbre de carrés (2 m près de
+   nous, 4, 8 puis 16 m au loin). Les hauteurs sont lues dans le shader, dans la même grille que W.gridH : l’image et les pieds ont exactement la même
+   surface jusqu’à ~170 m. Entre deux niveaux les sommets glissent peu à peu (ni fissure ni saut). 1 appel pour l’image, 1 par passe d’ombre.
+   MVT.relief = { mesh, ombre, u (uniformes), maj(caméra) } ; MVT.haut (texture des hauteurs), MVT.norm (normales) servent aussi à l’eau et à l’herbe. */
+(() => {
+  'use strict';
+  const W = window.MVW, T = window.THREE, MVT = window.MVT, { N, STEP, HALF } = W.T, { clamp } = W.U, PI = Math.PI, RL = window.MVT_RELIEF;
+  const NIV = 4, PM = 16, K = 1 / RL.k, Y0 = RL.y0; /* 4 niveaux ; carré élémentaire : 16 mailles */
+  const PORTEE = q => q <= 1 ? [120, 290, 760] : q === 2 ? [180, 430, 1100] : q === 3 ? [260, 620, 1500] : [340, 800, 1900];
+  /* morceaux de shader communs : hauteur et normale du terrain (eau, herbe, arbres) */
+  MVT.GLSL = `uniform highp usampler2D uHaut;
+float mvH(ivec2 p){ p = clamp(p, ivec2(0), ivec2(${N - 1})); return float(texelFetch(uHaut, p, 0).r) * ${K} + (${Y0}.); }
+float mvSol(vec2 xz){ vec2 g = clamp((xz + ${HALF}.) / ${STEP}., vec2(0.), vec2(${N - 1}.001 - 1.002)); ivec2 i = ivec2(g); vec2 f = g - vec2(i); float b = mvH(i + ivec2(1, 0)), c = mvH(i + ivec2(0, 1)); if (f.x + f.y <= 1.) { float a = mvH(i); return a + (b - a) * f.x + (c - a) * f.y; } float d = mvH(i + ivec2(1, 1)); return d + (c - d) * (1. - f.x) + (b - d) * (1. - f.y); }
+`;
+  W.World.prototype.terrain = function* () {
+    const Q = W.HQ, grp = this.ter = new T.Group(); this.root.add(grp);
+    const haut = MVT.haut = new T.DataTexture(Q, N, N, T.RedIntegerFormat, T.UnsignedShortType); haut.internalFormat = 'R16UI'; haut.minFilter = haut.magFilter = T.NearestFilter; haut.generateMipmaps = false; haut.unpackAlignment = 2; haut.needsUpdate = true; yield 0.05;
+    /* normales (demi-flottants, avec réductions) */
+    const nm = new Uint16Array(N * N * 2), hf = T.DataUtils.toHalfFloat, k = K / (2 * STEP); const LUT = new Uint16Array(4001); for (let i = 0; i <= 4000; i++) LUT[i] = hf((i - 2000) / 2000);
+    for (let j = 0; j < N; j++) { const a = Math.max(0, j - 1) * N, b = Math.min(N - 1, j + 1) * N, o = j * N; for (let i = 0; i < N; i++) { const gx = (Q[o + (i < N - 1 ? i + 1 : i)] - Q[o + (i ? i - 1 : 0)]) * k, gz = (Q[b + i] - Q[a + i]) * k, l = 1 / Math.sqrt(gx * gx + gz * gz + 1); nm[(o + i) * 2] = LUT[(2000.5 - gx * l * 2000) | 0]; nm[(o + i) * 2 + 1] = LUT[(2000.5 - gz * l * 2000) | 0]; } if (j % 60 === 0) yield 0.05 + 0.5 * j / N; }
+    const norm = MVT.norm = new T.DataTexture(nm, N, N, T.RGFormat, T.HalfFloatType); norm.minFilter = T.LinearMipmapLinearFilter; norm.magFilter = T.LinearFilter; norm.generateMipmaps = true; norm.anisotropy = 4; norm.needsUpdate = true; yield 0.6;
+    /* bornes d’altitude par carré de 32 m, puis pyramide */
+    const M0 = (N - 1) / PM, BB = []; { const lo = new Float32Array(M0 * M0), hi = new Float32Array(M0 * M0); for (let v = 0; v < M0; v++) { for (let u = 0; u < M0; u++) { let a = 65535, b = 0; for (let j = 0; j <= PM; j += 1) { const o = (v * PM + j) * N + u * PM; for (let i = 0; i <= PM; i++) { const h = Q[o + i]; if (h < a) a = h; if (h > b) b = h; } } lo[v * M0 + u] = a * K + Y0; hi[v * M0 + u] = b * K + Y0; } if (v % 16 === 0) yield 0.6 + 0.3 * v / M0; } BB.push({ m: M0, lo, hi }); }
+    for (let l = 1; l <= NIV; l++) { const p = BB[l - 1], m = Math.ceil(p.m / 2), lo = new Float32Array(m * m).fill(1e9), hi = new Float32Array(m * m).fill(-1e9); for (let v = 0; v < p.m; v++) for (let u = 0; u < p.m; u++) { const q = (v >> 1) * m + (u >> 1), o = v * p.m + u; if (p.lo[o] < lo[q]) lo[q] = p.lo[o]; if (p.hi[o] > hi[q]) hi[q] = p.hi[o]; } BB.push({ m, lo, hi }); } MVT.bornes = BB;
+    /* maille élémentaire : diagonales dans le même sens que W.gridH */
+    const pos = new Uint8Array((PM + 1) * (PM + 1) * 3); for (let j = 0, o = 0; j <= PM; j++) for (let i = 0; i <= PM; i++, o += 3) { pos[o] = i; pos[o + 2] = j; } const ix = []; for (let j = 0; j < PM; j++) for (let i = 0; i < PM; i++) { const a = j * (PM + 1) + i; ix.push(a, a + PM + 1, a + 1, a + 1, a + PM + 1, a + PM + 2); }
+    const MAX = 1400, geo = n => { const g = new T.InstancedBufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setIndex(ix); const at = new T.InstancedBufferAttribute(new Float32Array(n * 3), 3); at.setUsage(T.DynamicDrawUsage); g.setAttribute('aBloc', at); g.instanceCount = 0; g.boundingSphere = new T.Sphere(new T.Vector3(), 1e6); return g; };
+    const q = window.MVR ? MVR.q : 3, R = PORTEE(q), u = { uHaut: { value: haut }, uNorm: { value: norm }, uOeil: { value: new T.Vector3() }, uPortee: { value: new T.Vector4(R[0], R[1], R[2], 1e7) } };
+    const SOMMET = MVT.GLSL + `attribute vec3 aBloc; uniform vec3 uOeil; uniform vec4 uPortee; varying vec3 vSol;
+void mvBloc(out vec3 P){ int e = int(aBloc.z + .5); ivec2 o = ivec2(aBloc.xy + .5), g = ivec2(position.xz + .5); ivec2 a = o + g * e, b = o + (g - (g & 1)) * e; float h = mvH(a); vec2 w = vec2(a) * ${STEP}. - ${HALF}.; float R = e == 1 ? uPortee.x : e == 2 ? uPortee.y : e == 4 ? uPortee.z : uPortee.w; float k = clamp((distance(uOeil, vec3(w.x, h, w.y)) - R * .66) / (R * .30), 0., 1.); P = mix(vec3(w.x, h, w.y), vec3(vec2(b) * ${STEP}. - ${HALF}., 0.).xzy + vec3(0., mvH(b), 0.), k); }
+`;
+    const mat = MVT.solMat ? MVT.solMat(u) : new T.MeshStandardMaterial({ color: '#7f9a55', roughness: 0.95 }); const avant = mat.onBeforeCompile;
+    mat.onBeforeCompile = (s, r) => { Object.assign(s.uniforms, u); s.vertexShader = SOMMET + s.vertexShader.replace('#include <beginnormal_vertex>', 'vec3 objectNormal = vec3(0., 1., 0.);').replace('#include <begin_vertex>', 'vec3 transformed; mvBloc(transformed); vSol = transformed;'); if (avant) avant(s, r); };
+    const gA = geo(MAX), gB = geo(700), me = new T.Mesh(gA, mat); me.receiveShadow = true; me.castShadow = false; me.frustumCulled = false; me.name = 'sol'; me.matrixAutoUpdate = false; grp.add(me);
+    /* les mêmes carrés, sans élagage par la caméra, pour les ombres seulement */
+    const dep = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }); dep.onBeforeCompile = s => { Object.assign(s.uniforms, u); s.vertexShader = SOMMET + s.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed; mvBloc(transformed);'); };
+    const om = new T.Mesh(gB, new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); om.customDepthMaterial = dep; om.castShadow = true; om.frustumCulled = false; om.matrixAutoUpdate = false; om.name = 'sol-ombre'; let nOmbre = 0; om.onBeforeRender = () => { gB.instanceCount = 0; }; om.onBeforeShadow = () => { gB.instanceCount = nOmbre; }; grp.add(om);
+    /* choix des carrés */
+    const fr = new T.Frustum(), m4 = new T.Matrix4(), box = new T.Box3(), a1 = gA.attributes.aBloc, a2 = gB.attributes.aBloc, cp = u.uOeil.value; let nA = 0, nB = 0, P2 = R.map(r => r * r);
+    const d2 = (l, i, j) => { const b = BB[l], S = 32 << l, x0 = -HALF + i * S, z0 = -HALF + j * S, o = j * b.m + i; const dx = cp.x < x0 ? x0 - cp.x : cp.x > x0 + S ? cp.x - x0 - S : 0, dz = cp.z < z0 ? z0 - cp.z : cp.z > z0 + S ? cp.z - z0 - S : 0, dy = cp.y < b.lo[o] ? b.lo[o] - cp.y : cp.y > b.hi[o] ? cp.y - b.hi[o] : 0; return dx * dx + dy * dy + dz * dz; };
+    const vis = (l, i, j) => { const b = BB[l], S = 32 << l, o = j * b.m + i; box.min.set(-HALF + i * S, b.lo[o] - 1, -HALF + j * S); box.max.set(-HALF + (i + 1) * S, b.hi[o] + 1, -HALF + (j + 1) * S); return fr.intersectsBox(box); };
+    const pose = (l, i, j, e) => { /* carré (l, i, j) : côté 32·2^l m, maille e·2 m */ const x = i * (PM << l), z = j * (PM << l); if (nA < MAX && vis(l, i, j)) { a1.array[nA * 3] = x; a1.array[nA * 3 + 1] = z; a1.array[nA * 3 + 2] = e; nA++; } if (nB < 700 && l < 3 && d2(l, i, j) < 330 * 330) { a2.array[nB * 3] = x; a2.array[nB * 3 + 1] = z; a2.array[nB * 3 + 2] = e; nB++; } };
+    const visite = (l, i, j) => { /* nœud de niveau l : côté 64·2^l, quatre carrés */ for (let v = 0; v < 2; v++) for (let w = 0; w < 2; w++) { const a = i * 2 + w, b = j * 2 + v; if (a >= BB[l].m || b >= BB[l].m) continue; if (l > 0 && d2(l, a, b) < P2[l - 1]) visite(l - 1, a, b); else pose(l, a, b, 1 << l); } };
+    const maj = cam => { cp.setFromMatrixPosition(cam.matrixWorld); fr.setFromProjectionMatrix(m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); nA = nB = 0; const m = BB[NIV].m; for (let j = 0; j < m; j++) for (let i = 0; i < m; i++) visite(NIV - 1, i, j); gA.instanceCount = nA; nOmbre = nB; a1.clearUpdateRanges(); a1.addUpdateRange(0, nA * 3); a1.needsUpdate = true; a2.clearUpdateRanges(); a2.addUpdateRange(0, nB * 3); a2.needsUpdate = true; };
+    /* mise à jour au moment du dessin, avec la vraie caméra (deux passes possibles : dehors, puis à travers une porte) */
+    const sc = this.scene, avantS = sc.onBeforeRender; sc.onBeforeRender = function (r, s, cam, cible) { if (avantS) avantS.call(this, r, s, cam, cible); if (!cam.isOrthographicCamera) { maj(cam); if (window.MVR && MVT.ombre) MVT.ombre.maj(MVR.u.soleil.value); } }; /* début du rendu de la scène : les attributs partent juste après vers la carte graphique */
+    MVT.relief = { mesh: me, ombre: om, u, maj, nb: () => nA }; this.D2 = q <= 1 ? 800 : 1500; /* silhouettes des villes visibles depuis les collines */ yield* this.eaux(); if (MVT.vege) { MVT.vege.demarre(this); if (MVT.rochers) MVT.rochers.demarre(this); const sc2 = this.scene, av2 = sc2.onBeforeRender; sc2.onBeforeRender = function (r, s, cam, c) { if (av2) av2.call(this, r, s, cam, c); if (!cam.isOrthographicCamera) { MVT.vege.maj(cam); if (MVT.herbe) MVT.herbe.maj(cam); if (MVT.rochers) MVT.rochers.maj(cam); if (MVT.semis) MVT.semis.maj(cam); } }; } yield 1;
+  };
+})();

@@ -1,0 +1,25 @@
+/* LE POULS DES NATIONS · souris : la caméra suit la souris, comme dans un jeu d’action.
+   Trois façons de tourner, toujours disponibles : bouger la souris (mode « Libre » : un clic dans le jeu la capture, Échap la rend) ; glisser en gardant un bouton appuyé ; faire défiler à deux doigts sur un pavé tactile.
+   W.souris(E, o) → { pris(), prend(), clic(), roue(e), pas(dt) } ; o : { cv, cam, sens, bloque, agir, touche, regle, mode } */
+(() => {
+  'use strict';
+  const W = window.MVW; W.souris = (E, o) => {
+    const cv = o.cv, D = document, clamp = (x, a, b) => x < a ? a : x > b ? b : x; let nous = false /* capture rendue par le jeu lui-même */, rendue = false /* rendue par le joueur : on attend son clic */, tente = -9999, rates = 0, repli = false, vuSouris = false, pave = -9999, dit = 0, der = 0;
+    const libre = () => o.mode() !== 'glisser', pris = () => D.pointerLockElement === cv;
+    const tourne = (dx, dy, k) => { const c = o.cam(), s = o.sens() * k; if (c.mode !== 'follow') return; c.yaw -= dx * s; c.pitch = clamp(c.pitch + dy * s * 0.8, -0.12, 1.3); o.touche(); };
+    /* petite phrase en bas de l’écran, discrète, trois fois au plus */
+    let bulle = null, tB = 0, bAv = false; const parle = (t, ms = 4200) => { if (dit > 5) return; dit++; if (!bulle) { bulle = D.createElement('div'); bulle.setAttribute('role', 'status'); bulle.style.cssText = 'position:absolute;left:50%;bottom:92px;transform:translateX(-50%);z-index:30;padding:9px 16px;border-radius:99px;background:rgba(12,18,34,.78);color:#fff;font:500 15px/1.35 inherit;pointer-events:none;transition:opacity .4s;opacity:0;text-align:center;max-width:86vw'; cv.parentNode.appendChild(bulle); } bulle.textContent = t; bulle.style.opacity = 1; clearTimeout(tB); tB = setTimeout(() => { bulle.style.opacity = 0; }, ms); };
+    const prend = geste => { if (!libre() || pris() || repli || o.bloque() || !cv.requestPointerLock) return; const t = performance.now(); if (t - tente < (geste ? 150 : 1400)) return; tente = t; const rate = () => { if (pris()) return; rendue = true; if (!geste) parle('Clique dans le jeu, puis bouge la souris pour tourner la caméra.'); if (geste && ++rates >= 3) { repli = true; parle('Bouge la souris pour tourner la caméra.'); } }; try { const p = cv.requestPointerLock(); if (p && p.catch) p.catch(rate); } catch (e) { rate(); } };
+    const rend = () => { if (pris()) { nous = true; D.exitPointerLock(); } };
+    let tenue = false /* dernier état annoncé par le navigateur */; const change = () => { tenue = pris(); if (tenue) { rendue = false; rates = 0; der = 0; parle('La souris tourne la caméra. Échap pour retrouver le curseur.'); return; } if (nous) { nous = false; return; } rendue = true;
+      /* le joueur a appuyé sur Échap (le navigateur garde la touche pour lui) : on ouvre la pause, comme d’habitude */ setTimeout(() => { if (D.hasFocus() && !D.hidden && !o.bloque()) D.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true, cancelable: true })); }, 60); };
+    const bouge = e => { if (e.pointerType && e.pointerType !== 'mouse') return; if (!pris() && !(repli && libre() && !e.buttons && e.target === cv && !o.bloque())) return; let dx = e.movementX || 0, dy = e.movementY || 0; /* certains pilotes renvoient un saut énorme */ if (Math.abs(dx) > 260 || Math.abs(dy) > 260) return; tourne(dx, dy, 0.0024); };
+    D.addEventListener('pointerlockchange', change); D.addEventListener('mousemove', bouge, { passive: true }); const menu = e => e.preventDefault(); cv.addEventListener('contextmenu', menu); const voit = e => { if (e.pointerType === 'mouse') vuSouris = true; else vuSouris = false; }; addEventListener('pointerdown', voit, { capture: true, passive: true });
+    return { pris, prend, libre, repli: () => repli,
+      /* clic simple : capture la souris, ou agit sur ce qui est à portée quand elle l’est déjà ; rend vrai si le clic a servi */
+      clic(e) { if (!e || e.pointerType !== 'mouse' || !libre() || repli) return false; if (pris()) { o.agir(); return true; } if (o.bloque()) return false; prend(true); return true; },
+      /* molette : distance ; pavé tactile à deux doigts (petits pas, ou défilement en biais) : la vue tourne ; pincer : distance. Rend vrai si la vue a tourné */
+      roue(e) { if (e.ctrlKey || e.deltaMode) return false; const t = performance.now(); if (e.deltaX || Math.abs(e.deltaY) < 40) pave = t; if (t - pave > 450) return false; tourne(clamp(e.deltaX, -120, 120), clamp(e.deltaY, -120, 120), 0.0030); return true; },
+      pas(dt) { if ((der += dt) < 0.15) return; der = 0; const b = o.bloque(), fin = bAv && !b; bAv = b; if (fin && rendue && libre() && vuSouris) parle('Clique dans le jeu pour reprendre la caméra à la souris.'); if (pris()) { if (b || !libre()) rend(); } else if (!tenue && !b && !rendue && vuSouris && libre() && D.hasFocus()) prend(false); },
+      libere() { rend(); D.removeEventListener('pointerlockchange', change); D.removeEventListener('mousemove', bouge); cv.removeEventListener('contextmenu', menu); removeEventListener('pointerdown', voit, { capture: true }); if (bulle) bulle.remove(); } }; };
+})();

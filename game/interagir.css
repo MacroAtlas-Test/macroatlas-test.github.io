@@ -1,0 +1,15 @@
+/* LE POULS DES NATIONS · objets qui répondent : petit carton à lire (non bloquant, sur papier : ce qui dure) et rond de la longue-vue */
+.mv-lu{position:absolute;left:50%;bottom:max(1.7em,env(safe-area-inset-bottom));z-index:5;max-width:min(34em,calc(100% - 2.4em));transform:translate(-50%,10px);opacity:0;visibility:hidden;pointer-events:none;
+  padding:.62em 1.15em .68em;border:1px solid var(--laiton,#c9a051);border-radius:6px;background:var(--papier,#f8f2e4);color:var(--encre,#1d2745);box-shadow:0 10px 28px rgba(6,10,24,.34),inset 0 0 0 3px var(--papier,#f8f2e4),inset 0 0 0 4px rgba(201,160,81,.42);
+  font:400 1.02em/1.42 var(--texte,'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif);text-align:center;text-wrap:pretty;transition:opacity .2s ease,transform .24s cubic-bezier(.2,.75,.25,1),visibility 0s linear .2s}
+.mv-lu.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .16s ease,transform .24s cubic-bezier(.2,.75,.25,1)}
+.mv-lu b{display:block;margin:0 0 .12em;font:600 .98em/1.3 var(--titre,'Literata',Georgia,serif);color:#7c5a1e;letter-spacing:.01em}
+/* invite en bas de l’écran (assis, à la longue-vue) : le carton passe au-dessus */
+.mv-lu.haut{bottom:calc(max(2.4em,env(safe-area-inset-bottom)) + 3.6em)}
+.hide>.mv-lu,.hide>.mv-lorgnette{display:none}
+#mv.talk-on .mv-lu,#mv.cine-on .mv-lu,#mv.talk-on .mv-lorgnette,#mv.cine-on .mv-lorgnette{display:none}
+.mv-lorgnette{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s;
+  background:radial-gradient(circle at 50% 50%,rgba(6,9,18,0) 0,rgba(6,9,18,0) min(39vh,39vw),rgba(6,9,18,.55) min(40.5vh,40.5vw),#060912 min(43vh,43vw))}
+.mv-lorgnette.on{opacity:1;visibility:visible;transition:opacity .35s ease}
+@media (pointer:coarse){.mv-lu{bottom:calc(9.6em + env(safe-area-inset-bottom));font-size:.98em}}
+.mv-reduce .mv-lu,.mv-reduce .mv-lorgnette{transition:none}

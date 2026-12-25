@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Le Pouls des Nations</title>
+  <meta name="description" content="Aventure narrative et pédagogique : tout le cours de macroéconomie, du long terme à la dette publique.">
+  <meta name="theme-color" content="#0e1730">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Le Pouls">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" type="image/png" href="game/ui/icone-48.png">
+  <link rel="apple-touch-icon" href="game/ui/icone-180.png">
+  <script>/* ouvert depuis le ZIP (sans extraire), il manque tous les autres fichiers : on l’explique au lieu d’afficher une page vide */
+  (function(){var vu=0;function aide(){if(vu)return;vu=1;var f=function(){var d=document.createElement('div');d.setAttribute('role','alert');d.style.cssText='position:fixed;inset:0;z-index:2147483647;overflow:auto;display:flex;align-items:center;justify-content:center;padding:24px;background:#0d1424;color:#fff;font:18px/1.55 "Segoe UI",system-ui,sans-serif';d.innerHTML='<div style="max-width:640px"><h1 style="font-size:28px;line-height:1.25;margin:0 0 14px">Il faut d’abord extraire le dossier</h1><p style="margin:0 0 18px;color:#c9d4ea">Cette page a été ouverte directement dans le fichier ZIP : Windows n’a sorti que cette page, et il lui manque tout le reste.</p><ol style="margin:0;padding-left:24px"><li style="margin-bottom:10px">Ferme cet onglet.</li><li style="margin-bottom:10px">Fais un <b>clic droit sur le fichier ZIP</b>, puis <b>« Extraire tout… »</b> et <b>« Extraire »</b> (une à deux minutes).</li><li>Dans le dossier extrait, ouvre <b>index.html</b> pour le cours ou <b>jeu.html</b> pour le jeu.</li></ol><p style="margin:20px 0 0;color:#93a3c4;font-size:15px">Si le dossier est déjà extrait, un fichier manque : extrais de nouveau le ZIP en entier.</p></div>';(document.body||document.documentElement).appendChild(d)};document.body?f():document.addEventListener('DOMContentLoaded',f)}
+  window.addEventListener('error',function(e){var t=e.target;if(t&&t!==window&&(t.tagName==='SCRIPT'||t.tagName==='LINK')&&!/actifs\/|voix\//.test(t.src||t.href||''))aide()},true)})();</script>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="game/interface.css">
+  <link rel="stylesheet" href="game/interface-papier.css">
+  <link rel="stylesheet" href="game/interagir.css">
+  <link rel="stylesheet" href="game/tactile.css">
+  <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],packages:{'[+]':['ams']}},svg:{fontCache:'global'},startup:{typeset:false}};</script>
+  <script defer src="lib/tex-svg.js"></script>
+  <script defer src="lib/espaces.js"></script>
+  <script defer src="lib/three.min.js"></script>
+  <script defer src="data/chapter-1.js"></script>
+  <script defer src="data/chapter-2.js"></script>
+  <script defer src="data/chapter-3.js"></script>
+  <script defer src="data/chapter-4.js"></script>
+  <script defer src="data/chapter-5.js"></script>
+  <script defer src="data/chapter-6.js"></script>
+  <script defer src="data/chapter-7.js"></script>
+  <script defer src="data/chapter-8.js"></script>
+  <script defer src="data/chapter-9.js"></script>
+  <script defer src="data/chapter-10.js"></script>
+  <script defer src="data/exam-bank.js"></script>
+  <script defer src="graphs.js"></script>
+  <script defer src="graphs-ch12.js"></script>
+  <script defer src="graphs-ch3.js"></script>
+  <script defer src="graphs-ch45.js"></script>
+  <script defer src="graphs-ch67.js"></script>
+  <script defer src="graphs-ch89.js"></script>
+  <script defer src="graphs-ch10.js"></script>
+  <script defer src="graphs-easy.js"></script>
+  <script defer src="game/actifs.js"></script>
+  <script defer src="game/kit.js"></script>
+  <script defer src="game/icones.js"></script>
+  <script defer src="game/vignettes.js"></script>
+  <script defer src="game/tactile.js"></script>
+  <script defer src="game/interface-monde.js"></script>
+  <script defer src="game/art.js"></script>
+  <script defer src="game/eco.js"></script>
+  <script defer src="game/core.js"></script>
+  <script defer src="game/recit.js"></script>
+  <script defer src="game/plot.js"></script>
+  <script defer src="game/corps/anime.js"></script>
+  <script defer src="game/corps/tetes-matiere.js"></script>
+  <script defer src="game/corps/tetes-identite.js"></script>
+  <script defer src="game/corps/tetes.js"></script>
+  <script defer src="game/actifs/corps/table.js"></script>
+  <script defer src="game/corps/gabarits.js"></script>
+  <script defer src="game/corps/corps.js"></script>
+  <script defer src="game/corps/garde-robe.js"></script>
+  <script defer src="game/avatar.js"></script>
+  <script defer src="game/gestes.js"></script>
+  <script defer src="game/corps/mouvement-clips.js"></script>
+  <script defer src="game/corps/mouvement.js"></script>
+  <script defer src="game/corps/mouvement-anatomie.js"></script>
+  <script defer src="game/corps/mouvement-objets.js"></script>
+  <script defer src="game/corps/mouvement-gestes.js"></script>
+  <script defer src="game/corps/mouvement-prise.js"></script>
+  <script defer src="game/corps/mouvement-actions.js"></script>
+  <script defer src="game/corps/mouvement-visage.js"></script>
+  <script defer src="game/corps/mouvement-souple.js"></script>
+  <script defer src="game/corps/branche.js"></script>
+  <script defer src="game/sons.js"></script>
+  <script defer src="game/audio.js"></script>
+  <script defer src="game/monde/rendu.js"></script>
+  <script defer src="game/monde/ciel.js"></script>
+  <script defer src="game/monde/nuages.js"></script>
+  <script defer src="game/monde/effets.js"></script>
+  <script defer src="game/monde/qualite.js"></script>
+  <script defer src="game/monde/ambiances.js"></script>
+    <script defer src="game/monde/matiere.js"></script>
+  <script defer src="game/monde/couches.js"></script>
+  <script defer src="game/monde/batir.js"></script>
+  <script defer src="game/monde/objets.js"></script>
+  <script defer src="game/monde/betes.js"></script>
+  <script defer src="game/monde/batir_formes.js"></script>
+  <script defer src="game/monde/batir_pieces.js"></script>
+  <script defer src="game/monde/batir_vitres.js"></script>
+  <script defer src="game/monde/batir_facade.js"></script>
+  <script defer src="game/monde/batir_enseignes.js"></script>
+  <script defer src="game/monde/batir_reserve.js"></script>
+  <script defer src="game/monde/batir_styles.js"></script>
+  <script defer src="game/monde/batir_outils.js"></script>
+  <script defer src="game/monde/batir_lumina.js"></script>
+  <script defer src="game/monde/batir_bourse.js"></script>
+  <script defer src="game/monde/batir_chrono.js"></script>
+  <script defer src="game/monde/batir_cendre.js"></script>
+  <script defer src="game/monde/batir_forge.js"></script>
+  <script defer src="game/monde/batir_aetheris.js"></script>
+  <script defer src="game/monde/batir_kinetik.js"></script>
+  <script defer src="game/monde/batir_solyra.js"></script>
+  <script defer src="game/monde/decor.js"></script>
+  <script defer src="game/monde/monuments.js"></script>
+  <script defer src="game/monde/ecrans.js"></script>
+  <script defer src="game/monde/interieurs.js"></script>
+  <script defer src="game/monde/pieces1.js"></script>
+  <script defer src="game/monde/pieces2.js"></script>
+  <script defer src="game/monde/ajouts.js"></script>
+  <script defer src="game/monde/mobilier.js"></script>
+<script defer src="game/monde/pieces_lieux.js"></script>
+<script defer src="game/monde/pieces_enveloppe.js"></script>
+<script defer src="game/monde/pieces_meubles.js"></script>
+<script defer src="game/monde/pieces_vie.js"></script>
+<script defer src="game/monde/pieces_comble.js"></script>
+<script defer src="game/monde/pieces_atelier.js"></script>
+<script defer src="game/monde/pieces_salles1.js"></script>
+<script defer src="game/monde/pieces_salles2.js"></script>
+<script defer src="game/monde/pieces_salles3.js"></script>
+<script defer src="game/monde/pieces_salles4.js"></script>
+  <script defer src="game/monde/terre_plan.js"></script>
+  <script defer src="game/actifs/terre/relief.js"></script>
+  <script defer src="game/monde/carte.js"></script>
+  <script defer src="game/monde/sols_plan.js"></script>
+  <script defer src="game/monde/sols.js"></script>
+  <script defer src="game/monde/villes.js"></script>
+  <script defer src="game/monde/monde.js"></script>
+  <script defer src="game/monde/campagne.js"></script>
+  <script defer src="game/monde/terre_semis.js"></script>
+  <script defer src="game/monde/terre_routes.js"></script>
+  <script defer src="game/monde/terre_lieux.js"></script>
+  <script defer src="game/monde/terre_abords.js"></script>
+  <script defer src="game/monde/terre_ombre.js"></script>
+  <script defer src="game/monde/terre_tex.js"></script>
+  <script defer src="game/monde/terre_sol.js"></script>
+  <script defer src="game/monde/terre_relief.js"></script>
+  <script defer src="game/monde/terre_eau.js"></script>
+  <script defer src="game/monde/terre_rochers.js"></script>
+  <script defer src="game/monde/terre_vege.js"></script>
+  <script defer src="game/monde/terre_herbe.js"></script>
+  <script defer src="game/monde/guidage.js"></script>
+  <script defer src="game/monde/sieges.js"></script>
+  <script defer src="game/monde/assise.js"></script>
+  <script defer src="game/monde/habitants.js"></script>
+  <script defer src="game/monde/trafic.js"></script>
+  <script defer src="game/monde/plans.js"></script>
+  <script defer src="game/monde/camera.js"></script>
+  <script defer src="game/monde/scene.js"></script>
+  <script defer src="game/monde/interagir.js"></script>
+  <script defer src="game/monde/interagir_effets.js"></script>
+  <script defer src="game/monde/interagir_textes.js"></script>
+  <script defer src="game/monde/interagir_genres.js"></script>
+  <script defer src="game/monde/interagir_facades.js"></script>
+  <script defer src="game/monde/interagir_lieux.js"></script>
+  <script defer src="game/monde/interagir_pieces.js"></script>
+  <script defer src="game/monde/interagir_physique.js"></script>
+  <script defer src="game/monde/moteur.js"></script>
+  <script defer src="game/data/music.js"></script>
+  <script defer src="game/data/voices.js"></script>
+  <script defer src="game/mission.js"></script>
+  <script defer src="game/transitions.js"></script>
+  <script defer src="game/app.js"></script>
+  <script defer src="game/lecteur.js"></script>
+  <script defer src="game/menus.js"></script>
+  <script defer src="game/interface-perso.js"></script>
+  <script defer src="game/carnet.js"></script>
+  <script defer src="game/data/lieux.js"></script>
+  <script defer src="game/data/ch00.js"></script>
+  <script defer src="game/data/ch01.js"></script>
+  <script defer src="game/data/ch02.js"></script>
+  <script defer src="game/data/ch03.js"></script>
+  <script defer src="game/data/ch04.js"></script>
+  <script defer src="game/data/ch05.js"></script>
+  <script defer src="game/data/ch06.js"></script>
+  <script defer src="game/data/ch07.js"></script>
+  <script defer src="game/data/ch08.js"></script>
+  <script defer src="game/data/ch09.js"></script>
+  <script defer src="game/data/ch10.js"></script>
+  <script defer src="game/data/gens-lumina.js"></script>
+  <script defer src="game/data/gens-cendre.js"></script>
+  <script defer src="game/data/gens-forge.js"></script>
+  <script defer src="game/data/gens-ideon.js"></script>
+  <script defer src="game/data/gens-solyra.js"></script>
+  <script defer src="game/data/gens-chrono.js"></script>
+  <script defer src="game/data/gens-bourse.js"></script>
+  <script defer src="game/data/gens-kinetik.js"></script>
+  <script defer src="game/data/gens-aetheris.js"></script>
+  <script defer src="game/data/gens-port.js"></script>
+  <script defer src="game/demarrage.js"></script>
+</head>
+<body class="mv-page">
+  <noscript><p style="padding:2rem;color:#fff">Le jeu a besoin de JavaScript.</p></noscript>
+  <main id="mv" aria-label="Le Pouls des Nations, jeu de macroéconomie"><div class="boot"><img src="game/ui/medaillon.webp" alt="" width="260"><p>Le Pouls des Nations</p><i></i></div></main>
+</body>
+</html>
