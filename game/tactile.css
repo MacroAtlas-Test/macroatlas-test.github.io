@@ -78,3 +78,7 @@
 #mv .mv-perte p{max-width:26em;margin:.5em auto 1em;line-height:1.45}
 .ci-2d .ci-v mv-visage{width:min(46vh,340px);border-radius:50%;background:radial-gradient(circle at 42% 30%,#fdf8ec,#cfdcf0)}
 @media (max-height:520px) and (orientation:landscape){.ci-2d .ci-v{inset:6vh 0 38vh}.ci-2d .ci-v mv-visage{width:52vh}.cr-2d{left:0;right:52vw;top:4vh;bottom:16vh}.cr-2d svg,.cr-2d img{height:72vh}}
+
+/* v21 : décor en préparation, installation sur l’écran d’accueil */
+.mv-prepare{position:absolute;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.6em;padding:.35em .95em;border-radius:99px;background:rgba(9,15,36,.72);color:#f3ead2;font-size:.86em;pointer-events:none}.mv-prepare i{width:.85em;height:.85em;border-radius:50%;border:2px solid rgba(241,220,166,.35);border-top-color:#f1dca6;animation:mvTour .9s linear infinite}@keyframes mvTour{to{transform:rotate(1turn)}}
+.ti-ins{display:flex;align-items:center;gap:.7em;margin-top:.7em}.ti-ins[hidden]{display:none}.ti-ins small{color:var(--clair);opacity:.85;font-size:.84em;max-width:18em;line-height:1.25}
