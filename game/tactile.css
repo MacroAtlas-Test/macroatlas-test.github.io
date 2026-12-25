@@ -56,6 +56,6 @@
 @media (min-width:900px) and (min-height:600px){.mv-doigt .mv-joy{width:148px;height:148px;left:calc(34px + env(safe-area-inset-left));bottom:calc(34px + env(safe-area-inset-bottom))}.mv-doigt .mv-joy-knob{width:62px;height:62px}#mv.mv-doigt .mv-saut{right:34px;bottom:34px;width:76px;height:76px}#mv.mv-doigt .mv-ride:not(.mv-saut){right:128px;bottom:34px;width:62px;height:62px}.mv-doigt .mv-prompt{right:34px;bottom:128px}}
 
 .pa-ip{margin:.3em 0;padding:.6em .8em;font-size:.9em;line-height:1.4;background:var(--papier-2);color:var(--encre)}
-#mv:not(:has(.scr-monde)) .mv-gestes{display:none}
+#mv:not(:has(.scr-monde)) .mv-gestes,#mv.cine-on .mv-gestes,#mv:has(.ci) .mv-gestes,#mv:has(.tk) .mv-gestes,#mv:has(.mv-modal) .mv-gestes{display:none}
 @media (max-height:760px) and (orientation:portrait){.titre-t{display:none}.logo .med{width:8em}.ti-1{display:flex;flex-wrap:wrap;gap:0 .6em}}
 @media (max-width:1000px) and (min-width:821px){.rg .seg:has(button:nth-child(4)){display:grid;grid-template-columns:1fr 1fr;justify-self:stretch;border-radius:1.4em}#mv .rg .seg:has(button:nth-child(4)) button{min-height:2.5em;padding:.2em .5em}}
