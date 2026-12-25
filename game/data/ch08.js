@@ -259,9 +259,9 @@ statut: conforme | exacte | 1 | oui
 * celeste tient cuillere
 celeste {happy} [invite]: Entrez, vous arrivez au bon moment ! Goûtez-moi ça.
 *! sora va celeste
-~ 0.8
+~ 0.2
 * sora geste boit
-~ 1
+~ 0.7
 sora {worried} [bouche]: C’est… C’est de la **soupe** ?
 celeste {smirk} [oui]: Elle est horrible, n’est-ce pas ? Je ne sais pas cuisiner. Mais regardez plutôt la **casserole** !
 * celeste lache

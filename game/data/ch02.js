@@ -514,10 +514,12 @@ tomas {determined} [oui]: Oui. Là-bas, on peut toujours ajouter une machine de 
 *! clotilde va tomas
 * clotilde donne lettre tomas
 clotilde {tender}: Prends ton acte de naissance, l’original. Comme ça, personne ne pourra t’effacer.
+* tomas lache
 ~ 0.8
 tomas {sad} [calin]: Ma sœur…
 clotilde {smirk} [essuie_larme]: C’est la poussière. Encore.
 # son train
+* tomas tient sac
 *! tomas va 0.6,-6
 @ large
 sora [medaillon_]: Tomas change de vie, mais la vallée, elle, ne change presque pas. Pourtant, l’aiguille du long terme a bougé un tout petit peu.

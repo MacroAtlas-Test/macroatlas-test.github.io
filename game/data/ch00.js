@@ -76,7 +76,6 @@ hector {tired} [soupire]: Pas aujourd’hui, {nom}. Je t’expliquerai quand ce 
 * hector debout
 *! hector va etabli
 * hector prend carnet
-*! hector va sora
 *! hector donne carnet sora
 hector {serious} [precise]: Voici ton carnet : tu y noteras tout ce que tu apprends. Avant de partir, montre-moi que tu sais lire les deux cadrans.
 --- donnees fictives | Huit nouvelles arrivées à l’atelier

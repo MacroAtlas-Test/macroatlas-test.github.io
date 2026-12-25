@@ -183,12 +183,12 @@ sora {sad} [-]: Il est mort. Il y a huit jours.
 ~ 1.8
 @ duo sora anatole
 anatole {sad} [main_epaule]: Ah.
-~ 1.2
-*! anatole va gauche lent
+~ 0.6
+*! anatole va gauche
 * anatole geste depose
 # tictac 0
 @ large
-~ 1.6
+~ 0.5
 anatole {tender} [-]: Voilà. J’ai arrêté la Nerveuse. Une minute de silence, pour lui.
 ~ 3
 nadia {tender} [-] >sora: On peut faire ça demain, {nom}.
@@ -270,10 +270,10 @@ anatole {tender} [invite] >nadia: Venez, Nadia, je vais vous montrer le mécanis
 * anatole sort
 # musique silence
 @ large
-~ 1.4
+~ 0.6
 * sora tient lettre
 @ gros sora
-~ 1
+~ 0.6
 sora {sad} [-]: Une lettre d’Hector. « À ouvrir quand Mercure s’affole. » … D’accord, grand-père. C’est maintenant.
 # son papier
 @ gros sora

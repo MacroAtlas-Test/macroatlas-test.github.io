@@ -10,6 +10,19 @@ Site de révision en français pour **Analyse économique : Macroéconomie** (HE
 
 Aucune connexion Internet ni serveur n'est nécessaire : les formules (MathJax), les graphiques, la 3D et les musiques sont fournis dans le dossier. La progression est enregistrée dans le navigateur.
 
+## Version 22 (voix, dialogues en marchant, corps, contacts)
+
+L'histoire, les questions, les corrigés, les textes et les musiques n'ont pas changé.
+
+- **Voix trop fortes** : 990 répliques ramenées au niveau des autres. Les cris ne dépassent plus une voix normale. Une réplique criée garde quand même son ton de cri.
+- **Mots répétés à la fin** : 31 enregistrements reprenaient le début de leur texte, ou ajoutaient un mot. Ils sont rognés. De plus, une voix terminée ne peut plus repartir toute seule.
+- **Fins de phrases** : environ 125 répliques ont une dernière syllabe avalée dans l'enregistrement lui-même. Il faut les rejouer, ce qui n'est pas fait dans cette version.
+- **Parler en marchant** : dans les cinématiques, on parle en se déplaçant. Il reste en moyenne moins d'une seconde entre deux répliques, contre 5 à 15 secondes lors de certains déplacements. Les silences voulus par le récit sont gardés.
+- **Sprint** : bras refaits. Ils se balancent d'avant en arrière, coudes près du corps, de la même façon à gauche et à droite.
+- **Corps** : nuque et cou reliés à la tête, tuniques des hommes sans pli raide sur la poitrine, jambes droites au repos, bras relâchés le long du corps, enfants compris.
+- **Contacts** : les jambes sont mesurées sur le vrai corps habillé. Les poignées de main, les accolades et les mains sur l'épaule s'arrêtent à la surface. Il reste des contacts brefs de deux à cinq centimètres, surtout dans les accolades.
+- **Questions sur téléphone** : la page ne défile plus toute seule.
+
 ## Version 21 (gestes, cinématiques, téléphone)
 
 L'histoire, les questions, les corrigés, les voix et les musiques n'ont pas changé.
