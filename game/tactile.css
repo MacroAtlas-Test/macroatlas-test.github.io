@@ -46,7 +46,7 @@
   /* carte, carnet */
   .cm{inset:3.2em var(--bord-d) 8px var(--bord-g)}.cm-l{overflow:auto;overscroll-behavior:contain}.cm-d .aff{height:3.6em}.ca{inset:3.2em var(--bord-d) 8px var(--bord-g)}
 }
-@media (max-height:520px) and (max-width:780px) and (orientation:landscape){#mv .ms-b .ms-cours span{display:none}#mv .ms-b .ms-cours{width:42px;padding:0;justify-content:center}.ms-blocs li:not(:first-child)::before{width:.7em}#mv .q>footer .mv-btn.primary{flex:0 1 auto;min-width:9em}.q>footer .sp{display:block;flex:1}.cm-l{width:15.5em}#mv .cr-t0 h1{display:none}.cr-h{left:12px;right:auto;bottom:10px;flex-direction:row;gap:.4em;max-width:46vw}}
+@media (max-height:520px) and (max-width:780px) and (orientation:landscape){.titre{padding:8px 5vw 6px max(6.2vw,28px)}.titre::before{background:linear-gradient(90deg,rgba(9,15,36,.9),rgba(9,15,36,.78) 34%,rgba(9,15,36,.3) 62%,rgba(9,15,36,0) 82%)}.titre-t{display:none}.titre-m{width:min(24em,56vw)}.titre-f{position:absolute!important;margin:0}.ti-2{display:flex;flex-wrap:wrap}#mv .ms-b .ms-cours span{display:none}#mv .ms-b .ms-cours{width:42px;padding:0;justify-content:center}.ms-blocs li:not(:first-child)::before{width:.7em}#mv .q>footer .mv-btn.primary{flex:0 1 auto;min-width:9em}.q>footer .sp{display:block;flex:1}.cm-l{width:15.5em}#mv .cr-t0 h1{display:none}.cr-h{left:12px;right:auto;bottom:10px;flex-direction:row;gap:.4em;max-width:46vw}}
 /* ---------- téléphone debout ---------- */
 @media (max-width:820px) and (orientation:portrait){
   .mv-doigt .mv-prompt{max-width:min(17em,70vw)}.mv-doigt .mv-zone:not([hidden]){width:54%;height:56%}
@@ -57,3 +57,5 @@
 
 .pa-ip{margin:.3em 0;padding:.6em .8em;font-size:.9em;line-height:1.4;background:var(--papier-2);color:var(--encre)}
 #mv:not(:has(.scr-monde)) .mv-gestes{display:none}
+@media (max-height:760px) and (orientation:portrait){.titre-t{display:none}.logo .med{width:8em}.ti-1{display:flex;flex-wrap:wrap;gap:0 .6em}}
+@media (max-width:1000px) and (min-width:821px){.rg .seg:has(button:nth-child(4)){display:grid;grid-template-columns:1fr 1fr;justify-self:stretch;border-radius:1.4em}#mv .rg .seg:has(button:nth-child(4)) button{min-height:2.5em;padding:.2em .5em}}
