@@ -78,7 +78,7 @@
   A.ambiance = o => { const N = { oiseaux: 1.05, nuit: 0.34, mer: 0.62, ville: 0.52, vent: 0.26 }; for (const k in N) { const v = (o && o[k] || 0) * N[k]; if (v > 0.001 || LOOP['amb_' + k]) boucle('amb_' + k, k, v, 1, 1.1); } };
   A.tictac = v => { clearInterval(A._tt); if (v > 0) { let k = 0; A._tt = setInterval(() => { if (unlocked && !fige) A.sfx(k++ % 2 ? 'tac' : 'tic', Math.min(1.6, 0.5 + v * 1.8)); }, 500); } };
   /* pause d’une cinématique : le monde se tait, l’interface reste audible */
-  A.fige = on => { on = !!on; if (on === fige) return; fige = on; if (mondeG) { const v = on ? 0 : (S().sfx ?? 0.7) * 1.2; glisse(mondeG.gain, v, on ? 0.04 : 0.12); } if (vEl) { try { on ? vEl.pause() : vEl.play().catch(() => { }); } catch (e) { } } };
+  A.fige = on => { on = !!on; if (on === fige) return; fige = on; if (mondeG) { const v = on ? 0 : (S().sfx ?? 0.7) * 1.2; glisse(mondeG.gain, v, on ? 0.04 : 0.12); } /* v22 : une voix déjà finie ne repart pas du début à la reprise */ if (vEl && !vEl.ended) { try { on ? vEl.pause() : vEl.play().catch(() => { }); } catch (e) { } } };
   A._etat = () => ({ sons: Object.keys(BUF).map(k => k + ':' + BUF[k].length), boucles: Object.keys(BOU), actives: Object.keys(LOOP).filter(k => LOOP[k].v > 0.001), fige, ctx: ctx && ctx.state });
 
   /* ---------- voix : uniquement des enregistrements (jamais de voix de synthèse du navigateur) ---------- */
