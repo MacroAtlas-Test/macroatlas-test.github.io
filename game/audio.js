@@ -124,5 +124,5 @@
   };
   /* secondes encore à entendre dans la voix en cours (0 : finie, ou pas de voix). Une voix chargée en retard n’est ainsi jamais coupée par la réplique suivante */
   A.voixReste = () => { const e = vEl; if (!e || e.ended || e.error) return 0; const d = e.duration; return isFinite(d) && d > 0 ? Math.max(0, d - e.currentTime) / (e.playbackRate || 1) : 0.4; };
-  A.stopVoice = (keepDuck) => { if (vEl) { try { vEl.pause(); } catch (e) { } vEl = null; } if (!keepDuck) baisse(1); };
+  /* v21 : une voix presque finie n’est plus arrêtée : l’ordinateur (et surtout un casque sans fil) a jusqu’à un tiers de seconde de retard sur ce que l’on entend, l’arrêt mangeait la dernière syllabe */ A.stopVoice = (keepDuck) => { if (vEl) { const e = vEl, r = e.duration - e.currentTime; if (!(!e.paused && isFinite(r) && r < 0.45)) try { e.pause(); } catch (x) { } vEl = null; } if (!keepDuck) baisse(1); };
 })();

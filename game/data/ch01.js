@@ -146,7 +146,7 @@ statut: conforme | exacte (règle des 70 : approchée) | 1 | oui
 nila {serious} [tableau]: 1 000, plus un pour cent. Plus un pour cent. Plus un pour cent… Maître, je vais y passer la nuit !
 kaito {smirk} [croise]: Patience, Nila. Tu vas voir : ce petit calcul explique beaucoup de choses.
 *! sora va -1.4,-2.2
-sora {happy} [salut]: Alors, Nila, c’est quoi ta nouvelle question ?
+sora {happy} [salut] >nila: Alors, Nila, c’est quoi ta nouvelle question ?
 * nila lache
 *! nila va sora
 nila {serious} [explique]: Ma grand-mère dit qu’avant, Nox et Lumina se ressemblaient : les mêmes maisons, les mêmes salaires. Alors comment l’un est devenu riche et pas l’autre ?
@@ -241,7 +241,7 @@ nila {smirk} [croise]: Tu es la première grande personne qui me dit « je ne sa
 @ duo sora nila
 sora {tender}: Tu veux qu’on cherche ensemble ?
 nila {happy} [poing]: Oui ! J’ai déjà mis mes chaussures.
-kaito [montre_cote]: Allez au Musée des Nations, sur la grande place. Le docteur Arven étudie pourquoi certains pays s’enrichissent et d’autres non.
+kaito [montre_cote] >sora: Allez au Musée des Nations, sur la grande place. Le docteur Arven étudie pourquoi certains pays s’enrichissent et d’autres non.
 --- suite
 + rel nila 1
 + eco lumina gN=0.01
@@ -254,7 +254,7 @@ statut: conforme | approchée (petits taux) | 1 | oui
 --- aller lieu:musee | Entre au Musée des Nations | Il donne sur la grande place de Lumina.
 --- scene lieu=musee arven=frise nila=visite2 sora=0,5 mus=chiffres
 * arven montre_haut
-arven {angry} [hanches]: Non, non et non ! Ce graphique est illisible. Le début est tout écrasé, et la fin sort du mur !
+arven {angry} [hanches] >loin: Non, non et non ! Ce graphique est illisible. Le début est tout écrasé, et la fin sort du mur !
 *! sora va -1.2,3.4
 sora [salut]: Docteur Arven ? Maître Kaito nous envoie. On cherche pourquoi certains pays deviennent riches et pas d’autres.
 * arven tourne sora
@@ -262,7 +262,7 @@ arven {happy} [serre_main]: Dario Arven, enchanté ! C’est justement ma questi
 nila {happy} [montre]: Alors on peut vous aider ?
 arven {smirk} [invite]: Avec plaisir. Ce musée montre la richesse des pays depuis deux siècles. Mais pour bien la dessiner, il faut choisir la bonne **échelle**.
 *! arven va visite
-arven {serious} [explique+montre_haut]: Regardez : passer de 1 000 à 2 000 paraît minuscule sur ce graphique. Passer de 50 000 à 100 000 paraît énorme. Pourtant, dans les deux cas, la richesse a **doublé**.
+arven {serious} [explique+montre_haut] >tous: Regardez : passer de 1 000 à 2 000 paraît minuscule sur ce graphique. Passer de 50 000 à 100 000 paraît énorme. Pourtant, dans les deux cas, la richesse a **doublé**.
 sora {surprised} [pense]: Il faudrait un graphique où doubler prend toujours la même place ?
 arven {happy} [precise]: Exactement ! Ça s’appelle une échelle **logarithmique**. On va s’en servir.
 --- donnees historiques et schémas stylisés | Les salles du musée
@@ -327,9 +327,9 @@ Dans les diapositives, « log » désigne le logarithme népérien \(\ln\).
 nila {surprised} [montre_haut]: L’Argentine était presque la plus riche, au début… et après, les autres l’ont dépassée.
 arven {serious} [oui]: Oui. Un pays pauvre peut rattraper les autres, et un pays riche peut se faire dépasser. Rien n’est décidé d’avance.
 sora [pense]: Alors il y a forcément des raisons. Il faut les trouver.
-arven {worried} [croise]: Attention, tout le monde croit connaître la raison ! Ce matin, un conseiller m’a dit : « Nox est pauvre parce qu’il y fait trop chaud. » Hier, un autre disait que c’était la faute des habitants.
+arven {worried} [croise] >tous: Attention, tout le monde croit connaître la raison ! Ce matin, un conseiller m’a dit : « Nox est pauvre parce qu’il y fait trop chaud. » Hier, un autre disait que c’était la faute des habitants.
 nila {angry} [poing]: La faute des habitants ?!
-arven {determined} [main_epaule]: Rejoignez-moi à l’Institut. Je vais vous montrer la différence entre une vraie **cause** et une simple **coïncidence**.
+arven {determined} [main_epaule] >tous: Rejoignez-moi à l’Institut. Je vais vous montrer la différence entre une vraie **cause** et une simple **coïncidence**.
 --- suite
 + rel arven 1
 Tu sais lire une histoire de deux siècles sur un seul mur. Et tu sais que rien n’est écrit d’avance.
@@ -342,7 +342,7 @@ statut: conforme | exacte | 1 | sans calcul
 --- scene lieu=institut arven=poste nila=x2 sora=0,4.6 mus=etude2
 * arven tient dossier
 *! sora va -1,-2.4
-arven {serious} [compte]: Regardez ce mur. À gauche, les causes **proches** : ce qui fait directement monter la production. Les machines, les études, les techniques.
+arven {serious} [compte] >tous: Regardez ce mur. À gauche, les causes **proches** : ce qui fait directement monter la production. Les machines, les études, les techniques.
 * nila va x1
 nila [montre]: Et à droite ?
 arven [explique]: Les causes **profondes** : pourquoi certains pays ont pu acheter ces machines et ouvrir ces écoles, et pas d’autres. La chance, la géographie, les institutions, la culture.
@@ -412,12 +412,12 @@ Causes proximales : \(\Delta K_t\), \(\Delta H_t\), \(\Delta A_t\). Causes fonda
 - Croire que « fondamental » veut dire « prouvé ».
 - Écrire « Solow (1950) » : la diapositive simplifie, son article fondateur date de 1956.
 --- scene lieu=institut arven=poste nila=x1 sora=-1,-2.4 kaito=0,6 cache=kaito jour=20.5 mus=mystere
-arven {happy} [ecrit]: Voilà : « Nous savons **comment** Nox a pris du retard. Nous ne sommes pas encore sûrs du **pourquoi**. » C’est honnête, et ça ne va plaire à personne.
+arven {happy} [ecrit] >tous: Voilà : « Nous savons **comment** Nox a pris du retard. Nous ne sommes pas encore sûrs du **pourquoi**. » C’est honnête, et ça ne va plaire à personne.
 nila {happy} [applaudit]: Au moins, c’est vrai !
 # son door
 *! kaito entre centre vite
 @ gros kaito
-kaito {worried} [front]: J’ai retrouvé le dossier manquant, celui de Nox sud. Il n’était pas perdu : quelqu’un l’a **changé de place**.
+kaito {worried} [front] >tous: J’ai retrouvé le dossier manquant, celui de Nox sud. Il n’était pas perdu : quelqu’un l’a **changé de place**.
 * sora va kaito
 sora {serious}: Comment ça ?
 * kaito tient dossier
@@ -426,8 +426,8 @@ kaito {serious} [dossier_]: Il y a trois ans, trois rues ont été rayées des h
 nila {angry} [poing]: Mais… c’est ma rue !
 @ gros nila
 nila {sad} [coeur]: Et pourtant, j’existe !
-arven {angry} [compte]: C’est très malin. Si on divise la richesse par moins d’habitants, chacun **paraît** plus riche. Sur le papier, Nox va mieux. En vrai, rien n’a changé.
-sora [cherche]: Qui a signé cette décision ?
+arven {angry} [compte] >tous: C’est très malin. Si on divise la richesse par moins d’habitants, chacun **paraît** plus riche. Sur le papier, Nox va mieux. En vrai, rien n’a changé.
+sora [cherche] >kaito: Qui a signé cette décision ?
 kaito {worried} [dossier_]: Personne. Il y a seulement ce dessin, en bas de la page : un cercle qui n’est pas tout à fait fermé.
 # medaillon tremble
 + indice arch
@@ -442,11 +442,11 @@ sora {serious} [medaillon_]: Une erreur, ou quelqu’un l’a fait exprès ? Je 
   nila {smirk} [hanches]: D’accord. Mais il me faudrait une vraie lampe.
   arven {tender}: Il y en a une dans mon bureau. Elle est à toi.
 - « Je reviendrai te dire ce que j’ai trouvé. » | rel nila 1 | flag promesse_nila
-  nila {serious}: Les gens disent toujours ça.
+  nila {serious} >sora: Les gens disent toujours ça.
   sora {determined} [precise]: Alors compte les jours. Tu es forte en calcul, maintenant.
 .
 kaito {serious} [main_epaule]: Moi, j’ouvre toutes les archives au public. Comme ça, plus personne ne pourra effacer une rue en cachette.
-arven [salue_bas]: Et moi, je publie ma note.
+arven [salue_bas] >sora: Et moi, je publie ma note.
 --- suite
 + rel kaito 1
 + rel arven 1

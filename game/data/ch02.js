@@ -330,7 +330,7 @@ tomas [oui]: J’ai relu onze fois. C’est bien écrit.
 clotilde {serious} [pense]: Alors là-bas, la richesse ne vient pas seulement de la terre.
 sora {happy} [explique]: Elle vient des machines ! On ne peut pas fabriquer un deuxième champ. Mais une deuxième machine, si.
 tomas {surprised} [front]: … Et on peut en fabriquer autant qu’on veut !
-sora {determined} [precise]: Voilà comment on sort de ce piège. Regardons comment des pays entiers ont réussi.
+sora {determined} [precise] >tous: Voilà comment on sort de ce piège. Regardons comment des pays entiers ont réussi.
 --- donnees historiques et stylisées | La grande frise du marchand
 Avant 1760 environ | régime **malthusien** : revenu par tête stagnant
 1760-1840, Royaume-Uni | décollage, régime **post-malthusien**
@@ -393,7 +393,7 @@ clotilde {smirk} [essuie_larme]: Non, non. C’est la poussière.
 * tomas va -0.4,-1.2
 tomas {serious} [pense]: Alors ma charrue n’est pas mauvaise. Mais ici, il n’y a pas assez de terre pour tout le monde.
 @ gros tomas
-tomas {worried} [regarde_montre]: Le conseil de la vallée se réunit ce soir. Ils veulent savoir quoi faire. Et moi aussi.
+tomas {worried} [regarde_montre] >tous: Le conseil de la vallée se réunit ce soir. Ils veulent savoir quoi faire. Et moi aussi.
 --- suite
 + rel tomas 1
 + rel clotilde 1
@@ -407,15 +407,15 @@ statut: conforme | exacte | 1 | oui
 --- scene lieu=grenier tomas=1.6,-1.4 clotilde=-2,-1.2 sora=0,4.4 mus=debat jour=19.5
 * tomas hanches
 *! sora va 0.4,0.8
-clotilde {serious} [compte]: Il y a trois propositions. La première : se marier plus tard, pour avoir moins d’enfants.
+clotilde {serious} [compte] >sora: Il y a trois propositions. La première : se marier plus tard, pour avoir moins d’enfants.
 tomas {smirk} [rit]: Allez dire ça aux jeunes !
 clotilde {serious} [croise]: Je le leur dis. Certains m’écoutent.
-clotilde {worried} [compte]: La deuxième vient d’un vieux seigneur : « Envoyons les garçons à la guerre, il restera plus de pain pour les autres. »
+clotilde {worried} [compte] >sora: La deuxième vient d’un vieux seigneur : « Envoyons les garçons à la guerre, il restera plus de pain pour les autres. »
 sora {angry} [non]: Il a vraiment dit ça ?!
 clotilde {tired} [oui]: Oui. Et dans l’histoire, on l’a souvent fait sans oser le dire.
 * tomas avance 0.6
-tomas {determined} [precise]: La troisième, c’est la mienne : construire des ateliers ici. Ou partir là où il y en a.
-sora {serious} [note]: Comparons-les. Pas selon ce qu’on préfère, mais selon ce que chaque choix **change vraiment**.
+tomas {determined} [precise] >sora: La troisième, c’est la mienne : construire des ateliers ici. Ou partir là où il y en a.
+sora {serious} [note] >tous: Comparons-les. Pas selon ce qu’on préfère, mais selon ce que chaque choix **change vraiment**.
 --- donnees fictives | Les trois propositions
 1. Mariages plus tardifs | la natalité baisse de 0,5 point, pour toujours
 2. Plus de guerres et d’exils | la mortalité augmente de 0,5 point, pour toujours
@@ -487,15 +487,15 @@ clotilde {angry} [precise]: Oui, pour faire croire que tout allait bien. Et rega
 sora {serious} [medaillon_]: Un cercle qui n’est pas tout à fait fermé. Le même qu’à Lumina-Nox !
 + indice regis
 * tomas avance 0.8
-tomas {angry} [poing]: Alors on nous cache notre propre faim ?
+tomas {angry} [poing] >clotilde: Alors on nous cache notre propre faim ?
 clotilde {determined} [croise]: Oui. Mais j’ai gardé les originaux. Je les donne à {nom}. Et j’en accrocherai une copie sur la porte de l’abbaye, pour que tout le monde la voie.
 ? Que fais-tu des registres ?
 - Les confier à Maître Kaito, qui saura les conserver | rel clotilde 1 | rel kaito 1 | flag regis_kaito
-  clotilde {smirk}: Très bien. Un archiviste saura en prendre soin.
+  clotilde {smirk} >sora: Très bien. Un archiviste saura en prendre soin.
 - Les garder sur toi, pour comparer les cercles | rel clotilde 1 | flag regis_sora
-  clotilde {serious}: Alors ne les quittez jamais des yeux.
+  clotilde {serious} >sora: Alors ne les quittez jamais des yeux.
 - Lui demander de les cacher ici | flag regis_abbaye | rel clotilde 1
-  clotilde {smirk} [oui]: Je les cacherai à la cave, sous les navets. Personne n’ira chercher là.
+  clotilde {smirk} [oui] >sora: Je les cacherai à la cave, sous les navets. Personne n’ira chercher là.
 .
 --- suite
 + eco cendre A=1.2 pop=119 prev=0.005

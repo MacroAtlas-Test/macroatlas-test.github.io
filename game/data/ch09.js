@@ -38,7 +38,7 @@ statut: conforme | exacte | 1 | oui
 @ large
 * mireille tient compte
 ~ 1
-mireille {serious} [note]: Un pain, deux œufs, une orange : un écu vingt. Hier, c’était un écu **quatorze**.
+mireille {serious} [note] >loin: Un pain, deux œufs, une orange : un écu vingt. Hier, c’était un écu **quatorze**.
 * remi porte
 *! remi va 1.4,1.2
 remi {happy} [porte_]: Bonjour, madame Mireille ! Quelle belle journée !
@@ -48,10 +48,10 @@ mireille {smirk} [regarde_montre]: Belle, mais chère. Tout augmente !
 sora {happy} [salut]: Bonjour. Vous notez les prix tous les jours ?
 mireille {serious} [note]: Oui, le même panier, depuis onze ans. Comme ça, je vois exactement combien tout augmente.
 @ gros remi
-remi {happy} [explique]: Moi, l’inflation m’arrange ! J’ai emprunté pour acheter mon appartement. Les prix et les salaires montent, mais ce que je rembourse chaque mois ne change pas.
+remi {happy} [explique] >tous: Moi, l’inflation m’arrange ! J’ai emprunté pour acheter mon appartement. Les prix et les salaires montent, mais ce que je rembourse chaque mois ne change pas.
 mireille {tired} [croise]: Ma retraite non plus ne change pas, mon garçon. Alors chaque mois, je peux acheter un peu moins.
 ~ 0.8
-sora {serious} [pense]: La même inflation, et deux effets opposés : elle aide Rémi, et elle appauvrit Mireille.
+sora {serious} [pense] >tous: La même inflation, et deux effets opposés : elle aide Rémi, et elle appauvrit Mireille.
 # son door
 * jeanne apparait 0.4,3.4
 *! jeanne va 0.8,1.4
@@ -65,10 +65,10 @@ sora {surprised} [medaillon_]: Attendez. Là-haut, dans la tour… Quelqu’un n
 --- scene lieu=banque jeanne=poste emil=x1 sora=0,5.6 mus=analyse
 emil {worried} [salut]: Bonjour ! J’ai pris le train de nuit pour vous aider. J’ai apporté tous mes calculs.
 *! sora va -1.4,-0.6
-jeanne {serious} [croise]: Avant de parler de leurs cinq pour cent, je veux savoir une chose. Où irait cette économie si **personne** ne s’en mêlait ?
+jeanne {serious} [croise] >tous: Avant de parler de leurs cinq pour cent, je veux savoir une chose. Où irait cette économie si **personne** ne s’en mêlait ?
 sora {happy} [pense]: Donc une fois que tout s’est calmé, et que plus personne ne se trompe sur les prix.
 @ gros emil
-emil {happy} [explique]: Ça s’appelle l’**équilibre structurel** ! On le calcule dans l’ordre, comme on construit une maison : d’abord les murs, ensuite le toit.
+emil {happy} [explique] >tous: Ça s’appelle l’**équilibre structurel** ! On le calcule dans l’ordre, comme on construit une maison : d’abord les murs, ensuite le toit.
 jeanne {smirk} [invite]: Allez-y, montrez-nous.
 --- donnees fictives | L’économie d’Aetheris, avant la rumeur
 Demande agrégée | \(DA\) | \(Y = 104 - 2\pi\)
@@ -153,11 +153,11 @@ statut: conforme | exacte | 1 | oui
 *! sora va -2.7,1.4
 sora {surprised} [bouche]: **Nadia** ! Vous avez quitté Chronopolis ?
 nadia {serious} [precise]: Pour deux jours seulement. C’est Salim qui me remplace. Il compte tout, même les pigeons !
-emil {happy} [ecrit]: Elle a corrigé tous mes calculs **au crayon rouge**. C’est le plus beau jour de ma vie !
+emil {happy} [ecrit] >sora: Elle a corrigé tous mes calculs **au crayon rouge**. C’est le plus beau jour de ma vie !
 nadia {surprised} [nuque]: … Il manquait une virgule.
 ~ 0.6
 @ gros nadia
-nadia {serious} [explique]: Faire une prévision, ce n’est pas lire l’avenir. C’est se demander : « Quel chiffre annoncer pour qu’il soit **encore juste**, une fois que tout le monde l’aura entendu ? »
+nadia {serious} [explique] >sora: Faire une prévision, ce n’est pas lire l’avenir. C’est se demander : « Quel chiffre annoncer pour qu’il soit **encore juste**, une fois que tout le monde l’aura entendu ? »
 sora {surprised} [pense]: Parce que l’annonce change ce que les gens vont faire ?
 emil {happy} [oui]: Exactement ! C’est ce qui rend ce métier si difficile. Et si passionnant !
 --- donnees fictives | La nappe en papier
@@ -231,7 +231,7 @@ sol: 110. Or la demande est à 104, peut-être 106. Pour que « 5 % » devienne 
 - Prendre l’inflation de long terme (4 %) pour celle de la période de la surprise (3,5 %).
 - Oublier que la **prévision** fixe la position de l’OACT.
 --- scene lieu=cafe nadia=siege5 emil=siege6 sora=-2.7,1.4 mus=secret
-nadia {serious} [precise]: Pour arriver à cinq pour cent, il faudrait que la Banque centrale fabrique beaucoup trop d’argent : cent dix, au lieu de cent. Ils comptent donc sur quelqu’un pour le faire.
+nadia {serious} [precise] >tous: Pour arriver à cinq pour cent, il faudrait que la Banque centrale fabrique beaucoup trop d’argent : cent dix, au lieu de cent. Ils comptent donc sur quelqu’un pour le faire.
 ~ 0.7
 emil {surprised} [front]: Alors ce n’est pas une prévision. C’est une **commande** !
 @ gros sora
@@ -259,10 +259,10 @@ sora {surprised} [salut]: Bonjour, monsieur…
 * victor debout
 *! victor va -2.8,-0.6
 victor {serious} [serre_main]: Victor Hallgren. Il y a trente ans, c’est moi qui dirigeais cette banque.
-fabien {worried} [bouche]: Et si on dépensait plus, mais **sans le dire** ? Par surprise ?
+fabien {worried} [bouche] >jeanne: Et si on dépensait plus, mais **sans le dire** ? Par surprise ?
 ~ 0.7
-jeanne {serious} [croise]: {nom}, montrez-lui ce qui se passerait. Moi, il ne m’écoute plus.
-victor {smirk} [oui]: Prenez trois cas. Un : tout le monde est au courant. Deux : personne n’est au courant. Trois : les gens croient que demain sera comme hier.
+jeanne {serious} [croise] >sora: {nom}, montrez-lui ce qui se passerait. Moi, il ne m’écoute plus.
+victor {smirk} [oui] >tous: Prenez trois cas. Un : tout le monde est au courant. Deux : personne n’est au courant. Trois : les gens croient que demain sera comme hier.
 --- donnees fictives | Le grand coup de Fabien
 Avant la relance | \(DA\) | \(Y = 104 - 2\pi\)
 Après la relance | \(DA'\) | \(Y = 110 - 2\pi\)
@@ -348,14 +348,14 @@ o f | Une bonne politique monétaire peut augmenter durablement \(Y_n\). :: La m
 fabien {sad} [visage]: Donc ça ne marche que si on trompe les gens. Et une seule fois.
 jeanne {serious} [oui]: Une seule fois.
 ~ 0.8
-victor {serious} [soupire]: J’ai connu un gouverneur qui l’a fait, juste avant une élection. Tout le monde l’a remercié. Mais l’année suivante, quand il a promis deux pour cent d’inflation, plus personne ne l’a **cru**.
+victor {serious} [soupire] >tous: J’ai connu un gouverneur qui l’a fait, juste avant une élection. Tout le monde l’a remercié. Mais l’année suivante, quand il a promis deux pour cent d’inflation, plus personne ne l’a **cru**.
 @ gros sora
 sora {serious} [pense]: C’était vous ?
 ~ 1.4
 @ gros victor
 victor {sad} [-]: Non, c’était mon meilleur ami. Et c’est moi qui l’ai remplacé.
 ~ 0.8
-fabien {serious} [non]: Bon, je retire mon idée. … Il y a un formulaire, pour ça ?
+fabien {serious} [non] >jeanne: Bon, je retire mon idée. … Il y a un formulaire, pour ça ?
 jeanne {tender} [main_epaule]: Non, Fabien. Il suffit de le **dire**.
 --- suite
 + rel victor 1
@@ -372,10 +372,10 @@ statut: conforme (DA ne se déplace pas, D9 p. 33) | exacte | 1 | oui
 aurore {serious} [table]: L’Assemblée est ouverte. Les gens de Solyra ont demandé la parole. Asseyez-vous, monsieur. Non, **sur** le banc.
 lucio {smirk} [-]: Pardon ! À la mine, on s’assied par terre.
 *! sora va 0,1
-klara {serious} [explique]: Madame la présidente, nous fermons la moitié de la mine, comme promis. Le parc solaire se construit. Mais en attendant, l’énergie coûte plus cher. Partout.
-maya {worried} [precise]: Pas pour toujours. Pendant **un an**, peut-être deux.
+klara {serious} [explique] >aurore: Madame la présidente, nous fermons la moitié de la mine, comme promis. Le parc solaire se construit. Mais en attendant, l’énergie coûte plus cher. Partout.
+maya {worried} [precise] >aurore: Pas pour toujours. Pendant **un an**, peut-être deux.
 @ gros aurore
-aurore {worried} [front]: Donc les prix montent, **et** en même temps l’activité ralentit. Mes conseillers se contredisent : certains disent d’accélérer, les autres de freiner.
+aurore {worried} [front] >tous: Donc les prix montent, **et** en même temps l’activité ralentit. Mes conseillers se contredisent : certains disent d’accélérer, les autres de freiner.
 @ large
 sora {serious} [medaillon_]: C’est parce que le problème ne vient pas de la demande. Il vient de l’**offre** : produire coûte plus cher. Il faut savoir si c’est temporaire ou définitif.
 --- donnees fictives | Trois chocs d’offre
@@ -447,7 +447,7 @@ sol: 1 %, avec une production de 102. À long terme : 0 % et 104. Le progrès fa
 aurore {serious} [note]: Donc Solyra ne me demande pas d’argent. Elle me demande **du temps**.
 klara {determined} [oui]: Oui. Du temps, et qu’on ne s’affole pas.
 @ gros maya
-maya {serious} [coeur]: C’est temporaire, madame, je vous le promets. J’ai même noté la date de la fin des travaux.
+maya {serious} [coeur] >aurore: C’est temporaire, madame, je vous le promets. J’ai même noté la date de la fin des travaux.
 ~ 0.6
 aurore {smirk} [table]: L’Assemblée note la date aussi.
 # son maillet
@@ -472,7 +472,7 @@ statut: conforme | exacte | 1 | oui
 emil {worried} [telephone]: Oui… Non… C’est la neuvième région qui appelle ! Partout, ils ont signé des salaires en hausse de **cinq pour cent** !
 # son telephone
 *! sora va -1.4,-0.6 vite
-jeanne {determined} [table]: Pourtant, rien n’a changé. **Rien !** Ni les usines, ni la demande !
+jeanne {determined} [table] >tous: Pourtant, rien n’a changé. **Rien !** Ni les usines, ni la demande !
 @ gros theodora
 theodora {smirk} [-]: Une chose a changé : ce que les gens **croient**. Et c’est la seule chose qui compte.
 * theodora debout
@@ -480,8 +480,8 @@ theodora {smirk} [-]: Une chose a changé : ce que les gens **croient**. Et c’
 theodora {serious} [explique]: Si vous ne faites rien, l’économie va ralentir et des gens perdront leur travail. Ce sera votre faute. Mais si vous baissez vos taux **ce soir**, tout le monde garde sa place.
 ~ 0.8
 @ duo jeanne victor
-victor {serious} [croise]: Ne répondez pas tout de suite, Jeanne. Elle veut vous faire décider trop **vite**.
-jeanne {tired} [front]: {nom}, aidez-moi. Que se passe-t-il si je refuse ? Et si j’accepte ?
+victor {serious} [croise] >jeanne: Ne répondez pas tout de suite, Jeanne. Elle veut vous faire décider trop **vite**.
+jeanne {tired} [front] >sora: {nom}, aidez-moi. Que se passe-t-il si je refuse ? Et si j’accepte ?
 --- donnees fictives | Le soir de la prévision
 Demande, si Jeanne tient ses taux | \(DA\) | \(Y = 104 - 2\pi\)
 Demande, si Jeanne baisse ses taux | \(DA'\) | \(Y = 110 - 2\pi\)
@@ -548,7 +548,7 @@ sol: \(110 - 10 = 100\). Personne ne perd son emploi. Et le Cercle a l’air d�
 - Le cours appelle « stagflation » le cas où l’on cède, alors que la production reste structurelle. L’usage courant réserve ce mot à l’inflation **avec** une activité faible : c’est plutôt le cas où l’on tient.
 --- scene lieu=banque jeanne=poste emil=x1 victor=siege1 theodora=2.2,-1.8 nadia=0,7 cache=nadia sora=-1.4,-0.6 mus=decouverte
 ~ 0.6
-sora {surprised} [front]: Attendez. **Attendez !** Les onze institutions de Chronopolis !
+sora {surprised} [front] >tous: Attendez. **Attendez !** Les onze institutions de Chronopolis !
 # son door
 *! nadia entre 0,2.2 vite
 nadia {happy} [appelle]: Oui ! Je viens de comprendre, moi aussi ! Elles ne savaient rien du tout !
@@ -557,11 +557,11 @@ sora {determined} [explique]: Elles n’avaient aucune information secrète. Ell
 nadia {happy} [precise]: … et c’est ça qui a provoqué la crise ! La prévision est devenue **vraie** parce qu’elles y ont cru !
 ~ 0.6
 @ gros emil
-emil {surprised} [bouche]: Donc ils ne savent pas mieux prévoir que les autres. Ils ont juste été les plus **écoutés**.
+emil {surprised} [bouche] >tous: Donc ils ne savent pas mieux prévoir que les autres. Ils ont juste été les plus **écoutés**.
 + indice prophetie
 + rev anticipe Pas d’informations privilégiées. Ces institutions recevaient toutes la même prévision, au même moment. En y réagissant ensemble, elles ont contribué à la produire. Tu peux reclasser cet indice.
 @ duo theodora victor
-theodora {serious} [croise]: Et alors ? Le résultat est le même.
+theodora {serious} [croise] >tous: Et alors ? Le résultat est le même.
 victor {serious} [non]: Non, madame. Un médecin qui annonce une maladie ne la **donne** pas à son malade.
 ~ 1.2
 @ gros theodora
@@ -586,7 +586,7 @@ statut: conforme (rendement réel de la monnaie : −π, D9 p. 38) | exacte | 1 
 aurore {serious} [table]: Silence ! Monsieur Bellini, ce n’est **pas** une manifestation.
 marco {smirk} [-]: Pas encore, madame !
 *! sora va 0,0.6
-aurore {serious} [invite]: Madame Mireille Lavigne, vous avez demandé à parler. On vous écoute.
+aurore {serious} [invite] >mireille: Madame Mireille Lavigne, vous avez demandé à parler. On vous écoute.
 @ gros mireille
 mireille {serious} [note]: J’ai apporté mon carnet. Je note le prix du même panier depuis onze ans. Je ne connais pas vos statistiques, mais je connais mon **panier**.
 ~ 0.5
@@ -595,7 +595,7 @@ mireille {sad} [-]: L’an dernier, à la fin du mois, je pouvais offrir un livr
 @ duo remi mireille
 remi {worried} [nuque]: Moi… moi, l’inflation m’arrange, parce que ma dette devient plus facile à rembourser. Je suis désolé, madame Mireille.
 mireille {tender} [non]: Il faut le dire, mon garçon. On est là pour ça.
-aurore {surprised} [pense]: La même inflation aide l’un et appauvrit l’autre. Alors, qu’est-ce que je dois **décider** ?
+aurore {surprised} [pense] >tous: La même inflation aide l’un et appauvrit l’autre. Alors, qu’est-ce que je dois **décider** ?
 sora {serious} [precise]: Avant de voter, calculons ce qu’elle change pour chaque personne.
 --- donnees fictives | Deux voisins de palier
 Mireille | retraite **fixe** | 24 000 écus par an
@@ -699,16 +699,16 @@ aurore {smirk} [table]: Silence. … Enfin, dans une minute.
 *! elena sort lent
 ~ 1
 *! sora va 1.2,6 vite
-sora {surprised} [cherche]: Elle était là. Au dernier rang. Ma mère.
+sora {surprised} [cherche] >loin: Elle était là. Au dernier rang. Ma mère.
 ~ 0.8
 * sora posture genou
 * sora tient lettre
 ~ 1
 * sora posture stand
 @ gros sora
-sora {sad} [-]: Elle a laissé tomber un dessin. « Pour maman. Reviens vite. »
+sora {sad} [-] >loin: Elle a laissé tomber un dessin. « Pour maman. Reviens vite. »
 ~ 1.6
-sora {sad} [bouche]: C’est **mon** écriture. J’avais sept ans.
+sora {sad} [bouche] >loin: C’est **mon** écriture. J’avais sept ans.
 + indice dessin
 --- suite
 + rel mireille 1

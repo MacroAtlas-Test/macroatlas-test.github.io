@@ -29,10 +29,10 @@ statut: conforme | approchée (n × g ≈ 0) | 1 | oui
 ~ 1.6
 tomas {happy} [appelle]: {nom} ! Par ici ! Attention à la poutre !
 *! sora va maren
-sora {happy} [salut]: Tomas ! Tu as déjà trouvé du travail ?
-tomas {happy} [rit]: Je suis arrivé ce matin, et on m’a tout de suite donné une pelle. Ici, on reconstruit la ville : la guerre a presque tout détruit.
 * maren lache
-maren {serious} [serre_main]: Bonjour, je suis Maren. C’est moi qui dirige la reconstruction. Avant la guerre, je travaillais à l’usine.
+sora {happy} [salut] >tomas: Tomas ! Tu as déjà trouvé du travail ?
+tomas {happy} [rit]: Je suis arrivé ce matin, et on m’a tout de suite donné une pelle. Ici, on reconstruit la ville : la guerre a presque tout détruit.
+maren {serious} [serre_main] >sora: Bonjour, je suis Maren. C’est moi qui dirige la reconstruction. Avant la guerre, je travaillais à l’usine.
 sora {serious} [montre_cote]: Combien avez-vous perdu ?
 maren {tired} [visage]: Trente-six pour cent des machines et des bâtiments, en onze jours. Il avait fallu quarante ans pour les construire.
 ~ 0.6
@@ -43,10 +43,10 @@ maren {smirk} [croise]: C’est exactement ce que je pense. Venez à la Maison d
 --- aller lieu:plan | Entre à la Maison de la Reconstruction | Au centre de Forgédon, sur la grande avenue.
 --- scene lieu=plan maren=poste leo=siege2 sora=0,3.4 mus=science
 *! sora va -1,-0.8
-maren {serious} [montre]: Le conseil me pose toujours la même question : « Est-ce que la ville redeviendra comme avant ? Et dans combien de temps ? »
-leo {smirk} [hausse]: Et maman répond toujours : « Travaillez, on verra bien. »
-maren {smirk} [precise]: C’est mon fils, Léo. Il a dix-neuf ans, et il veut de vraies réponses.
-leo {serious}: J’aimerais juste savoir si tout ce travail sert à quelque chose.
+maren {serious} [montre] >sora: Le conseil me pose toujours la même question : « Est-ce que la ville redeviendra comme avant ? Et dans combien de temps ? »
+leo {smirk} [hausse] >sora: Et maman répond toujours : « Travaillez, on verra bien. »
+maren {smirk} [precise] >sora: C’est mon fils, Léo. Il a dix-neuf ans, et il veut de vraies réponses.
+leo {serious} >sora: J’aimerais juste savoir si tout ce travail sert à quelque chose.
 sora {happy} [explique]: Il existe un modèle qui répond exactement à ta question : le modèle de **Solow**. Il est très simplifié, mais il est très utile.
 leo {smirk} [croise]: S’il est trop simplifié, pourquoi on lui ferait confiance ?
 @ gros sora
@@ -123,9 +123,9 @@ sol: \(2 + 0{,}5 \times 2{,}43 \approx 3{,}21\) % par an. Forgédon grandit plus
 --- scene lieu=plan maren=poste leo=siege2 sora=-1,-0.8 tomas=x1 mus=chantier
 leo {surprised} [pense]: Donc la ville va retrouver son niveau d’avant toute seule ?
 maren {smirk} [non]: Pas toute seule ! Il faut mettre de côté vingt pour cent de tout ce qu’on produit, chaque année, pour acheter des machines.
-tomas {serious} [pense]: Dans mon village, quand on produisait plus, on faisait plus d’enfants. Ici, vous achetez des machines. C’est ça, la différence.
+tomas {serious} [pense] >tous: Dans mon village, quand on produisait plus, on faisait plus d’enfants. Ici, vous achetez des machines. C’est ça, la différence.
 @ gros leo
-leo {serious} [oui]: D’accord, j’ai compris. Mais ça prend vingt ans, maman… J’en aurai trente-neuf !
+leo {serious} [oui] >maren: D’accord, j’ai compris. Mais ça prend vingt ans, maman… J’en aurai trente-neuf !
 maren {tender} [soupire]: Je sais.
 *! maren va leo
 maren {determined} [main_epaule]: J’ai une idée pour aller plus vite. Mais elle ne va plaire à personne.
@@ -142,7 +142,7 @@ statut: conforme | exacte | 1 | oui
 --- scene lieu=ateliers maren=x1 tomas=x3 sora=0,5 mus=usines
 * tomas marteau 2
 *! sora va maren
-maren {serious} [explique]: Voilà mon idée. Aujourd’hui, on épargne vingt pour cent de ce qu’on produit. Passons à **trente** ! On aura plus de machines, plus vite.
+maren {serious} [explique] >tous: Voilà mon idée. Aujourd’hui, on épargne vingt pour cent de ce qu’on produit. Passons à **trente** ! On aura plus de machines, plus vite.
 tomas {worried} [essuie]: Trente ? Mais il restera combien, pour vivre ?
 maren {tired} [compte]: Septante pour cent. Moins de viande, et pas de chaussures neuves pendant deux hivers.
 sora [pense]: Et après ?
@@ -210,7 +210,7 @@ o p | Le capital par travailleur efficace est plus grand. :: Il passe de 4 à 9.
 - Oublier la **chute** immédiate de la consommation.
 - Confondre variables intensives (paliers) et variables par tête (droites qui montent en échelle log).
 --- scene lieu=ateliers maren=x1 tomas=x3 leo=x2 sora=-2.6,2.6 mus=confidence
-maren {tired} [soupire]: Donc le niveau de vie baisse d’abord, puis il monte. Je leur montrerai les deux, honnêtement.
+maren {tired} [soupire] >sora: Donc le niveau de vie baisse d’abord, puis il monte. Je leur montrerai les deux, honnêtement.
 @ gros leo
 leo {serious} [croise]: Il y a une chose que ta courbe ne dit pas, maman.
 maren: Quoi donc ?
@@ -219,7 +219,7 @@ leo {sad} [hausse]: Ceux qui se privent, c’est nous. Ceux qui en profiteront, 
 maren {tender} [coeur]: C’est vrai. Ton père le savait. Il disait toujours : « Je construis cette usine pour que Léo ait une vie plus facile que la mienne. »
 * leo regarde bas
 leo {sad} [nuque]: … Tu ne me l’avais jamais dit.
-tomas {tender} [essuie]: Bon. Moi, je retourne travailler, sinon je vais me mettre à pleurer.
+tomas {tender} [essuie] >tous: Bon. Moi, je retourne travailler, sinon je vais me mettre à pleurer.
 --- suite
 + rel maren 1
 + rel leo 1
@@ -235,7 +235,7 @@ statut: conforme | exacte | 1 | oui
 maren {angry} [front]: Vous n’allez pas me croire. Le conseil a adoré mes courbes. **Trop**, même : maintenant, ils veulent épargner soixante pour cent !
 sora {surprised}: Soixante ?!
 leo {smirk} [explique]: Ils disent : « Si trente, c’est bien, soixante, c’est deux fois mieux. »
-maren {worried} [hausse]: Et je ne sais pas quoi répondre. Plus de machines, c’est toujours mieux, non ?
+maren {worried} [hausse] >sora: Et je ne sais pas quoi répondre. Plus de machines, c’est toujours mieux, non ?
 *! sora va 0,1.8
 sora {serious} [montre]: Non. Une machine s’use, il faut la réparer. Avec énormément de machines, presque tout votre travail sert à les réparer. Il ne reste plus rien pour vivre.
 @ gros leo
@@ -298,7 +298,7 @@ o a | Forgédon à 30 % :: 30 % est encore à gauche de 50 %.
 - Croire que la règle d’or est un **ordre** : elle ne dit rien du sacrifice à faire pour y arriver.
 - Confondre \(s^{OR} = \alpha\) avec une valeur universelle de 50 % : ici, \(\alpha\) vaut 0,5 par hypothèse.
 --- scene lieu=temoin maren=x1 leo=x2 sora=0,1.8 mus=apaise
-maren {happy} [rit]: « Trop de machines, et on ne vit plus que pour les réparer. » Je vais leur répéter cette phrase.
+maren {happy} [rit] >sora: « Trop de machines, et on ne vit plus que pour les réparer. » Je vais leur répéter cette phrase.
 leo {smirk} [oui]: Écris-la en lettres d’or !
 @ gros leo
 leo {worried} [lettre]: Au fait… j’ai reçu deux lettres ce matin. L’usine me propose un travail dès lundi. Et l’université Académia m’accepte aussi. Dès lundi.
@@ -321,7 +321,7 @@ statut: conforme | exacte | 1 | oui
 leo {surprised} [montre_haut]: C’est… grand.
 maren {smirk} [croise]: Et c’est surtout mal chauffé !
 *! sora va -0.6,2
-leo {worried} [compte]: J’ai fait mes comptes cette nuit. À l’usine : trente mille par an, tout de suite. À l’université : une bourse de six mille pendant quatre ans, puis peut-être quarante mille.
+leo {worried} [compte] >tous: J’ai fait mes comptes cette nuit. À l’usine : trente mille par an, tout de suite. À l’université : une bourse de six mille pendant quatre ans, puis peut-être quarante mille.
 sora [explique]: C’est comme acheter une machine : ça coûte cher au début, et ça rapporte ensuite. Sauf que la machine, c’est **toi**.
 leo {smirk} [hausse]: Moi, une machine ?
 @ duo leo sora
@@ -427,10 +427,10 @@ statut: conforme | exacte | 1 | oui
 --- scene lieu=plan maren=poste tomas=siege1 leo=siege2 sora=0,3.6 mus=mystere jour=18
 * maren tient dossier
 *! sora va -0.8,-0.8
-maren {serious} [dossier_]: Quelqu’un a déposé cette offre, sans dire son nom. Un fonds veut nous prêter la moitié de l’argent de la reconstruction, presque sans intérêt.
+maren {serious} [dossier_] >sora: Quelqu’un a déposé cette offre, sans dire son nom. Un fonds veut nous prêter la moitié de l’argent de la reconstruction, presque sans intérêt.
 tomas {happy} [applaudit]: C’est formidable !
 leo {worried} [pense]: C’est trop beau. Qui prête autant d’argent sans dire son nom ?
-maren {serious} [precise]: Ils ont ajouté un argument : « Sans nous, vous ne rattraperez jamais les pays riches. Avec nous, tous les pays finiront au même niveau. C’est la loi de la convergence. »
+maren {serious} [precise] >tous: Ils ont ajouté un argument : « Sans nous, vous ne rattraperez jamais les pays riches. Avec nous, tous les pays finiront au même niveau. C’est la loi de la convergence. »
 @ gros sora
 sora {serious} [pense]: « Tous au même niveau » ? Le modèle de Solow ne dit pas ça du tout !
 maren {determined} [table]: Alors montrez-moi ce qu’il dit vraiment. Avant que je signe.
@@ -497,17 +497,17 @@ o h | Une meilleure technique :: \(A\) multiplie tout.
 - Oublier que l’épargne doit devenir un **investissement**.
 --- scene lieu=plan maren=poste tomas=siege1 leo=siege2 sora=-0.8,-0.8 mus=important jour=19.5
 * maren tient dossier
-maren {angry} [lit_]: Et regardez page 41 : « Toutes les statistiques de la ville, sur l’économie et sur la santé, appartiendront au prêteur et resteront secrètes. »
+maren {angry} [lit_] >tous: Et regardez page 41 : « Toutes les statistiques de la ville, sur l’économie et sur la santé, appartiendront au prêteur et resteront secrètes. »
 * leo debout
 leo {angry} [poing]: La santé aussi ?! Ils sauraient qui est malade, et nous, on n’aurait plus le droit de savoir ?
 * maren lache
-maren {determined} [table]: Pas question ! On reconstruira cette ville nous-mêmes, même si ça prend vingt ans. Mais je ne vendrai pas nos **chiffres**. Sans eux, on ne peut plus se défendre.
+maren {determined} [table] >tous: Pas question ! On reconstruira cette ville nous-mêmes, même si ça prend vingt ans. Mais je ne vendrai pas nos **chiffres**. Sans eux, on ne peut plus se défendre.
 @ gros sora
 ~ 0.6
-sora {serious} [montre]: Regardez le tampon, en bas de la page.
+sora {serious} [montre] >tous: Regardez le tampon, en bas de la page.
 tomas {worried} [bouche]: Un cercle qui n’est pas fermé.
 # medaillon tremble
-sora {serious} [medaillon_]: C’est la troisième fois que je vois ce cercle. À Lumina, à Cendréblé, et maintenant ici.
+sora {serious} [medaillon_] >tous: C’est la troisième fois que je vois ce cercle. À Lumina, à Cendréblé, et maintenant ici.
 leo {serious} [precise]: Alors ce n’est pas un hasard.
 + indice contrat
 sora {smirk}: Tu ferais un bon chercheur, Léo.
@@ -525,7 +525,7 @@ tomas {happy} [montre_cote]: Mes enfants arrivent samedi ! Le petit veut voir un
 sora {happy} [rit]: Alors tu vas rester ici ?
 tomas {tender} [oui]: Je crois, oui. J’ai déposé mon premier brevet, pour ma charrue. Ici, quand on invente quelque chose, ça sert à tout le monde, et ça reste.
 * leo prend billets
-leo {smirk} [tend]: Tiens, ton billet pour Idéon. C’est moi qui te l’offre, avec ma première bourse d’étudiant.
+leo {smirk} [tend] >sora: Tiens, ton billet pour Idéon. C’est moi qui te l’offre, avec ma première bourse d’étudiant.
 sora {tender} [coeur]: Merci, Léo.
 @ duo leo sora
 leo {serious} [nuque]: Tu m’écriras, si tu trouves qui se cache derrière ce cercle ?

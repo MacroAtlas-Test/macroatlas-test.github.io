@@ -40,19 +40,19 @@ maya {angry} [montre_haut]: Et le jour où la mine sera vide, tu leur diras quoi
 ~ 0.6
 *! sora avance 1.2
 sora {worried} [nuque]: Bonjour… Je peux revenir plus tard.
-klara {tired} [visage]: Non, non, restez. C’est tous les jours comme ça. Je suis Klara, la directrice de la mine. Et ça, c’est ma fille.
-maya {serious} [serre_main]: « Ça » s’appelle Maya ! Je suis ingénieure. Je veux construire un parc solaire sur la colline. J’attends l’accord de la ville depuis trois ans.
+klara {tired} [visage] >sora: Non, non, restez. C’est tous les jours comme ça. Je suis Klara, la directrice de la mine. Et ça, c’est ma fille.
+maya {serious} [serre_main] >sora: « Ça » s’appelle Maya ! Je suis ingénieure. Je veux construire un parc solaire sur la colline. J’attends l’accord de la ville depuis trois ans.
 @ gros klara
 klara {serious} [croise]: Parce que ça coûte cher **maintenant**.
 maya {smirk} [hausse]: Et la mine, elle coûtera cher **plus tard**. Mais ça, personne n’en parle.
-sora [pense]: En fait, vous pensez toutes les deux à la vallée. Mais pas au même moment : l’une à aujourd’hui, l’autre à demain.
+sora [pense] >tous: En fait, vous pensez toutes les deux à la vallée. Mais pas au même moment : l’une à aujourd’hui, l’autre à demain.
 klara {tired} [montre_cote]: Venez avec nous au conseil. Le docteur Nord va nous parler d’environnement et d’économie.
 --- aller lieu:conseil | Entre au Conseil régional | Le grand bâtiment au bout de la place.
 --- scene lieu=conseil nord=tribune klara=siege1 maya=siege8 sora=poste mus=analyse
-nord {serious} [explique]: Bonjour à toutes. En 1972, des chercheurs publient le rapport **Meadows**. Son message : on ne peut pas produire toujours plus sur une planète qui, elle, ne grandit pas.
+nord {serious} [explique] >tous: Bonjour à toutes. En 1972, des chercheurs publient le rapport **Meadows**. Son message : on ne peut pas produire toujours plus sur une planète qui, elle, ne grandit pas.
 klara {smirk} [hausse]: C’était en 1972, et on est toujours là.
 nord {smirk} [oui]: Oui, mais les ressources diminuent.
-nord {serious} [compte]: En 1987, le rapport **Brundtland** donne une définition du développement durable : vivre bien aujourd’hui, **sans empêcher** nos enfants et petits-enfants de vivre bien à leur tour.
+nord {serious} [compte] >tous: En 1987, le rapport **Brundtland** donne une définition du développement durable : vivre bien aujourd’hui, **sans empêcher** nos enfants et petits-enfants de vivre bien à leur tour.
 @ gros maya
 maya {serious} [croise]: D’accord. Mais si on perd une forêt et qu’on gagne une usine, est-ce que ça se compense ?
 nord {surprised} [precise]: C’est exactement la bonne question ! Certains disent oui, d’autres disent non. On va la traduire en chiffres.
@@ -112,11 +112,11 @@ sol: C’est \(\sigma = 2\) : assez grand pour que l’on puisse remplacer l’u
 - Oublier un des trois piliers : le **social**.
 - Écrire que le rapport Brundtland a été demandé par le Club de Rome, comme la diapositive : il vient de la **Commission mondiale sur l’environnement et le développement**, créée par l’ONU. Le Club de Rome avait demandé le rapport Meadows.
 --- scene lieu=conseil nord=tribune klara=siege1 maya=siege8 sora=poste mus=confidence
-klara {serious} [pense]: Donc certaines choses ne se remplacent pas. Comme une chaussure gauche et une chaussure droite : il faut les deux. J’ai compris, docteur, et ça m’énerve.
+klara {serious} [pense] >nord: Donc certaines choses ne se remplacent pas. Comme une chaussure gauche et une chaussure droite : il faut les deux. J’ai compris, docteur, et ça m’énerve.
 * maya debout
 maya {surprised} [bouche]: Tu as **compris** ? Vraiment ?
 * klara debout
-klara {tired} [non]: Comprendre, ce n’est pas être d’accord. Moi, j’ai quatre cents familles à nourrir. Venez voir la mine avant de me juger.
+klara {tired} [non] >sora: Comprendre, ce n’est pas être d’accord. Moi, j’ai quatre cents familles à nourrir. Venez voir la mine avant de me juger.
 sora {serious} [oui]: Avec plaisir.
 --- suite
 + rel klara 1
@@ -312,16 +312,16 @@ fiches: 5.4 5.4.1 5.4.2 5.4.3 5.4.4 5.4.5 5.5 5.5.1 5.5.2 5.5.3
 statut: conforme (fonction de dommage corrigée, D5 p. 25 et 27) | exacte | 1 | oui
 --- aller lieu:climat | Monte à la station climatique | À l’est de la place. Le Dr Nord y vit presque.
 --- scene lieu=climat nord=poste maya=x1 sora=0,5 mus=climat
-nord {serious} [tape]: Vous arrivez au bon moment. J’ai calculé la température de la Terre jusqu’en 2200. Je l’ai fait trois fois, en espérant m’être trompé.
+nord {serious} [tape] >tous: Vous arrivez au bon moment. J’ai calculé la température de la Terre jusqu’en 2200. Je l’ai fait trois fois, en espérant m’être trompé.
 *! sora va -2.4,-1
 maya {worried} [croise]: Et alors ?
 nord {tired} [non]: Je ne me suis pas trompé.
 *! nord va x2
-nord {serious} [explique]: Imaginez une baignoire qui se remplit. Chaque année, on ajoute du carbone dans l’air, et il ne repart presque pas. La température dépend de **tout** ce qu’on a ajouté depuis le début.
+nord {serious} [explique] >tous: Imaginez une baignoire qui se remplit. Chaque année, on ajoute du carbone dans l’air, et il ne repart presque pas. La température dépend de **tout** ce qu’on a ajouté depuis le début.
 sora {serious} [pense]: Alors, même si on en ajoute un peu moins chaque année…
 nord {serious} [oui]: … la baignoire continue de se remplir. Plus lentement, c’est tout.
 @ gros nord
-nord {smirk} [front]: Et attention, j’ai trouvé une erreur dans une formule officielle. Avec cette erreur, un degré de plus rendrait le monde quatre cents fois **plus riche** !
+nord {smirk} [front] >tous: Et attention, j’ai trouvé une erreur dans une formule officielle. Avec cette erreur, un degré de plus rendrait le monde quatre cents fois **plus riche** !
 maya {surprised} [rit]: C’est une excellente nouvelle !
 nord {smirk} [soupire]: Oui… sauf que c’est faux. Il manque un « 1 + » dans la formule.
 --- donnees fictives (calibration du cours) | Le climat dans le modèle de Solow
@@ -389,20 +389,20 @@ plot: kuznets
 - Confondre le **flux** (émissions de l’année) et le **stock** (carbone accumulé).
 - Répéter, comme la diapositive D5 p. 31, que les dommages touchent « le taux mais pas le niveau » : le niveau reste bien **inférieur** au scénario sans dommages.
 --- scene lieu=climat nord=x2 maya=x1 klara=0,5 cache=klara sora=-2.4,-1 mus=climat
-nord {tired} [soupire]: Je montre ces courbes depuis dix-neuf ans. Les gens applaudissent. Et puis ils vont déjeuner.
+nord {tired} [soupire] >tous: Je montre ces courbes depuis dix-neuf ans. Les gens applaudissent. Et puis ils vont déjeuner.
 # son door
 *! klara entre centre
 maya {surprised}: Maman ? Qu’est-ce que tu fais là ?
 klara {serious} [croise]: Je suis venue voir, moi aussi.
 ~ 0.7
-klara {worried} [montre_haut]: C’est cette courbe-là ? Celle qui monte à la fin ?
+klara {worried} [montre_haut] >nord: C’est cette courbe-là ? Celle qui monte à la fin ?
 nord {serious} [oui]: Oui.
 @ gros klara
-klara {tired} [compte]: En 2100… ma petite-fille aurait quatre-vingts ans.
+klara {tired} [compte] >maya: En 2100… ma petite-fille aurait quatre-vingts ans.
 maya {surprised} [bouche]: Tu n’as pas de petite-fille.
 klara {tender} [hausse]: Non. Pas encore.
 ~ 1
-klara {serious} [regarde_montre]: Le conseil vote demain. Je veux entendre **toutes** les solutions. Même celles que je n’aime pas.
+klara {serious} [regarde_montre] >tous: Le conseil vote demain. Je veux entendre **toutes** les solutions. Même celles que je n’aime pas.
 --- suite
 + rel klara 1
 + rel maya 1
@@ -416,13 +416,13 @@ statut: conforme | exacte | 1 | oui
 --- aller lieu:conseil | Le Conseil régional se réunit | C’est le jour du vote.
 --- scene lieu=conseil klara=siege1 maya=tribune nord=siege6 sora=0.2,5.6 mus=important jour=14
 *! sora va poste
-maya {serious} [explique]: La mine rapporte de l’argent, mais elle salit la rivière et l’air. Et ça, personne ne le paie. Ce sont les voisins, et plus tard les enfants, qui en souffrent.
+maya {serious} [explique] >tous: La mine rapporte de l’argent, mais elle salit la rivière et l’air. Et ça, personne ne le paie. Ce sont les voisins, et plus tard les enfants, qui en souffrent.
 klara {serious} [croise]: Donne-moi un chiffre.
 maya {determined} [precise]: Quinze écus par tonne de minerai.
-nord {smirk} [precise]: C’est juste, j’ai vérifié. Un coût qu’on fait supporter aux autres sans le payer, ça s’appelle une **externalité**.
+nord {smirk} [precise] >tous: C’est juste, j’ai vérifié. Un coût qu’on fait supporter aux autres sans le payer, ça s’appelle une **externalité**.
 @ gros klara
-klara {angry} [table]: Et si nous payons, mais pas les vallées voisines ? Nos clients iront chez elles, et l’air sera **aussi sale**.
-sora {serious} [pense]: C’est une très bonne objection. Il faut y répondre sérieusement.
+klara {angry} [table] >tous: Et si nous payons, mais pas les vallées voisines ? Nos clients iront chez elles, et l’air sera **aussi sale**.
+sora {serious} [pense] >tous: C’est une très bonne objection. Il faut y répondre sérieusement.
 --- donnees fictives, avec un repère du cours | Le dossier du vote
 Coût de production d’une tonne | | 40 écus
 Dommage causé aux autres | | 15 écus par tonne
@@ -497,7 +497,7 @@ maya {surprised} [coeur]: Maman…
 klara {determined} [precise]: Je vote pour le parc solaire. Mais à une condition : chaque mineur doit avoir un nouveau travail garanti avant de partir. **Tous**, sans exception.
 maya {happy} [serre_main]: Tous. Promis.
 klara {tender} [main_epaule]: Et tu mettras un banc là-haut. J’ai mal aux genoux.
-nord {tender} [essuie_larme]: Excusez-moi… j’ai une poussière dans l’œil.
+nord {tender} [essuie_larme] >tous: Excusez-moi… j’ai une poussière dans l’œil.
 @ large
 ~ 1.2
 --- suite
@@ -559,14 +559,14 @@ hector {peace} [-]: Alors le carnet est à toi. Et les lettres aussi. Tu les lir
 === scene matin at=2,-58,3.14 klara=2.6,1.6 maya=1.6,2.2 sora=0,-0.6 jour=6.9 mus=silence sobre=1 fondu=2.6
 @ large
 ~ 2
-klara {sad} [-]: On gardera la maison comme il l’a laissée. Avec la fenêtre ouverte.
-maya {sad} [coeur]: Avant-hier, il a réparé l’horloge de la gare. Elle n’avait jamais été à l’heure.
+klara {sad} [-] >sora: On gardera la maison comme il l’a laissée. Avec la fenêtre ouverte.
+maya {sad} [coeur] >sora: Avant-hier, il a réparé l’horloge de la gare. Elle n’avait jamais été à l’heure.
 ~ 1
-sora {sad} [-]: Merci.
+sora {sad} [-] >tous: Merci.
 *! sora va 0,-7 lent
 @ gros sora
 # son tic
 ~ 1.2
-sora {sad} [medaillon_]: Pierre, le long terme, est toujours là. Mais maintenant, c’est l’autre cadran qui bat. Celui de Mercure.
+sora {sad} [medaillon_] >loin: Pierre, le long terme, est toujours là. Mais maintenant, c’est l’autre cadran qui bat. Celui de Mercure.
 ~ 2
 `);

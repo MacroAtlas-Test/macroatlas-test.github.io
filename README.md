@@ -10,6 +10,21 @@ Site de révision en français pour **Analyse économique : Macroéconomie** (HE
 
 Aucune connexion Internet ni serveur n'est nécessaire : les formules (MathJax), les graphiques, la 3D et les musiques sont fournis dans le dossier. La progression est enregistrée dans le navigateur.
 
+## Version 21 (gestes, cinématiques, téléphone)
+
+L'histoire, les questions, les corrigés, les voix et les musiques n'ont pas changé.
+
+- **Contacts** : chaque partie du corps (tête, buste, bras, avant-bras, mains, cuisses, jambes) a sa propre forme solide, vêtements compris, et les personnages en tiennent compte entre eux. Il reste quelques contacts d'un ou deux centimètres quand deux personnes se tiennent ou s'embrassent.
+- **Capes et écharpes** : elles tombent derrière les bras, passent par-dessus les vêtements et s'écartent quand un bras bouge.
+- **Marche et course** : le corps reste droit, le premier pas n'est plus une grande fente, les bras se balancent moins, les virages et les arrêts sont arrondis.
+- **Au repos** : plus d'essoufflement après l'effort, une respiration lente, très peu de mouvements.
+- **Fluidité des gestes** : un geste accompagne toute la phrase au lieu de s'arrêter et de repartir, et il avance d'un pas régulier même quand l'écran saute une image.
+- **Cinématiques** : les personnages sont déjà en train de vivre quand la scène s'ouvre, et celui qui parle se tourne vers la bonne personne (228 répliques corrigées). Par exemple, quand Maren se présente, elle serre la main de ton personnage et non celle de Tomas, qui travaille déjà avec elle.
+- **Voix** : la fin de 232 répliques s'éteint maintenant en douceur au lieu de s'arrêter net.
+- **Dehors** : 70 % de points clairs en moins dans l'air.
+- **Téléphone** : la 3D s'affiche, l'écran se met en paysage et le jeu prend exactement la taille de l'écran, sans défilement. Le plein écran demande de toucher l'écran une fois : c'est une règle des navigateurs. Le bouton « Installer le jeu » permet ensuite de l'ouvrir directement en plein écran.
+- **Un souci d'affichage sur un appareil ?** Ouvre `jeu.html?essai=1` : la page affiche ce que la carte graphique accepte ou refuse.
+
 ## Version 20 (fluidité, corps, mouvements, souris)
 
 L'histoire, les questions, les corrigés et les musiques n'ont pas changé.

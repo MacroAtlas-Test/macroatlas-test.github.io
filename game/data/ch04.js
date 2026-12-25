@@ -264,16 +264,16 @@ sol: \(100 - 6{,}2 - 10{,}2 = 83{,}6\,\%\) : 40,3 % pour la recherche, 43,3 % de
 - Juger la marge en oubliant les échecs (biais de survie).
 - Compter les brevets pour compter les idées : le secret et la qualité leur échappent.
 --- scene lieu=calque calque=poste mara=x1 sora=-0.6,1.4 mus=confidence
-calque {serious} [soupire]: Je vais être honnête. Si Mara arrête ses recherches, moi aussi je devrai fermer, dans deux ans.
+calque {serious} [soupire] >sora: Je vais être honnête. Si Mara arrête ses recherches, moi aussi je devrai fermer, dans deux ans.
 mara {tired} [croise]: Et si j’interdis les copies, l’enfant qui attend dehors n’aura pas de médicament cet hiver.
-sora {serious} [explique]: Alors vous avez besoin l’un de l’autre.
+sora {serious} [explique] >tous: Alors vous avez besoin l’un de l’autre.
 @ duo mara calque
-mara {smirk} [hausse]: Votre musique est horrible, en tout cas.
+mara {smirk} [hausse] >calque: Votre musique est horrible, en tout cas.
 calque {happy} [rit]: C’est une copie aussi.
 ~ 0.7
-calque {worried} [cherche]: Au fait, je dois vous dire quelque chose. La Fondation Pérenne m’a proposé beaucoup d’argent. Pas pour vendre plus. Pour que j’**arrête** de vendre.
+calque {worried} [cherche] >tous: Au fait, je dois vous dire quelque chose. La Fondation Pérenne m’a proposé beaucoup d’argent. Pas pour vendre plus. Pour que j’**arrête** de vendre.
 mara {surprised} [bouche]: Elle veut acheter celle qui invente **et** celui qui copie ?
-sora {serious} [pense]: Donc elle ne veut pas aider la recherche. Elle veut être la seule à posséder la formule.
+sora {serious} [pense] >tous: Donc elle ne veut pas aider la recherche. Elle veut être la seule à posséder la formule.
 --- suite
 + rel mara 1
 + rel calque 1
@@ -290,7 +290,7 @@ statut: conforme | exacte (démonstration de g* hors programme) | 1 | oui
 mara {angry} [dossier_]: Regarde ! Le laboratoire Ambre et le laboratoire Cobalt ont inventé le même appareil. Ils sont venus le déposer le même jour, à **quatre minutes** d’écart !
 sora {surprised}: L’un a copié l’autre ?
 mara {tired} [non]: Même pas ! Ils ne se connaissaient pas. Ils ont travaillé trois ans chacun, et l’un des deux a travaillé pour rien.
-calque {smirk} [explique]: Voilà pourquoi je préfère copier. Au moins, je sais que quelqu’un a déjà trouvé.
+calque {smirk} [explique] >tous: Voilà pourquoi je préfère copier. Au moins, je sais que quelqu’un a déjà trouvé.
 * mara lache
 mara {serious} [compte]: Dans la recherche, il y a deux effets. Les découvertes des autres nous aident à avancer. Mais plus on est nombreux, plus on risque de chercher la même chose.
 sora {happy} [oui]: Un effet qui aide, et un effet qui gêne. On peut mesurer les deux.
@@ -354,8 +354,8 @@ mara {serious} [compte]: Ils ont tous été achetés par la Fondation ! Huit lab
 @ gros sora
 sora {serious} [pense]: Si elle voulait aider les chercheurs à ne pas travailler pour rien, elle publierait **plus** de découvertes. Pas moins.
 mara {angry} [poing]: Donc elle les **cache**. Elle achète les idées pour que personne d’autre ne les ait.
-calque {worried} [nuque]: Mais qui se cache derrière cette Fondation ?
-sora {determined}: C’est ce que je veux savoir. Suivons l’argent.
+calque {worried} [nuque] >sora: Mais qui se cache derrière cette Fondation ?
+sora {determined} >tous: C’est ce que je veux savoir. Suivons l’argent.
 --- suite
 + rel mara 1
 + rel calque 1
@@ -488,9 +488,9 @@ calque {worried} [bouche]: Oh non.
 mara {happy} [applaudit]: Et c’est **ton** idée ! Tu viens d’inventer quelque chose !
 calque {worried} [front]: Ne le dis à personne. J’ai une réputation de copieur, moi.
 # medaillon
-sora {serious} [medaillon_]: Regardez le médaillon. À Solyra, l’aiguille du long terme ne monte plus. On dirait que la ville s’épuise.
+sora {serious} [medaillon_] >tous: Regardez le médaillon. À Solyra, l’aiguille du long terme ne monte plus. On dirait que la ville s’épuise.
 ~ 0.8
-sora {surprised} [lettre_]: Et j’ai reçu un mot d’Hector : « Rejoins-moi à Solyra-les-Mines. J’ai quelque chose d’important à te dire. N’attends pas trop. »
+sora {surprised} [lettre_] >tous: Et j’ai reçu un mot d’Hector : « Rejoins-moi à Solyra-les-Mines. J’ai quelque chose d’important à te dire. N’attends pas trop. »
 @ large
 ~ 1.2
 `);

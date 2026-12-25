@@ -26,11 +26,11 @@ statut: conforme | exacte | 1 | oui
 --- scene at=-3.2,-20.5,0 salim=-1.2,1.2 lou=2.4,2 sora=0.8,-5 mus=menace pluie=.3 jour=8.2
 @ large
 ~ 1.4
-lou {determined} [journal+appelle]: *Le Quart*, demandez *Le Quart* ! L’usine de la Méridienne arrête ses machines ! Quatre mille cinq cents personnes perdent leur travail !
+lou {determined} [journal+appelle] >loin: *Le Quart*, demandez *Le Quart* ! L’usine de la Méridienne arrête ses machines ! Quatre mille cinq cents personnes perdent leur travail !
 * salim tient caisse
 *! sora va 0.5,-1 lent
 @ gros salim
-salim {tired} [-]: Quinze ans de travail… et tout tient dans ce carton.
+salim {tired} [-] >bas: Quinze ans de travail… et tout tient dans ce carton.
 * salim lache tombe
 # son casse
 @ duo salim sora
@@ -68,9 +68,9 @@ nadia {angry} [tape]: J’ai un chiffre. Mais je n’ai pas encore le bon mot.
 *! delorme va siege1
 delorme {worried} [nuque]: Dites « pause ». C’est joli, « pause ». Ça ne fait peur à personne.
 *! sora va x2
-sora [salut]: Bonjour ! Je voudrais savoir si cette crise va durer, ou si elle est passagère.
+sora [salut] >nadia: Bonjour ! Je voudrais savoir si cette crise va durer, ou si elle est passagère.
 @ duo nadia sora
-nadia {surprised} [hanches]: Ah, une bonne question ! Je suis Nadia. Approchez.
+nadia {surprised} [hanches] >sora: Ah, une bonne question ! Je suis Nadia. Approchez.
 *! nadia va sora
 nadia {serious} [explique]: Pensez à la mer. Il y a la **marée**, qui monte ou descend lentement. Et il y a les vagues, qui vont vite. L’économie, c’est pareil. Mon travail, c’est de séparer les deux.
 sora {serious} [pense]: La marée, c’est la **tendance**. Et les vagues, ce sont les **fluctuations**.
@@ -141,9 +141,9 @@ sol: \(6{,}33 \div 110{,}41 \approx 5{,}7\,\%\). Rapporté à la tendance, on tr
 --- scene lieu=bureau nadia=poste delorme=x1 sora=x2 mus=tension jour=17.9
 # son telephone
 ~ 0.8
-nadia {determined} [telephone]: Oui, monsieur le ministre. J’ai votre mot. C’est « récession ».
+nadia {determined} [telephone] >loin: Oui, monsieur le ministre. J’ai votre mot. C’est « récession ».
 delorme {worried} [front]: Nadia…
-nadia {serious} [telephone]: Moins six pour cent. … Non, monsieur. Je ne peux pas dire zéro. Ce serait faux.
+nadia {serious} [telephone] >loin: Moins six pour cent. … Non, monsieur. Je ne peux pas dire zéro. Ce serait faux.
 * nadia lache
 ~ 0.6
 *! delorme va nadia
@@ -168,9 +168,9 @@ statut: conforme | exacte | 1 | oui
 * anatole ecoute
 @ large
 ~ 1.2
-anatole {happy} [ecoute]: Chut ! Écoutez… Voilà. La **Lente** vient de battre. Elle ne le fait qu’une fois par heure.
-nadia {smirk} [hausse]: Je vous présente Anatole, le gardien. Il parle à ses horloges.
-anatole {happy} [montre_haut]: Il y en a deux. La Lente avance d’un cran par génération. L’autre, la **Nerveuse**, saute à la moindre mauvaise nouvelle.
+anatole {happy} [ecoute] >tous: Chut ! Écoutez… Voilà. La **Lente** vient de battre. Elle ne le fait qu’une fois par heure.
+nadia {smirk} [hausse] >sora: Je vous présente Anatole, le gardien. Il parle à ses horloges.
+anatole {happy} [montre_haut] >sora: Il y en a deux. La Lente avance d’un cran par génération. L’autre, la **Nerveuse**, saute à la moindre mauvaise nouvelle.
 *! sora va 0,2
 sora {surprised} [medaillon_]: Une lente et une rapide… Comme les deux cadrans de mon médaillon !
 *! anatole va sora
@@ -191,7 +191,7 @@ anatole {sad} [main_epaule]: Ah.
 ~ 1.6
 anatole {tender} [-]: Voilà. J’ai arrêté la Nerveuse. Une minute de silence, pour lui.
 ~ 3
-nadia {tender} [-]: On peut faire ça demain, {nom}.
+nadia {tender} [-] >sora: On peut faire ça demain, {nom}.
 sora {determined} [essuie_larme]: Non, ça va. Il n’aimait pas laisser une question sans réponse. Qu’est-ce que vous vouliez me montrer ?
 # tictac 0.1
 # musique etude2
@@ -262,10 +262,10 @@ nadia {worried} [hausse]: Soit elles ont très bien deviné. Soit quelqu’un le
 sora {angry} [poing]: Alors elles ont triché ! Elles ont gagné de l’argent pendant que Salim perdait son travail !
 anatole {serious} [precise]: Doucement. Hector disait toujours : « Quand une explication te met en colère, vérifie-la deux fois. »
 + indice anticipe
-nadia {tender} [main_epaule]: Il devait être un peu pénible, ton grand-père.
+nadia {tender} [main_epaule] >sora: Il devait être un peu pénible, ton grand-père.
 sora {smirk} [oui]: Insupportable. Et il avait souvent raison.
 ~ 0.6
-anatole {tender} [invite]: Venez, Nadia, je vais vous montrer le mécanisme. Laissons {nom} un moment avec le médaillon.
+anatole {tender} [invite] >nadia: Venez, Nadia, je vais vous montrer le mécanisme. Laissons {nom} un moment avec le médaillon.
 *! nadia sort
 * anatole sort
 # musique silence
@@ -320,8 +320,8 @@ salim {tired} [nuque]: Pas très bien. Ma femme et ma fille croient que je trava
 sora {sad} [-]: Vous ne leur avez rien dit ?
 salim {sad} [non]: J’attends d’avoir une bonne nouvelle, pour leur annoncer la mauvaise en même temps.
 @ duo oriel salim
-oriel {serious} [montre_haut]: Le taux de chômage est à neuf virgule cinq pour cent. Il y a des gens qui trouvent que c’est peu.
-salim {angry} [precise]: Mais neuf virgule cinq pour cent de **quoi**, {nom} ? J’aimerais savoir combien de personnes sont dans mon cas.
+oriel {serious} [montre_haut] >tous: Le taux de chômage est à neuf virgule cinq pour cent. Il y a des gens qui trouvent que c’est peu.
+salim {angry} [precise] >sora: Mais neuf virgule cinq pour cent de **quoi**, {nom} ? J’aimerais savoir combien de personnes sont dans mon cas.
 --- donnees fictives | Le marché du travail de Chronopolis
 Population active | \(L\) | 100 000 personnes
 En emploi, avant la crise | \(N\) | 95 000 personnes
@@ -416,20 +416,20 @@ yasmine {tender} [croise]: Je l’avais deviné. Depuis huit jours, tu es tellem
 salim {surprised} [visage]: Tu **savais** ?
 yasmine {tender} [main_epaule]: J’attendais que tu sois prêt à en parler.
 @ gros aya
-aya {worried} [-]: C’est parce que tu as mal travaillé ?
+aya {worried} [-] >salim: C’est parce que tu as mal travaillé ?
 ? Tout le monde se tait.
 - « Non. Ton papa travaille très bien. C’est la demande qui est tombée. »
-  aya {worried} [bouche]: Elle s’est fait mal ?
+  aya {worried} [bouche] >sora: Elle s’est fait mal ?
   salim {happy} [rit]: Oui, ma puce. Elle s’est fait **très** mal.
 - (Laisser Salim répondre.) | rel salim 1
   salim {tender} [non]: Non, ma puce. J’ai bien travaillé, et tous mes collègues aussi. Mais quand tout le monde arrête d’acheter en même temps, il n’y a plus assez de travail.
 .
 ~ 0.6
-aya {determined} [ecrit]: Alors je refais mon dessin. Le soleil va se lever un peu plus tard, c’est tout.
+aya {determined} [ecrit] >tous: Alors je refais mon dessin. Le soleil va se lever un peu plus tard, c’est tout.
 * salim humeur cry
 @ large
 ~ 1.6
-yasmine {smirk} [-]: Et demain, tu restes à la maison. Moi, je travaille la nuit. On va s’organiser, tous les deux.
+yasmine {smirk} [-] >salim: Et demain, tu restes à la maison. Moi, je travaille la nuit. On va s’organiser, tous les deux.
 salim {happy} [rit]: D’accord. Ça, je sais faire.
 --- suite
 + rel salim 1
@@ -445,15 +445,15 @@ statut: conforme | exacte (lecture graphique) | 1 | oui
 --- scene lieu=usine perrin=poste salim=x1 nadia=x3 tomas=x2 cache=tomas sora=0.4,7.6 mus=ruines
 *! sora va 0,2.2
 @ large
-perrin {tired} [montre_cote]: Regardez : quarante machines en parfait état. Et elles ne servent à rien, parce que personne ne nous achète rien.
+perrin {tired} [montre_cote] >tous: Regardez : quarante machines en parfait état. Et elles ne servent à rien, parce que personne ne nous achète rien.
 salim {angry} [poing]: Vous pourriez baisser vos prix, au lieu de licencier les gens !
 *! perrin va -2.6,-3.4
 perrin {serious} [dossier]: Je ne peux pas, Salim. Mes catalogues sont déjà imprimés. Les matériaux sont déjà payés. Les salaires sont déjà signés pour l’année. **Rien** ne peut changer en une semaine. Sauf les commandes.
-nadia {serious} [precise]: C’est ça, le problème : à court terme, les prix ne bougent presque pas. On dit qu’ils sont **visqueux**. Comme du miel qui coule très lentement.
+nadia {serious} [precise] >tous: C’est ça, le problème : à court terme, les prix ne bougent presque pas. On dit qu’ils sont **visqueux**. Comme du miel qui coule très lentement.
 # son door
 *! tomas entre 1.6,4.6
 @ large
-tomas {happy} [appelle]: Livraison de Forgédon ! Une presse toute neuve, pour la Manufacture Méri… Oh.
+tomas {happy} [appelle] >perrin: Livraison de Forgédon ! Une presse toute neuve, pour la Manufacture Méri… Oh.
 sora {surprised} [bouche]: **Tomas** ?
 *! tomas va sora vite
 @ duo tomas sora
@@ -463,12 +463,12 @@ tomas {sad} [nuque]: Maren m’a dit, pour ton grand-père. Je suis désolé.
 ~ 1.6
 @ duo sora tomas
 sora {sad} [-]: Merci d’être là.
-perrin {worried} [front]: Je suis désolé, monsieur. Cette presse, je n’en ai plus besoin. Je ne peux pas la prendre.
+perrin {worried} [front] >tomas: Je suis désolé, monsieur. Cette presse, je n’en ai plus besoin. Je ne peux pas la prendre.
 tomas {surprised} [hausse]: Mais… on l’a fabriquée exprès pour vous. On était trente à travailler dessus !
 @ gros nadia
-nadia {serious} [pense]: Et ces trente personnes vont gagner moins, donc acheter moins. Vous voyez ? La crise **passe** d’une ville à l’autre.
+nadia {serious} [pense] >tous: Et ces trente personnes vont gagner moins, donc acheter moins. Vous voyez ? La crise **passe** d’une ville à l’autre.
 salim {worried} [croise]: Alors, ça ne s’arrête jamais ?
-sora {determined} [medaillon_]: Si. Mais pour le comprendre, il faut regarder le court terme **et** le long terme.
+sora {determined} [medaillon_] >tous: Si. Mais pour le comprendre, il faut regarder le court terme **et** le long terme.
 --- donnees fictives | La carte des trois courbes
 **DA**, la demande agrégée | elle **descend** : quand l’inflation est plus basse, on achète plus
 **OACT**, l’offre de court terme | elle **monte** : prix visqueux et erreurs d’anticipation
@@ -533,7 +533,7 @@ sol: Elle revient à **100**, sa valeur structurelle. Ce qui a changé pour de b
 - Croire que « ça revient à 100 » veut dire « ce n’était pas grave ».
 - Confondre une usine **vide** (manque de demande) et une usine **détruite** (manque de capacité).
 --- scene lieu=usine perrin=-2.6,-3.4 salim=x1 nadia=x3 tomas=1.6,3.4 sora=0,2.2 mus=espoir
-tomas {serious} [cherche]: Et moi, qu’est-ce que je fais de ma presse ? Elle pèse deux tonnes !
+tomas {serious} [cherche] >tous: Et moi, qu’est-ce que je fais de ma presse ? Elle pèse deux tonnes !
 ~ 0.6
 *! salim va tomas
 salim {serious} [ecoute]: Attendez, écoutez : elle fait un petit bruit. Vous l’avez réglée trop serré.
@@ -547,7 +547,7 @@ sora {surprised} [hanches]: Pas du tout !
 nadia {happy} [rit]: Si, si. On t’entend arriver de loin.
 @ large
 ~ 1.2
-perrin {smirk} [oui]: Au moins, ces machines serviront à quelque chose.
+perrin {smirk} [oui] >tous: Au moins, ces machines serviront à quelque chose.
 --- suite
 + rel salim 1
 + rel tomas 1
@@ -576,6 +576,6 @@ salim {tender} [serre_main]: Trouvez pourquoi les gens n’achètent plus. Ici, 
 # son train
 *! sora va 0,-7 lent
 @ large
-sora {tender} [medaillon_]: Le cadran bat toujours aussi vite. Mais maintenant, je sais séparer la vague et la marée.
+sora {tender} [medaillon_] >loin: Le cadran bat toujours aussi vite. Mais maintenant, je sais séparer la vague et la marée.
 ~ 1.6
 `);

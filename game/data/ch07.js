@@ -34,26 +34,26 @@ statut: conforme | exacte | 1 | oui
 * fabien tient pain
 @ large
 ~ 1
-fabien {happy} [appelle]: Mesdames et messieurs, pas de panique ! Le gouvernement a **un plan** !
+fabien {happy} [appelle] >loin: Mesdames et messieurs, pas de panique ! Le gouvernement a **un plan** !
 camille {angry} [hanches]: Moi, j’en ai quarante-deux, des plans. Et tous mes chantiers sont arrêtés !
 * fabien lache
 fabien {surprised} [bouche]: Quarante-deux ?
 camille {angry} [compte]: Oui, tout un quartier : trois cent douze logements. J’ai les grues et les ouvriers. Mais la banque refuse de me prêter l’argent. Alors on attend !
 *! sora va 0.2,-1.3
-sora [salut]: Bonjour. J’arrive de Chronopolis. Là-bas, quatre mille cinq cents personnes cherchent du travail.
+sora [salut] >tous: Bonjour. J’arrive de Chronopolis. Là-bas, quatre mille cinq cents personnes cherchent du travail.
 @ gros camille
 camille {surprised} [front]: Et moi, j’aurais du travail pour elles pendant trois ans ! Il y a des ouvriers, il y a des projets… mais il manque **l’argent** pour démarrer.
 *! fabien va sora
 fabien {happy} [serre_main]: C’est là que j’interviens ! Fabien Lacombe, ministre des Finances. Mon idée : l’État dépense cent millions, et hop, tout repart !
 sora {smirk} [pense]: Et « hop », ça fait combien, exactement ?
 fabien {worried} [nuque]: Euh… Bonne question. Mes conseillers évitent toujours d’y répondre.
-camille {smirk} [invite]: Venez à mon atelier. J’ai une grande table et une calculatrice. On va compter.
+camille {smirk} [invite] >sora: Venez à mon atelier. J’ai une grande table et une calculatrice. On va compter.
 --- aller lieu:atelier | Entre dans l’atelier de Camille | Au nord-est de la place ronde.
 --- scene lieu=atelier camille=-2.4,1.4 fabien=2.4,1.6 sora=0.4,4.6 mus=chiffres
 fabien {happy} [loupe]: Oh, une maquette ! Il y a même des **petits chiens** !
 camille {tender} [montre]: Un quartier sans chien, ce n’est pas un vrai quartier.
 *! sora va 0,2.9
-camille {serious} [explique]: Regardez ce qui se passe quand je construis. Je paie un maçon. Avec cet argent, le maçon va au marché. Le marchand fait réparer son camion. Et le garagiste achète des chaussures à sa fille.
+camille {serious} [explique] >tous: Regardez ce qui se passe quand je construis. Je paie un maçon. Avec cet argent, le maçon va au marché. Le marchand fait réparer son camion. Et le garagiste achète des chaussures à sa fille.
 sora {happy} [compte]: Donc l’argent que tu dépenses devient le revenu de quelqu’un. Et cette personne le dépense à son tour.
 fabien {happy} [applaudit]: Et ça continue pour toujours !
 @ gros sora
@@ -125,13 +125,13 @@ Version simplifiée : \(Y^d = C(Y^d - T) + I(i_{LT} - \pi^a_{LT}) + G\), et alor
 - Classer un logement neuf dans la consommation.
 - Oublier la condition « le taux d’intérêt ne bouge pas ».
 --- scene lieu=atelier camille=-2.4,1.4 fabien=2.4,1.6 sora=0,2.9 mus=debat
-fabien {happy} [victoire]: On dépense cent, et la production augmente de deux cent cinquante ! C’est de la **magie** !
+fabien {happy} [victoire] >tous: On dépense cent, et la production augmente de deux cent cinquante ! C’est de la **magie** !
 camille {smirk} [croise]: Non, c’est l’effet **multiplicateur** : le même argent sert plusieurs fois.
-sora {serious} [precise]: Mais attention : ce calcul suppose que le taux d’intérêt ne change pas.
+sora {serious} [precise] >tous: Mais attention : ce calcul suppose que le taux d’intérêt ne change pas.
 ~ 0.6
 fabien {worried} [regarde_montre]: Et… il change ?
 *! camille va 0.9,-3
-camille {serious} [montre_haut]: Oui. C’est Jeanne, à la Banque centrale, qui décide. Quand elle le monte, emprunter coûte plus cher, et mes chantiers s’arrêtent.
+camille {serious} [montre_haut] >tous: Oui. C’est Jeanne, à la Banque centrale, qui décide. Quand elle le monte, emprunter coûte plus cher, et mes chantiers s’arrêtent.
 @ gros fabien
 fabien {worried} [front]: Jeanne… Elle me fait un peu peur.
 --- suite
@@ -157,7 +157,7 @@ theophile {worried} [sac]: C’est toujours ce qu’on dit juste avant une catas
 *! theophile sort
 *! sora va -1.6,2.4
 # musique banque
-jeanne {serious} [croise]: Et ils sont quatre cent mille à avoir peur comme lui… Vous êtes {nom}, je crois. Camille m’a prévenue. Je suis Jeanne Aubert, je dirige la Banque centrale.
+jeanne {serious} [croise] >sora: Et ils sont quatre cent mille à avoir peur comme lui… Vous êtes {nom}, je crois. Camille m’a prévenue. Je suis Jeanne Aubert, je dirige la Banque centrale.
 sora {smirk} [salut]: On dit qu’un seul mot de vous peut faire bouger les prix.
 @ gros jeanne
 jeanne {smirk} [-]: Même quand je tousse ! La dernière fois, les marchés ont cru que c’était un message. J’ai dû expliquer que j’avais juste **un rhume**.
@@ -263,12 +263,12 @@ statut: conforme (rendements promis et espérés, D7 p. 15 : voir correction) | 
 @ large
 # son foule
 * ilan tient telephone
-ilan {worried} [telephone]: Vends ! Non, achète ! Non… **ATTENDS** !
-solange {smirk} [croise]: Il crie ça depuis sept heures du matin. Et son téléphone n’est même pas branché.
+ilan {worried} [telephone] >loin: Vends ! Non, achète ! Non… **ATTENDS** !
+solange {smirk} [croise] >sora: Il crie ça depuis sept heures du matin. Et son téléphone n’est même pas branché.
 ilan {surprised} [visage]: … Je m’entraîne.
 * ilan lache
 *! sora va 0.4,2.4
-sora {happy} [salut]: Bonjour. J’aimerais savoir pourquoi tant d’argent a quitté Chronopolis juste avant la crise.
+sora {happy} [salut] >tous: Bonjour. J’aimerais savoir pourquoi tant d’argent a quitté Chronopolis juste avant la crise.
 *! solange va sora
 solange {serious} [montre_haut]: Regardez cette courbe rouge. Elle montre combien rapporte un prêt, selon sa durée. Normalement, elle **monte** : prêter pour dix ans rapporte plus que prêter pour trois mois. Mais depuis janvier, elle **descend**.
 ilan {worried} [bouche]: Elle est cassée ?
@@ -349,9 +349,9 @@ sol: Tout le monde veut alors verrouiller un bon rendement **long** avant la bai
 --- scene lieu=marches ilan=x1 solange=1.4,2.2 sora=0.2,2.4 mus=analyse
 sora {serious} [dossier]: Onze institutions sont parties trois mois avant la crise. Je pensais que quelqu’un les avait prévenues en secret.
 solange {smirk} [montre_haut]: Mais c’est **la courbe** qui les a prévenues ! Elle est affichée ici, au mur. Tout le monde pouvait la voir.
-ilan {worried} [nuque]: Moi aussi, je l’ai vue. Mais je me suis dit : « Si je pars tout seul et que j’ai tort, j’aurai l’air ridicule. » Alors j’ai fait comme tout le monde, je suis resté.
+ilan {worried} [nuque] >tous: Moi aussi, je l’ai vue. Mais je me suis dit : « Si je pars tout seul et que j’ai tort, j’aurai l’air ridicule. » Alors j’ai fait comme tout le monde, je suis resté.
 @ gros solange
-solange {tender} [soupire]: C’est exactement comme ça que naît une **bulle** : chacun reste parce que les autres restent.
+solange {tender} [soupire] >tous: C’est exactement comme ça que naît une **bulle** : chacun reste parce que les autres restent.
 ~ 0.6
 sora {serious} [pense]: Mais il y a encore une chose bizarre. Ces institutions avaient des chiffres sur l’inflation bien plus précis que ceux de Nadia. Exacts au dixième près !
 solange {worried} [croise]: Au dixième près ? … Ça, c’est étrange. Personne n’est aussi précis. Même pas moi.
@@ -372,9 +372,9 @@ jeanne {serious} [non]: Et avec quel argent, Fabien ? Si l’État emprunte auta
 fabien {surprised} [hausse]: Mais… il y a bien assez d’argent, non ?
 jeanne {tired} [front]: Justement, non.
 *! sora va -1.2,1
-camille {angry} [hanches]: Pendant que vous discutez, mes grues me coûtent neuf mille écus par jour. **Même quand elles ne bougent pas !**
+camille {angry} [hanches] >tous: Pendant que vous discutez, mes grues me coûtent neuf mille écus par jour. **Même quand elles ne bougent pas !**
 @ gros sora
-sora {determined} [precise]: Il nous faudrait une ville en miniature, pour tester nos idées avant de les essayer en vrai.
+sora {determined} [precise] >tous: Il nous faudrait une ville en miniature, pour tester nos idées avant de les essayer en vrai.
 fabien {happy} [oui]: Avec des petits chiens ?
 sora {smirk} [non]: Avec deux courbes. **IS**, pour ce que les gens achètent. Et **LM**, pour l’argent.
 --- donnees fictives | La ville miniature
@@ -476,22 +476,22 @@ Une unité de monnaie réelle en plus : \(+{{ECO.islm.dYdM(D.islm)|2}}\) de dema
 ~ 0.8
 [si choix.islm === 'taux']
 * jeanne debout
-jeanne {determined} [note]: C’est décidé : trois pour cent, dès lundi. Et je fournirai autant d’argent qu’il en faudra.
+jeanne {determined} [note] >tous: C’est décidé : trois pour cent, dès lundi. Et je fournirai autant d’argent qu’il en faudra.
 @ gros camille
 camille {surprised} [bouche]: À trois pour cent… **je peux commencer** ! Pas tout, mais trois bâtiments.
 fabien {happy} [applaudit]: Et le chien !
 camille {happy} [rit]: Et le chien.
 [sinon]
 [si choix.islm === 'masse']
-jeanne {serious} [note]: D’accord, mais prudemment. J’ajouterai un peu d’argent chaque matin, et je regarderai le résultat chaque soir. On fera le point vendredi.
+jeanne {serious} [note] >tous: D’accord, mais prudemment. J’ajouterai un peu d’argent chaque matin, et je regarderai le résultat chaque soir. On fera le point vendredi.
 @ gros camille
 camille {worried} [soupire]: Alors je commence par le bâtiment A, le plus petit.
 fabien {happy} [main_epaule]: C’est celui avec le chien ?
 camille {smirk} [oui]: … Oui, c’est celui avec le chien.
 [sinon]
-jeanne {serious} [oui]: On attend trois mois, et on observe. Je publierai mes chiffres toutes les semaines. **Tous** mes chiffres.
+jeanne {serious} [oui] >tous: On attend trois mois, et on observe. Je publierai mes chiffres toutes les semaines. **Tous** mes chiffres.
 @ gros camille
-camille {tired} [visage]: Alors je démonte deux grues sur trois. J’en laisse une, pour que les gens n’oublient pas le projet.
+camille {tired} [visage] >tous: Alors je démonte deux grues sur trois. J’en laisse une, pour que les gens n’oublient pas le projet.
 fabien {sad} [nuque]: Et le chien ?
 camille {smirk} [-]: Le chien attendra, lui aussi.
 [fin]
@@ -515,18 +515,18 @@ statut: conforme (\(M\) et \(Dette\) sont des émissions de la période, D7 p. 3
 fabien {happy} [mange]: La soupe, le poisson, le fromage **et** la tarte ! Il faut bien soutenir l’économie !
 jeanne {smirk} [-]: Moi, j’ai pris un verre d’eau.
 *! cyprien va -3,-0.2
-cyprien {serious} [note]: Voilà l’addition : deux cent cinquante écus.
+cyprien {serious} [note] >fabien: Voilà l’addition : deux cent cinquante écus.
 ~ 0.6
 * fabien geste cherche
 @ gros fabien
 fabien {worried} [cherche]: J’ai… deux cents. Il m’en manque cinquante.
 cyprien {smirk} [croise]: Vous avez deux solutions : je vous fais crédit, ou vous faites la vaisselle.
-fabien {happy} [montre]: Il y en a une troisième ! Jeanne, c’est bien vous qui fabriquez les billets, non ?
+fabien {happy} [montre] >jeanne: Il y en a une troisième ! Jeanne, c’est bien vous qui fabriquez les billets, non ?
 ~ 0.8
 @ gros jeanne
 jeanne {serious} [non]: Fabien… Qu’est-ce que je vous ai dit, le premier jour ?
 fabien {worried} [nuque]: « Ne me demandez jamais ça. »
-sora {happy} [explique]: Mais c’est **exactement** le problème de l’État ! Quand il dépense plus qu’il ne gagne, il manque de l’argent. Il faut bien le trouver quelque part.
+sora {happy} [explique] >tous: Mais c’est **exactement** le problème de l’État ! Quand il dépense plus qu’il ne gagne, il manque de l’argent. Il faut bien le trouver quelque part.
 --- donnees fictives | L’addition de Bourselac (en millions, cette année)
 Dépenses publiques | \(G\) | 250
 Impôts | \(T\) | 200
@@ -600,13 +600,13 @@ sol: \(2 + 7 = 9\), et \(9 - 6 = 3\) trimestres trop tard. Le remède arrive qua
 fabien {tired} [visage]: Donc rien n’est gratuit. Si l’État dépense, quelqu’un paie : maintenant, ou plus tard.
 jeanne {tender} [oui]: Bienvenue au gouvernement, Fabien.
 ~ 0.6
-cyprien {smirk} [tend]: Alors, je vous fais crédit. Je le note à quel nom ?
+cyprien {smirk} [tend] >fabien: Alors, je vous fais crédit. Je le note à quel nom ?
 @ gros fabien
 fabien {serious} [pense]: … À **mon** nom. Pas à celui du ministère.
 * fabien debout
 *! fabien va cyprien
 fabien {determined} [serre_main]: Et je reviendrai payer vendredi. Notez la **date** !
-jeanne {surprised} [regarde_montre]: Il a donné une date. C’est la première fois !
+jeanne {surprised} [regarde_montre] >sora: Il a donné une date. C’est la première fois !
 sora {happy} [applaudit]: C’est la première règle budgétaire de Bourselac !
 fabien {worried} [front]: … Vendredi, c’est quand ?
 --- suite
@@ -623,9 +623,9 @@ statut: conforme | exacte | 1 | oui
 --- scene lieu=banque jeanne=1.2,-3 clemence=x4 ilan=x3 sora=0,7.2 mus=banque
 ilan {worried} [supplie]: Un indice, madame la gouverneure ! Vous allez monter le taux, ou le baisser ? Clignez **une fois** des yeux !
 jeanne {serious} [non]: J’ai une poussière dans l’œil, Ilan. Ça ne veut **rien** dire.
-ilan {surprised} [telephone]: Une poussière ! … Ça veut dire que ça monte, ou que ça baisse ?
+ilan {surprised} [telephone] >loin: Une poussière ! … Ça veut dire que ça monte, ou que ça baisse ?
 *! sora va 0,-0.6
-sora {smirk} [croise]: Pourquoi ne pas leur dire simplement comment vous décidez ?
+sora {smirk} [croise] >jeanne: Pourquoi ne pas leur dire simplement comment vous décidez ?
 @ gros jeanne
 jeanne {smirk} [livre]: Mais je le leur dis ! C’est affiché dans l’entrée depuis dix ans. Personne ne le lit.
 *! jeanne va sora
@@ -705,7 +705,7 @@ plot: da zlb=1
 clemence {happy} [appelle]: Madame la gouverneure ! Je l’ai retrouvée ! Elle était derrière le chauffe-eau !
 *! clemence va jeanne
 clemence {happy} [colis]: C’est l’enregistrement d’une réunion, il y a douze ans. Le jour où cette règle a été écrite !
-jeanne {surprised} [prend]: Je croyais cette cassette perdue ! {nom}, il faut que vous l’écoutiez. Ce jour-là, tout le monde se disputait.
+jeanne {surprised} [prend] >sora: Je croyais cette cassette perdue ! {nom}, il faut que vous l’écoutiez. Ce jour-là, tout le monde se disputait.
 sora {happy} [oui]: J’adore quand les économistes se disputent.
 # musique silence
 # son bande
@@ -734,7 +734,7 @@ sora {sad} [coeur]: C’est ma mère. Et mon grand-père. Ça fait douze ans, et
 *! jeanne va sora
 jeanne {tender} [main_epaule]: Je me souviens d’elle. C’était la plus brillante de toutes. Et elle était très inquiète.
 + indice audio
-clemence {worried} [loupe]: Il y a une étiquette : « Copie envoyée au Bureau de prévision, **Kinetik-Ville** ». Et un petit cercle au crayon, qui n’est pas fermé.
+clemence {worried} [loupe] >sora: Il y a une étiquette : « Copie envoyée au Bureau de prévision, **Kinetik-Ville** ». Et un petit cercle au crayon, qui n’est pas fermé.
 --- suite
 + rel jeanne 1
 + rel clemence 1
@@ -751,7 +751,7 @@ camille {happy} [oui]: Et ce soir, ils ont fini le premier étage ! J’ai fait 
 sora {happy} [rit]: Les yeux fermés ?
 camille {surprised} [front]: … Comment vous savez ?
 [fin]
-fabien {happy} [montre]: J’ai payé Cyprien ! Un vendredi ! Et avec **mon** argent ! Ça fait tout drôle.
+fabien {happy} [montre] >tous: J’ai payé Cyprien ! Un vendredi ! Et avec **mon** argent ! Ça fait tout drôle.
 ~ 0.8
 * sora tient lettre
 @ gros sora

@@ -40,7 +40,7 @@ statut: conforme | exacte | 1 | oui
 bastian {smirk} [salut]: Bonjour ! Si vous cherchez du travail, la file commence derrière moi.
 sora {happy} [rit]: Vous attendez depuis longtemps ?
 bastian {smirk} [compte]: Ce matin, quarante minutes. Mais en tout, je cherche depuis sept mois.
-priya {determined} [regarde_montre]: Moi, j’ai onze minutes de pause entre deux livraisons. Un sandwich à celui qui me garde la place !
+priya {determined} [regarde_montre] >tous: Moi, j’ai onze minutes de pause entre deux livraisons. Un sandwich à celui qui me garde la place !
 bastian {happy} [invite]: Moi ! Au thon, s’il te plaît !
 *! priya sort court
 @ gros bastian
@@ -50,15 +50,15 @@ bastian {smirk} [hausse]: Oui. Comme un bal où tout le monde reste assis.
 # son door
 * lina apparait 2.2,3.4
 *! lina va 1.4,1.9
-lina {happy} [appelle]: Au suivant ! Et celui d’après aussi ! On va gagner du temps !
+lina {happy} [appelle] >tous: Au suivant ! Et celui d’après aussi ! On va gagner du temps !
 --- aller lieu:emploi | Entre à la Maison de l’emploi | Suis Lina. Elle marche vite.
 --- scene lieu=emploi lina=x3 bastian=1.2,1.8 sora=0,5.4 mus=travail
 * lina tient telephone
-lina {determined} [telephone]: Je cherche un soudeur ! Non, pas un **vendeur**, un *soudeur* ! S, O, U… Allô ? Allô ! Il a raccroché.
+lina {determined} [telephone] >loin: Je cherche un soudeur ! Non, pas un **vendeur**, un *soudeur* ! S, O, U… Allô ? Allô ! Il a raccroché.
 * lina lache
 *! lina va x4 vite
 *! sora va 1.6,-1.8
-lina {tired} [soupire]: Bonjour, je suis Lina. J’aide les gens à trouver du travail. J’ai trois téléphones, et ils sonnent tous en même temps.
+lina {tired} [soupire] >sora: Bonjour, je suis Lina. J’aide les gens à trouver du travail. J’ai trois téléphones, et ils sonnent tous en même temps.
 sora {serious} [montre]: C’est vrai, ce que dit Bastian ? Il y a vingt-sept mille postes libres, et cent mille personnes qui cherchent ?
 @ gros lina
 lina {serious} [explique]: C’est vrai. Mais attention, il y a **deux** sortes de chômeurs. Pour certains, le poste **existe**, mais ils ne l’ont pas encore trouvé. Pour les autres, il **n’y a pas assez** de postes.
@@ -138,9 +138,9 @@ lina {smirk} [oui]: Oui, bien sûr. On fait comme ça depuis trente ans.
 bastian {surprised} [bouche]: Attendez… Moi, je cherche toujours à la lettre S. S comme « soudeur ».
 @ gros lina
 ~ 1
-lina {surprised} [front]: Il cherche à **S**. Mais l’offre pour un soudeur est rangée à D, parce que la patronne s’appelle « Duroc » ! Et ça dure depuis **trente ans** !
+lina {surprised} [front] >sora: Il cherche à **S**. Mais l’offre pour un soudeur est rangée à D, parce que la patronne s’appelle « Duroc » ! Et ça dure depuis **trente ans** !
 *! lina va -2.6,-1.4 vite
-lina {determined} [appelle]: Vite, on décroche tout ! On va ranger les offres **par métier** !
+lina {determined} [appelle] >tous: Vite, on décroche tout ! On va ranger les offres **par métier** !
 bastian {happy} [applaudit]: Moi, je m’occupe des S !
 --- suite
 + rel lina 1
@@ -153,19 +153,19 @@ fiches: 8.2.3
 statut: conforme | exacte | 1 | oui
 --- aller lieu:syndicat | Entre à la Maison des syndicats | Sur l’avenue, à l’ouest. On chante, à l’intérieur.
 --- scene lieu=syndicat marco=poste celeste=banc14 zofia=banc3 sora=0,6.6 mus=debat
-marco {determined} [poing]: Camarades ! On nous demande d’être raisonnables ! Mais nos salaires, eux, ne sont pas raisonnables !
+marco {determined} [poing] >tous: Camarades ! On nous demande d’être raisonnables ! Mais nos salaires, eux, ne sont pas raisonnables !
 # son applaudit
 celeste {smirk} [applaudit]: Très beau discours, Marco. Et vous demandez combien ?
 marco {surprised} [nuque]: … J’allais y venir.
 *! sora va 0.4,1.4
-zofia {smirk} [-]: Il parle depuis neuf heures. J’ai eu le temps de tricoter une manche.
+zofia {smirk} [-] >sora: Il parle depuis neuf heures. J’ai eu le temps de tricoter une manche.
 @ duo marco celeste
-marco {serious} [explique]: Ce qui compte, ce n’est pas le nombre d’écus. C’est ce qu’on peut **acheter** avec. Je veux un salaire qui permet d’acheter vingt paniers de courses par jour. Pas dix-neuf : vingt !
+marco {serious} [explique] >tous: Ce qui compte, ce n’est pas le nombre d’écus. C’est ce qu’on peut **acheter** avec. Je veux un salaire qui permet d’acheter vingt paniers de courses par jour. Pas dix-neuf : vingt !
 * celeste debout
 celeste {serious} [croise]: Mais moi, Marco, je vous paie en **écus**. Et je ne sais pas combien coûtera un panier l’année prochaine.
 marco {worried} [hausse]: Moi non plus.
 ~ 0.6
-sora {surprised} [pense]: Alors vous signez aujourd’hui un salaire qui dépend des prix de demain… et ces prix, personne ne les connaît !
+sora {surprised} [pense] >tous: Alors vous signez aujourd’hui un salaire qui dépend des prix de demain… et ces prix, personne ne les connaît !
 @ gros zofia
 zofia {smirk} [-]: Ça fait quarante ans que je les écoute, {mon petit|ma petite}. Tu es la première personne qui le dit.
 --- donnees fictives, avec un repère historique | La table de négociation
@@ -236,15 +236,15 @@ sol: Deux fois plus. Résultat : une file d’attente devant l’usine, moins d�
 celeste {serious} [tend]: D’accord pour vingt et un écus. Je signe. Mais si les prix montent plus que prévu, ne dites pas que je vous ai volés.
 marco {serious} [pense]: Et s’ils montent **moins** que prévu, ne dites pas que je coûte trop cher !
 ~ 0.6
-sora {serious} [explique]: Vous avez utilisé tous les deux la même prévision. Elle vient d’où ?
+sora {serious} [explique] >tous: Vous avez utilisé tous les deux la même prévision. Elle vient d’où ?
 marco {surprised} [montre_cote]: Du Bureau de prévision. Il annonce les prix de l’année prochaine, et tout le monde le croit.
 @ gros celeste
-celeste {worried} [croise]: C’est bizarre, d’ailleurs. Depuis un an, il annonce toujours des prix plus hauts que les vrais. Toujours. Jamais une fois plus bas.
-zofia {serious} [-]: Se tromper, ça arrive à tout le monde. Mais se tromper **toujours dans le même sens**, il faut le faire exprès.
+celeste {worried} [croise] >tous: C’est bizarre, d’ailleurs. Depuis un an, il annonce toujours des prix plus hauts que les vrais. Toujours. Jamais une fois plus bas.
+zofia {serious} [-] >tous: Se tromper, ça arrive à tout le monde. Mais se tromper **toujours dans le même sens**, il faut le faire exprès.
 + indice ecart
 @ large
 ~ 1
-marco {smirk} [main_epaule]: Venez manger à la maison un soir, {nom}. Zofia fait une très bonne soupe. Vous aussi, Céleste. Autour d’une soupe, on ne se dispute pas.
+marco {smirk} [main_epaule] >sora: Venez manger à la maison un soir, {nom}. Zofia fait une très bonne soupe. Vous aussi, Céleste. Autour d’une soupe, on ne se dispute pas.
 --- suite
 + rel marco 1
 + rel celeste 1
@@ -346,7 +346,7 @@ celeste {surprised} [hausse]: Bien sûr. D comme Duroc.
 lina {happy} [lettre+appelle]: Madame Duroc ! On a rangé les offres par métier ! Et j’ai trouvé **un soudeur** ! Bastian, viens, avance !
 *! bastian entre x2 lent
 @ duo bastian celeste
-bastian {worried} [nuque]: Bonjour, madame. J’habite à deux rues d’ici. Je passe devant votre usine tous les matins, pour aller chercher du travail.
+bastian {worried} [nuque] >celeste: Bonjour, madame. J’habite à deux rues d’ici. Je passe devant votre usine tous les matins, pour aller chercher du travail.
 ~ 1.2
 celeste {surprised} [visage]: Tous les matins ?
 *! celeste va bastian
@@ -369,20 +369,20 @@ statut: conforme | exacte | 1 | oui
 --- aller lieu:residence | Monte dîner à la Résidence du Canal | Zofia t’attend. De l’autre côté du pont.
 --- scene lieu=residence zofia=poste marco=siege1 celeste=siege2 bastian=siege3 sora=0,3.6 mus=douceur jour=19
 @ large
-zofia {happy} [remue]: Bienvenue ! Ici, on ne parle pas d’argent avant la soupe. C’est la règle de la maison.
+zofia {happy} [remue] >tous: Bienvenue ! Ici, on ne parle pas d’argent avant la soupe. C’est la règle de la maison.
 ~ 0.8
 * zofia lache
 marco {happy} [mange]: Zofia, c’est la meilleure soupe de la ville.
-celeste {surprised} [mange]: Vous l’avez faite dans **ma** casserole ?
+celeste {surprised} [mange] >zofia: Vous l’avez faite dans **ma** casserole ?
 zofia {smirk} [oui]: Oui. Je l’ai depuis quarante et un ans, et elle marche toujours.
 ~ 0.6
 *! zofia va 0.6,2
-zofia {serious} [croise]: Bon. La soupe est finie. Maintenant, vous pouvez vous disputer. Mais **poliment**.
-marco {determined} [table]: Il y a encore soixante-treize mille personnes sans travail. C’est à cause de vos prix trop élevés !
+zofia {serious} [croise] >tous: Bon. La soupe est finie. Maintenant, vous pouvez vous disputer. Mais **poliment**.
+marco {determined} [table] >celeste: Il y a encore soixante-treize mille personnes sans travail. C’est à cause de vos prix trop élevés !
 celeste {angry} [precise]: C’est à cause de vos salaires trop élevés ! À vingt paniers par jour, je ne peux pas embaucher tout le monde !
-bastian {worried} [-]: Et si… c’était à cause des **deux** ?
+bastian {worried} [-] >tous: Et si… c’était à cause des **deux** ?
 @ gros sora
-sora {happy} [montre]: Bastian a raison ! Il y a deux courbes : une pour les salaires, une pour les prix. Et le chômage se trouve là où elles se croisent.
+sora {happy} [montre] >tous: Bastian a raison ! Il y a deux courbes : une pour les salaires, une pour les prix. Et le chômage se trouve là où elles se croisent.
 --- donnees fictives | Le marché du travail de Kinetik (en milliers)
 Population active | \(L\) | 1 000
 Productivité du dernier embauché | \(A F'_L(N)\) | \(\dfrac{750}{\sqrt N}\)
@@ -463,7 +463,7 @@ celeste {serious} [oui]: À sept heures. J’ouvre à sept heures.
 marco {smirk} [croise]: **Exploiteuse !**
 celeste {smirk} [hausse]: **Râleur !**
 ~ 0.8
-zofia {happy} [rit]: Au fond, ils s’aiment bien, vous savez.
+zofia {happy} [rit] >sora: Au fond, ils s’aiment bien, vous savez.
 *! bastian va sora
 bastian {tender} [-]: Zofia m’a dit un jour : « Un patron et un ouvrier qui se disputent, c’est normal. C’est quand ils ne se parlent **plus** qu’il faut s’inquiéter. »
 @ gros sora
@@ -606,14 +606,14 @@ bastian {happy} [appelle]: Attention les yeux ! … **Clac.** Et voilà.
 celeste {surprised} [bouche]: C’est tout ? La poignée est déjà soudée ?
 bastian {happy} [montre]: Oui ! J’ai fabriqué un support qui tient la poignée à la bonne place. Du coup, je vais beaucoup plus vite. Je suis un peu **paresseux**, madame Duroc. Ça aide !
 *! sora va 0.4,1.6
-marco {worried} [croise]: Cinq pour cent de casseroles en plus, avec le même nombre d’ouvriers. C’est bien. Mais le mois prochain, vous aurez besoin de cinq pour cent d’ouvriers **en moins** ?
+marco {worried} [croise] >celeste: Cinq pour cent de casseroles en plus, avec le même nombre d’ouvriers. C’est bien. Mais le mois prochain, vous aurez besoin de cinq pour cent d’ouvriers **en moins** ?
 ~ 0.8
 @ gros bastian
 * bastian humeur worried
 bastian {worried} [nuque]: Je… je n’avais pas pensé à ça.
 @ duo celeste marco
-celeste {serious} [pense]: Honnêtement, Marco, je ne sais pas. J’aurai peut-être besoin de moins de monde. Ou peut-être de **plus**.
-sora {determined} [precise]: On a les deux courbes. On peut trouver la réponse !
+celeste {serious} [pense] >marco: Honnêtement, Marco, je ne sais pas. J’aurai peut-être besoin de moins de monde. Ou peut-être de **plus**.
+sora {determined} [precise] >tous: On a les deux courbes. On peut trouver la réponse !
 --- donnees fictives | Le gabarit de Bastian, adopté dans toute la ville
 Technique | \(A\) | passe de 1 à **1,05**
 Salaire réel visé | \(\omega^*\) | 20 paniers, sans changement… pour commencer
@@ -696,7 +696,7 @@ sora {happy} [applaudit]: Tu peux être fier de toi.
 # son alarm
 ~ 0.8
 * celeste regarde haut
-celeste {worried} [montre_haut]: Qu’est-ce qui se passe ? Tous les écrans de la ville viennent de changer !
+celeste {worried} [montre_haut] >loin: Qu’est-ce qui se passe ? Tous les écrans de la ville viennent de changer !
 --- suite
 + rel bastian 1
 + rel celeste 1
@@ -705,13 +705,13 @@ Sur chaque écran, dans chaque rue, le même nombre. En grand.
 # son ecran
 @ large
 ~ 1.6
-marco {angry} [montre_haut]: « Inflation prévue : **cinq pour cent**. » C’est affiché partout ! Même à l’arrêt de bus !
+marco {angry} [montre_haut] >tous: « Inflation prévue : **cinq pour cent**. » C’est affiché partout ! Même à l’arrêt de bus !
 lina {worried} [bouche]: Le boucher a déjà augmenté ses prix. Il m’a dit : « Puisque c’est prévu… »
-emil {sad} [visage]: Et c’est le même texte dans les dix régions, mot pour mot. J’ai appelé Nadia, à Chronopolis. Elle est furieuse.
+emil {sad} [visage] >tous: Et c’est le même texte dans les dix régions, mot pour mot. J’ai appelé Nadia, à Chronopolis. Elle est furieuse.
 @ gros marco
-marco {worried} [nuque]: Et moi, demain, je dois demander cinq pour cent de plus. Sinon, nos salaires achèteront moins de choses. Je sais que ce chiffre est faux, et je vais le demander **quand même**. Tu comprends ?
+marco {worried} [nuque] >sora: Et moi, demain, je dois demander cinq pour cent de plus. Sinon, nos salaires achèteront moins de choses. Je sais que ce chiffre est faux, et je vais le demander **quand même**. Tu comprends ?
 ~ 1
-sora {serious} [medaillon_]: Oui. Et c’est comme ça qu’un chiffre faux devient vrai.
+sora {serious} [medaillon_] >tous: Oui. Et c’est comme ça qu’un chiffre faux devient vrai.
 ~ 1.2
 * sora tient lettre
 @ gros sora

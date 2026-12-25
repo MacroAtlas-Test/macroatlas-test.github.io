@@ -44,19 +44,19 @@ ada {smirk} [-]: C’est moi. Ada Keller, de l’Agence de la dette. Je sais ce 
 # son door
 * fabien apparait 2,3.6
 *! fabien va 1.4,0.6 vite
-fabien {worried} [appelle]: {nom} ! J’ai pris le premier bateau. Elena a montré à tout le monde combien nous devons. Et maintenant, **tout le monde** veut récupérer son argent !
+fabien {worried} [appelle] >sora: {nom} ! J’ai pris le premier bateau. Elena a montré à tout le monde combien nous devons. Et maintenant, **tout le monde** veut récupérer son argent !
 matthias {worried} [croise]: Moi aussi, je veux récupérer mon argent !
 ~ 0.6
-ada {serious} [precise]: Les gens ont surtout peur parce qu’ils ne savent pas. Alors je vais tout leur montrer. Venez à l’agence, et comptez avec moi.
+ada {serious} [precise] >tous: Les gens ont surtout peur parce qu’ils ne savent pas. Alors je vais tout leur montrer. Venez à l’agence, et comptez avec moi.
 --- aller lieu:agence | Entre à l’Agence de la dette | Le bâtiment aux arcades, à l’ouest de la place.
 --- scene lieu=agence ada=poste fabien=x2 sora=-0.6,5.4 mus=chiffres
 *! sora va -1.8,2.2
-ada {serious} [livre]: D’abord, deux mots à ne pas confondre. La **dette**, c’est tout ce qu’on doit encore : c’est un stock. Le **déficit**, c’est ce qu’on ajoute cette année : c’est un flux.
+ada {serious} [livre] >tous: D’abord, deux mots à ne pas confondre. La **dette**, c’est tout ce qu’on doit encore : c’est un stock. Le **déficit**, c’est ce qu’on ajoute cette année : c’est un flux.
 fabien {happy} [oui]: Comme une baignoire ! La dette, c’est l’eau. Le déficit, c’est le robinet !
 ada {surprised} [-]: … C’est exact, monsieur le ministre.
 fabien {smirk} [nuque]: J’ai révisé sur le bateau. J’ai eu le mal de mer, mais j’ai révisé !
 @ gros ada
-ada {serious} [precise]: Et il y a deux robinets. Le premier, c’est ce que l’État dépense en plus de ce qu’il gagne. Le second coule **tout seul** : ce sont les intérêts de la dette.
+ada {serious} [precise] >tous: Et il y a deux robinets. Le premier, c’est ce que l’État dépense en plus de ce qu’il gagne. Le second coule **tout seul** : ce sont les intérêts de la dette.
 --- donnees fictives | Une page du grand livre (en millions)
 Dette au début de l’année | \(B_{t-1}\) | 800
 Taux d’intérêt apparent | \(i^b\) | 4 %
@@ -151,15 +151,15 @@ statut: conforme | approchée (forme exacte proposée en comparaison) | 1 | oui
 --- aller lieu:capitainerie | Monte à la Capitainerie | Au sud de la place. Ada veut te montrer quelque chose depuis la fenêtre.
 --- scene lieu=capitainerie ysolde=poste ada=x1 nils=1.6,2.4 sora=-0.4,5.4 mus=ville
 *! sora va -1.4,1
-ysolde {happy} [invite]: Bienvenue à bord ! Enfin, c’est un immeuble. Mais j’aime bien dire ça.
-nils {happy} [appelle]: Regardez, ma corde fait une boule ! Plus elle roule, plus elle ramasse de corde. Et plus elle est grosse, plus elle en ramasse !
+ysolde {happy} [invite] >sora: Bienvenue à bord ! Enfin, c’est un immeuble. Mais j’aime bien dire ça.
+nils {happy} [appelle] >tous: Regardez, ma corde fait une boule ! Plus elle roule, plus elle ramasse de corde. Et plus elle est grosse, plus elle en ramasse !
 ~ 0.6
-ada {serious} [-]: C’est exactement ce qui se passe avec ma dette.
+ada {serious} [-] >tous: C’est exactement ce qui se passe avec ma dette.
 @ gros sora
 sora {serious} [pense]: Plus elle est grosse, plus il y a d’intérêts à payer. Et plus elle grossit.
 ysolde {serious} [montre_cote]: Mais regardez dehors : le port grandit, lui aussi. Une dette de 800, c’est énorme pour un petit port. Pour un grand port, c’est beaucoup moins grave.
 @ duo ada sora
-ada {serious} [precise]: C’est une course. Le **taux d’intérêt** fait grossir la dette. La **croissance** fait grandir le pays. Il faut savoir lequel des deux va le plus vite.
+ada {serious} [precise] >tous: C’est une course. Le **taux d’intérêt** fait grossir la dette. La **croissance** fait grandir le pays. Il faut savoir lequel des deux va le plus vite.
 --- donnees fictives, avec un repère historique | La course
 Dette héritée | \(b_{t-1}\) | 80 % du PIB
 Taux apparent | \(i^b\) | 4 %
@@ -232,11 +232,11 @@ France 2025 : \(0{,}10 + 2{,}87 + 0{,}08 =\) **3,05 points**.
 - Retirer le déficit au lieu de l’ajouter.
 - Écrire \(\gamma^y = g^n - \pi\) comme une égalité exacte : c’est aussi une approximation.
 --- scene lieu=capitainerie ysolde=poste ada=x1 nils=1.6,2.4 sora=-1.4,1 mus=atelier
-nils {worried} [montre]: Et si on coupe la corde ? On arrête de rembourser, et c’est fini !
+nils {worried} [montre] >tous: Et si on coupe la corde ? On arrête de rembourser, et c’est fini !
 ysolde {smirk} [non]: Alors plus personne ne voudra nous prêter. Un port voisin a essayé. Aujourd’hui, il n’y a plus que des **crabes**.
 ~ 0.7
 @ gros nils
-nils {serious} [pense]: Alors il faut que le port grandisse plus vite que la dette !
+nils {serious} [pense] >tous: Alors il faut que le port grandisse plus vite que la dette !
 ada {surprised} [-]: Très bien ! Tu as quel âge ?
 nils {happy} [compte]: Neuf ans et demi !
 ada {smirk} [-]: Dans onze ans, viens me voir. J’aurai un travail pour toi.
@@ -261,7 +261,7 @@ fabien {worried} [mange]: Et si la dette continue de monter ?
 ottilie {serious} [-]: Jeune homme, je ne vous demande pas de tout rembourser demain. Je vous demande seulement que ça **reste sous contrôle**.
 ~ 0.6
 @ duo ada sora
-sora {surprised} [pense]: Donc la dette n’a pas besoin de disparaître. Il faut juste qu’elle ne grossisse pas plus vite que le pays.
+sora {surprised} [pense] >tous: Donc la dette n’a pas besoin de disparaître. Il faut juste qu’elle ne grossisse pas plus vite que le pays.
 ada {smirk} [oui]: Exactement. Et on peut calculer l’effort nécessaire pour y arriver.
 --- donnees fictives | Faire tenir la dette
 Dette héritée | \(b_{t-1}\) | 80 % du PIB
@@ -326,7 +326,7 @@ sol: \(-0{,}01 \times 80 = -0{,}8\,\%\). Un petit **déficit** primaire suffit. 
 - Oublier que l’effort se mesure **à partir** du solde actuel.
 - Croire que \(sp^{stab}\) est toujours positif.
 --- scene lieu=agence ada=poste fabien=x2 ottilie=-2.4,2.6 sora=0.4,3 mus=confidence
-fabien {sad} [soupire]: Il faut trouver deux virgule six pour cent de plus. C’est autant que le budget de toutes les écoles du port !
+fabien {sad} [soupire] >tous: Il faut trouver deux virgule six pour cent de plus. C’est autant que le budget de toutes les écoles du port !
 ~ 0.8
 ottilie {tender} [non]: Ne touchez pas aux écoles, monsieur le ministre. Mon petit-fils y apprend à lire. Plus tard, c’est lui qui paiera les impôts.
 @ gros fabien
@@ -351,7 +351,7 @@ nils {happy} [depose]: Je pose la bille tout en haut. Elle tient ! … Mais si j
 ~ 0.7
 nils {surprised} [cherche]: Oh ! Elle est partie sous la voiture.
 @ gros ysolde
-ysolde {serious} [explique]: On avait deux ports, avant : Port-Vieux et Port-Neuf. Ils avaient la même dette. Port-Vieux est toujours là. Mais de Port-Neuf, il ne reste que le phare.
+ysolde {serious} [explique] >sora: On avait deux ports, avant : Port-Vieux et Port-Neuf. Ils avaient la même dette. Port-Vieux est toujours là. Mais de Port-Neuf, il ne reste que le phare.
 sora {serious} [medaillon_]: L’un était comme la bille au fond du bol : **stable**. L’autre était comme la bille en haut du bol : au moindre choc, tout tombe.
 --- donnees fictives | Deux ports, la même cible
 **Port-Vieux** | \(\tau = -2\,\%\) | \(sp = -1\,\%\) du PIB, tous les ans
@@ -414,13 +414,13 @@ o i | Une petite erreur grandit chaque année :: La bille part sous la voiture.
 - Croire qu’atteindre \(b^*\) suffit : quand la pente dépasse 1, on n’y **reste** pas.
 - Oublier que \(\tau\) peut changer de signe, sans prévenir.
 --- scene lieu=garage nils=0.6,-0.4 ysolde=x1 matthias=poste sora=-1.4,1.2 mus=mystere
-ysolde {serious} [regarde_montre]: Port-Neuf a tenu pendant onze ans, et tout le monde l’admirait. Et puis les taux d’intérêt ont un peu monté. Un tout petit peu. Et tout s’est écroulé.
+ysolde {serious} [regarde_montre] >tous: Port-Neuf a tenu pendant onze ans, et tout le monde l’admirait. Et puis les taux d’intérêt ont un peu monté. Un tout petit peu. Et tout s’est écroulé.
 ~ 0.8
 matthias {worried} [montre_cote]: Capitaine… Un bateau blanc entre dans le port. Il n’a pas prévenu.
 # son corne
 ~ 1
 @ gros ysolde
-ysolde {worried} [cherche]: Il y a un signe sur la voile. Un rond.
+ysolde {worried} [cherche] >tous: Il y a un signe sur la voile. Un rond.
 sora {serious} [-]: Et il n’est pas fermé. C’est le Cercle Zéro.
 --- suite
 + rel ysolde 1
@@ -441,10 +441,10 @@ statut: conforme | exacte | 1 | oui
 sora {surprised} [montre_haut]: Tous ces papiers suspendus… On dirait une forêt !
 juno {serious} [-]: Chaque feuille est une dette, avec sa date de remboursement. Ne touchez pas à celles de 2041, l’encre n’est pas encore sèche.
 *! juno va -1.6,-3.6
-ada {serious} [livre]: Voilà le problème. Les vieux emprunts, au fond, coûtent **deux** pour cent. Mais chaque année, une partie arrive à sa fin, et il faut emprunter à nouveau.
+ada {serious} [livre] >tous: Voilà le problème. Les vieux emprunts, au fond, coûtent **deux** pour cent. Mais chaque année, une partie arrive à sa fin, et il faut emprunter à nouveau.
 fabien {worried} [cherche]: Et les nouveaux emprunts coûtent… quatre pour cent ?
 @ gros ada
-ada {serious} [oui]: Oui, quatre. Le taux du **marché** a doublé. Mais en moyenne, on paie encore presque deux, parce qu’on a surtout de vieux emprunts. Alors tout le monde croit que tout va bien.
+ada {serious} [oui] >tous: Oui, quatre. Le taux du **marché** a doublé. Mais en moyenne, on paie encore presque deux, parce qu’on a surtout de vieux emprunts. Alors tout le monde croit que tout va bien.
 sora {worried} [pense]: Tout va bien… **pour l’instant**.
 --- donnees fictives, avec un repère historique | La forêt des échéances
 Dette | \(b\) | 90 % du PIB
@@ -509,18 +509,18 @@ plot: pentes tau=2 sp=1 b=90
 - Faire une moyenne simple entre 2 et 4.
 - Croire que « ça n’a pas encore coûté » veut dire « ça ne coûtera pas ».
 --- scene lieu=halle ada=-1.1,-7.4 fabien=1.5,-7.4 juno=-1.6,-3.6 elena=0.9,6.8 cache=elena sora=0.4,-1.8 mus=tension
-ada {tired} [-]: Dans cinq ans, tous nos emprunts coûteront quatre pour cent. Il faut s’y préparer dès maintenant.
+ada {tired} [-] >tous: Dans cinq ans, tous nos emprunts coûteront quatre pour cent. Il faut s’y préparer dès maintenant.
 # son door
 *! elena entre 0.9,3.6
 @ large
 ~ 1.2
-elena {serious} [dossier]: Il existe une autre solution.
+elena {serious} [dossier] >tous: Il existe une autre solution.
 * fabien surprise
 @ gros sora
 * sora humeur surprised
 ~ 1
 @ moyen elena
-elena {serious} [explique]: Le Cercle garantit toutes les dettes des dix régions. Dès demain, vous empruntez à **deux** pour cent. Pour toujours. Plus personne n’aura rien à craindre.
+elena {serious} [explique] >tous: Le Cercle garantit toutes les dettes des dix régions. Dès demain, vous empruntez à **deux** pour cent. Pour toujours. Plus personne n’aura rien à craindre.
 ~ 0.6
 fabien {surprised} [bouche]: À deux pour cent ? Mais alors, il n’y a plus **aucun effort** à faire !
 elena {tender} [oui]: Vous avez bien travaillé, monsieur le ministre.
@@ -530,10 +530,10 @@ sora {serious} [croise]: Et en échange ?
 elena {serious} [lettre]: Une seule condition. C’est le Centre qui décide des budgets.
 + indice contratzero
 @ gros ada
-ada {serious} [-]: « Décide », pas « conseille ». J’ai lu les petites lignes. Vous n’auriez plus votre mot à dire.
+ada {serious} [-] >fabien: « Décide », pas « conseille ». J’ai lu les petites lignes. Vous n’auriez plus votre mot à dire.
 @ duo elena sora
 ~ 1
-elena {tender} [-]: Je suis sur le quai jusqu’à ce soir, {nom}. Si tu veux… qu’on parle. Et pas de la dette.
+elena {tender} [-] >sora: Je suis sur le quai jusqu’à ce soir, {nom}. Si tu veux… qu’on parle. Et pas de la dette.
 * elena sort
 ~ 2
 --- suite
@@ -551,7 +551,7 @@ statut: conforme | exacte (convergence si \(\tau < \phi\)) | 1 | oui
 *! sora va -2.7,1.4
 sora {surprised} [bouche]: **Salim** !
 salim {happy} [serre_main]: J’ai pris ma journée. Le ministre voulait l’avis de quelqu’un qui a **perdu** son travail pendant la crise.
-fabien {happy} [ecrit]: J’ai écrit une règle très stricte. Si la dette est trop haute, on réduit les dépenses **tout de suite**, et **très fort**. Les prêteurs vont adorer !
+fabien {happy} [ecrit] >sora: J’ai écrit une règle très stricte. Si la dette est trop haute, on réduit les dépenses **tout de suite**, et **très fort**. Les prêteurs vont adorer !
 ~ 0.7
 @ gros salim
 salim {serious} [pense]: Et si vous aviez eu cette règle l’année où mon usine a fermé ?
@@ -561,7 +561,7 @@ fabien {worried} [nuque]: Eh bien… il y a moins d’impôts qui rentrent, et p
 fabien {sad} [visage]: … de couper les aides aux chômeurs.
 salim {serious} [oui]: Pile au moment où j’en avais le plus besoin. Et quatre mille cinq cents personnes avec moi.
 ~ 0.8
-sora {serious} [explique]: Il faut une règle qui ramène la dette au bon niveau. Mais elle doit faire la différence entre une **mauvaise habitude** et une **crise**.
+sora {serious} [explique] >tous: Il faut une règle qui ramène la dette au bon niveau. Mais elle doit faire la différence entre une **mauvaise habitude** et une **crise**.
 --- donnees fictives | La nappe de Fabien
 Cible de dette | \(b^*\) | 60 % du PIB
 Dette de départ | \(b_{t-1}\) | 70 % : un écart de **10 points**
@@ -644,11 +644,11 @@ fabien {determined} [compte]: Oui, je la paie. Et je la **garde** !
 ~ 0.6
 * fabien debout
 @ gros fabien
-fabien {serious} [dossier]: Ada m’attend à la Halle. Ta mère aussi, avec son contrat. Il a l’air parfait, {nom}. C’est bien ça qui m’inquiète.
+fabien {serious} [dossier] >sora: Ada m’attend à la Halle. Ta mère aussi, avec son contrat. Il a l’air parfait, {nom}. C’est bien ça qui m’inquiète.
 ~ 1
 salim {tender} [main_epaule]: Ma lettre de licenciement aussi avait l’air parfaite.
 ~ 1
-sora {serious} [medaillon_]: Allons-y.
+sora {serious} [medaillon_] >tous: Allons-y.
 --- suite
 + rel salim 1
 + rel carmen 1
@@ -668,18 +668,18 @@ statut: conforme (synthèse) | exacte pour les calculs, simplifiée pour la simu
 *! sora va 0,-3.6 lent
 ~ 0.8
 @ gros ada
-ada {serious} [-]: Voilà tout ce que les régions doivent, et à quelle date.
+ada {serious} [-] >tous: Voilà tout ce que les régions doivent, et à quelle date.
 @ duo ada fabien
-fabien {worried} [-]: Les vieux emprunts coûtent peu. Les nouveaux coûtent beaucoup plus.
+fabien {worried} [-] >tous: Les vieux emprunts coûtent peu. Les nouveaux coûtent beaucoup plus.
 ~ 0.6
 @ gros sora
-sora {serious} [montre_haut]: Donc la facture n’a pas encore monté. Mais elle va monter.
+sora {serious} [montre_haut] >tous: Donc la facture n’a pas encore monté. Mais elle va monter.
 ~ 0.8
 *! elena va 1.2,-1.6 lent
 @ gros elena
 elena {serious} [-]: Signez, et elle ne montera jamais. Le Cercle garantit toutes les dettes. En échange, c’est lui qui décide des budgets.
 @ duo fabien elena
-fabien {serious} [pense]: Ou alors, une règle très stricte. Les prêteurs seraient contents.
+fabien {serious} [pense] >tous: Ou alors, une règle très stricte. Les prêteurs seraient contents.
 @ gros sora
 sora {serious} [explique]: Oui, jusqu’à la prochaine crise. Il y aurait moins d’impôts et plus de chômeurs, et ta règle t’obligerait à couper les aides au pire moment. Demande à Salim.
 ~ 0.6
@@ -825,13 +825,13 @@ elena {tender} [-]: Personne.
 === scene fin1b lieu=audience rid=aetheris aurore=juge marco=bancD0 wanda=bancG0 mila=-1.2,-1.2 sora=0.4,1.4 jour=15 mus=silence fondu=1.6
 @ large
 ~ 1.6
-aurore {tired} [lettre]: Aujourd’hui, l’Assemblée doit approuver les budgets décidés par le Centre. … Ils sont approuvés. C’est fini. Ça a duré quatre minutes.
+aurore {tired} [lettre] >tous: Aujourd’hui, l’Assemblée doit approuver les budgets décidés par le Centre. … Ils sont approuvés. C’est fini. Ça a duré quatre minutes.
 ~ 0.8
 marco {sad} [-]: Je n’ai plus rien à négocier. Tout est décidé d’avance, et tout est **correct**. Alors, à quoi je sers ?
 @ gros wanda
 wanda {serious} [-]: On m’a envoyé le plan des jardins. C’est dix fois la même fleur. Elle est jolie… mais c’est toujours la même.
 ~ 1
-mila {worried} [montre]: Dis… Mes prix sont déjà écrits. Même ceux de la semaine prochaine. Alors je ne décide plus rien ?
+mila {worried} [montre] >sora: Dis… Mes prix sont déjà écrits. Même ceux de la semaine prochaine. Alors je ne décide plus rien ?
 @ gros sora
 ~ 2.4
 * sora humeur sad
@@ -860,12 +860,12 @@ igor {surprised} [surprise]: Les écrans ! Ils s’éteignent tous !
 # son foule
 @ large
 ~ 1
-matthias {happy} [victoire]: Plus de Centre ! Plus de Cercle ! Maintenant, on décide **nous-mêmes** !
+matthias {happy} [victoire] >tous: Plus de Centre ! Plus de Cercle ! Maintenant, on décide **nous-mêmes** !
 ~ 0.6
 ada {worried} [dossier]: On nous prête à **onze** pour cent, maintenant. Ce matin, c’était quatre.
 fabien {fear} [front]: Les autres villes ne répondent plus, ou ferment leurs frontières. Personne ne sait ce que font les autres.
 @ gros fabien
-fabien {sad} [visage]: J’avais écrit une bonne règle, {nom}. Mais on n’a pas eu le temps de l’adopter.
+fabien {sad} [visage] >sora: J’avais écrit une bonne règle, {nom}. Mais on n’a pas eu le temps de l’adopter.
 ~ 1.2
 @ gros sora
 sora {sad} [-]: Je croyais que le problème, c’était ma mère.
@@ -878,7 +878,7 @@ ada {serious} [-]: Elle avait une mauvaise solution. Mais le **problème**, lui,
 === scene fin3 lieu=audience rid=aetheris aurore=juge elena=barre2 fabien=temoin2 ada=temoin1 marco=bancD0 wanda=bancG0 victor=bancG1 solange=bancD1 sora=1.4,1 jour=11 mus=important
 # son maillet
 @ large
-aurore {serious} [table]: Voici la dixième version du texte, après trois semaines de discussions. Je rappelle qu’au début, on se disputait déjà pour le **titre**.
+aurore {serious} [table] >tous: Voici la dixième version du texte, après trois semaines de discussions. Je rappelle qu’au début, on se disputait déjà pour le **titre**.
 ~ 0.6
 elena {serious} [-]: Je m’appelle Elena Voss. C’est moi qui ai construit le système du Cercle Zéro. Je renonce à le diriger. Voici les codes, les archives, et la liste de toutes mes erreurs.
 ~ 1.2
@@ -886,14 +886,14 @@ elena {serious} [-]: Je m’appelle Elena Voss. C’est moi qui ai construit le 
 elena {sad} [-]: Et je répondrai de mes décisions devant vous. Comme tout le monde.
 ~ 1.4
 @ duo ada fabien
-fabien {determined} [dossier]: Les données seront publiques. Les règles seront claires, et elles tiendront compte des crises. Et chaque région garde son budget.
-ada {smirk} [-]: Et toutes les dettes seront affichées sur la place, avec leurs dates.
+fabien {determined} [dossier] >tous: Les données seront publiques. Les règles seront claires, et elles tiendront compte des crises. Et chaque région garde son budget.
+ada {smirk} [-] >tous: Et toutes les dettes seront affichées sur la place, avec leurs dates.
 ~ 0.6
-solange {serious} [-]: Bourselac ne signe pas. On a voté : il a manqué trois voix.
-aurore {tired} [soupire]: Alors ce sera neuf régions, et une chaise vide. On la **garde**. Elles changeront peut-être d’avis.
+solange {serious} [-] >aurore: Bourselac ne signe pas. On a voté : il a manqué trois voix.
+aurore {tired} [soupire] >tous: Alors ce sera neuf régions, et une chaise vide. On la **garde**. Elles changeront peut-être d’avis.
 ~ 0.8
 @ gros aurore
-aurore {determined} [table]: C’est lent, ce n’est pas parfait, mais c’est à nous. Le texte est adopté !
+aurore {determined} [table] >tous: C’est lent, ce n’est pas parfait, mais c’est à nous. Le texte est adopté !
 # son maillet
 # son applaudit
 @ large
@@ -952,7 +952,7 @@ sora {tender} [-]: Je ne te pardonne pas. Pas encore. Mais je **comprends**.
 kaito {happy} [livre]: Voilà : rue des Lanternes, numéro 12, le centre de santé. **Ouvert jour et nuit !** Cette rue est de nouveau dans mes registres.
 *! sora va 0.2,-1
 @ gros nilad
-nilad {happy} [salut]: Bonjour, {nom}. Tu te souviens de moi ?
+nilad {happy} [salut] >sora: Bonjour, {nom}. Tu te souviens de moi ?
 ~ 1
 sora {surprised} [bouche]: … **Nila** ?
 nilad {smirk} [croise]: *Docteure* Nila ! Treize ans d’études. Je l’avais calculé, tu te souviens ?
