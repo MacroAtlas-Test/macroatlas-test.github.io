@@ -14,9 +14,9 @@ Aucune connexion Internet ni serveur n'est nécessaire : les formules (MathJax),
 
 L'histoire, les questions, les corrigés, les textes et les musiques n'ont pas changé.
 
-- **Voix trop fortes** : 990 répliques ramenées au niveau des autres. Les cris ne dépassent plus une voix normale. Une réplique criée garde quand même son ton de cri.
+- **Voix trop fortes** : 145 répliques criées ont été rejouées d'un ton calme, avec exactement les mêmes mots. Les autres voix fortes ont été ramenées au niveau d'une conversation.
 - **Mots répétés à la fin** : 31 enregistrements reprenaient le début de leur texte, ou ajoutaient un mot. Ils sont rognés. De plus, une voix terminée ne peut plus repartir toute seule.
-- **Fins de phrases** : environ 125 répliques ont une dernière syllabe avalée dans l'enregistrement lui-même. Il faut les rejouer, ce qui n'est pas fait dans cette version.
+- **Fins de phrases** : 125 répliques dont la dernière syllabe était avalée ont été rejouées en entier (260 voix rejouées au total, certaines étant à la fois criées et coupées).
 - **Parler en marchant** : dans les cinématiques, on parle en se déplaçant. Il reste en moyenne moins d'une seconde entre deux répliques, contre 5 à 15 secondes lors de certains déplacements. Les silences voulus par le récit sont gardés.
 - **Sprint** : bras refaits. Ils se balancent d'avant en arrière, coudes près du corps, de la même façon à gauche et à droite.
 - **Corps** : nuque et cou reliés à la tête, tuniques des hommes sans pli raide sur la poitrine, jambes droites au repos, bras relâchés le long du corps, enfants compris.
