@@ -19,34 +19,34 @@
   function ecran(titre,texte){var d=document.createElement('div');d.setAttribute('role','alert');d.style.cssText='position:fixed;inset:0;z-index:2147483647;overflow:auto;display:flex;align-items:center;justify-content:center;padding:24px;background:#0d1424;color:#fff;font:18px/1.55 "Segoe UI",system-ui,sans-serif';d.innerHTML='<div style="max-width:640px"><h1 style="font:600 28px/1.25 \'Segoe UI\',system-ui,sans-serif!important;margin:0 0 14px;color:#fff!important">'+titre+'</h1>'+texte+'</div>';document.body.appendChild(d);return d}
   function aide(){var p='<p style="margin:0 0 18px;color:#c9d4ea!important">',g='<p style="margin:20px 0 0;color:#93a3c4!important;font-size:15px">',noms=R.slice(0,3).join(', ').replace(/[<&]/g,'');
   if(web){var n=lis();if(n<2){mets(n+1);ecran('Un instant…',p+'Une partie de la page n’est pas arrivée. Je la recharge.</p>');setTimeout(function(){location.reload()},1200*(n+1));return}
-  var d=ecran('La page n’est pas arrivée en entier',p+'La connexion a sans doute été coupée un moment. Vérifie-la, puis recharge la page. Ta partie enregistrée n’est pas touchée.</p><button type="button" style="font:600 18px/1 \'Segoe UI\',system-ui,sans-serif;padding:14px 24px;border:0;border-radius:10px;background:#f2b84b;color:#17130a;cursor:pointer">Recharger</button>'+g+'Fichier non reçu : '+noms+'</p>');d.querySelector('button').onclick=function(){mets(0);location.reload()};return}
+  var d=ecran('La page n’est pas arrivée en entier',p+'La connexion a peut-être été coupée un moment : vérifie-la, puis recharge la page. Si ça recommence, un bloqueur de publicité retient sans doute un fichier : désactive-le pour ce site. Ta partie enregistrée n’est pas touchée.</p><button type="button" style="font:600 18px/1 \'Segoe UI\',system-ui,sans-serif;padding:14px 24px;border:0;border-radius:10px;background:#f2b84b;color:#17130a;cursor:pointer">Recharger</button>'+g+'Fichier non reçu : '+noms+'</p>');d.querySelector('button').onclick=function(){mets(0);location.reload()};return}
   if(R.indexOf('style.css')>=0)ecran('Il faut d’abord extraire le dossier',p+'Cette page a été ouverte directement dans le fichier ZIP : Windows n’a sorti que cette page, et il lui manque tout le reste.</p><ol style="margin:0;padding-left:24px"><li style="margin-bottom:10px">Ferme cet onglet.</li><li style="margin-bottom:10px">Fais un <b>clic droit sur le fichier ZIP</b>, puis <b>« Extraire tout… »</b> et <b>« Extraire »</b> (une à deux minutes).</li><li>Dans le dossier extrait, ouvre <b>index.html</b> pour le cours ou <b>jeu.html</b> pour le jeu.</li></ol>');
   else ecran('Il manque un fichier dans le dossier',p+'Si l’extraction du ZIP est encore en cours, attends qu’elle se termine, puis recharge la page. Sinon, extrais de nouveau le ZIP en entier.</p>'+g+'Fichier absent : '+noms+'</p>')}
   window.addEventListener('error',function(e){var t=e.target;if(fini||!t||t===window||(t.tagName!=='SCRIPT'&&t.tagName!=='LINK'))return;var u=t.getAttribute('src')||t.getAttribute('href')||'';if(/actifs\/|voix\//.test(u))return;R.push(u.replace(/\?.*/,''));if(vu)return;vu=1;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',aide);else setTimeout(aide,0)},true);
   window.addEventListener('load',function(){fini=1;if(!R.length)mets(0)})})();</script>
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="game/interface.css?v=12">
-  <link rel="stylesheet" href="game/interface-papier.css?v=12">
-  <link rel="stylesheet" href="game/interagir.css?v=12">
-  <link rel="stylesheet" href="game/tactile.css?v=12">
-  <script src="game/couche.js?v=12"></script>
-  <script>if(/[?&]essai=1/.test(location.search))document.write('<script src="game/essai.js?v=12"><\/script>')</script>
+  <link rel="stylesheet" href="game/interface.css?v=13">
+  <link rel="stylesheet" href="game/interface-papier.css?v=13">
+  <link rel="stylesheet" href="game/interagir.css?v=13">
+  <link rel="stylesheet" href="game/tactile.css?v=13">
+  <script src="game/couche.js?v=13"></script>
+  <script>if(/[?&]essai=1/.test(location.search))document.write('<script src="game/essai.js?v=13"><\/script>')</script>
   <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],packages:{'[+]':['ams']}},svg:{fontCache:'global'},startup:{typeset:false}};</script>
-  <script defer src="lib/tex-svg.js?v=12"></script>
-  <script defer src="lib/espaces.js?v=12"></script>
-  <script defer src="lib/three.min.js?v=12"></script>
-  <script defer src="data/chapter-1.js?v=12"></script>
-  <script defer src="data/chapter-2.js?v=12"></script>
-  <script defer src="data/chapter-3.js?v=12"></script>
-  <script defer src="data/chapter-4.js?v=12"></script>
-  <script defer src="data/chapter-5.js?v=12"></script>
-  <script defer src="data/chapter-6.js?v=12"></script>
-  <script defer src="data/chapter-7.js?v=12"></script>
-  <script defer src="data/chapter-8.js?v=12"></script>
-  <script defer src="data/chapter-9.js?v=12"></script>
-  <script defer src="data/chapter-10.js?v=12"></script>
-  <script defer src="data/exam-bank.js?v=12"></script>
+  <script defer src="lib/tex-svg.js?v=13"></script>
+  <script defer src="lib/espaces.js?v=13"></script>
+  <script defer src="lib/three.min.js?v=13"></script>
+  <script defer src="data/chapter-1.js?v=13"></script>
+  <script defer src="data/chapter-2.js?v=13"></script>
+  <script defer src="data/chapter-3.js?v=13"></script>
+  <script defer src="data/chapter-4.js?v=13"></script>
+  <script defer src="data/chapter-5.js?v=13"></script>
+  <script defer src="data/chapter-6.js?v=13"></script>
+  <script defer src="data/chapter-7.js?v=13"></script>
+  <script defer src="data/chapter-8.js?v=13"></script>
+  <script defer src="data/chapter-9.js?v=13"></script>
+  <script defer src="data/chapter-10.js?v=13"></script>
+  <script defer src="data/exam-bank.js?v=13"></script>
   <script defer src="graphs.js"></script>
   <script defer src="graphs-ch12.js"></script>
   <script defer src="graphs-ch3.js"></script>
@@ -55,153 +55,153 @@
   <script defer src="graphs-ch89.js"></script>
   <script defer src="graphs-ch10.js"></script>
   <script defer src="graphs-easy.js"></script>
-  <script defer src="game/actifs.js?v=12"></script>
-  <script defer src="game/kit.js?v=12"></script>
-  <script defer src="game/icones.js?v=12"></script>
-  <script defer src="game/vignettes.js?v=12"></script>
-  <script defer src="game/tactile.js?v=12"></script>
-  <script defer src="game/interface-monde.js?v=12"></script>
-  <script defer src="game/art.js?v=12"></script>
-  <script defer src="game/eco.js?v=12"></script>
-  <script defer src="game/core.js?v=12"></script>
-  <script defer src="game/recit.js?v=12"></script>
-  <script defer src="game/plot.js?v=12"></script>
-  <script defer src="game/corps/anime.js?v=12"></script>
-  <script defer src="game/corps/tetes-matiere.js?v=12"></script>
-  <script defer src="game/corps/tetes-identite.js?v=12"></script>
-  <script defer src="game/corps/tetes.js?v=12"></script>
-  <script defer src="game/actifs/corps/table.js?v=12"></script>
-  <script defer src="game/corps/gabarits.js?v=12"></script>
-  <script defer src="game/corps/corps.js?v=12"></script>
-  <script defer src="game/corps/garde-robe.js?v=12"></script>
-  <script defer src="game/avatar.js?v=12"></script>
-  <script defer src="game/gestes.js?v=12"></script>
-  <script defer src="game/corps/mouvement-clips.js?v=12"></script>
-  <script defer src="game/corps/mouvement.js?v=12"></script>
-  <script defer src="game/corps/mouvement-anatomie.js?v=12"></script>
-  <script defer src="game/corps/mouvement-objets.js?v=12"></script>
-  <script defer src="game/corps/mouvement-gestes.js?v=12"></script>
-  <script defer src="game/corps/mouvement-prise.js?v=12"></script>
-  <script defer src="game/corps/mouvement-actions.js?v=12"></script>
-  <script defer src="game/corps/mouvement-visage.js?v=12"></script>
-  <script defer src="game/corps/mouvement-souple.js?v=12"></script>
-  <script defer src="game/corps/branche.js?v=12"></script>
-  <script defer src="game/sons.js?v=12"></script>
-  <script defer src="game/audio.js?v=12"></script>
-  <script defer src="game/monde/rendu.js?v=12"></script>
-  <script defer src="game/monde/ciel.js?v=12"></script>
-  <script defer src="game/monde/nuages.js?v=12"></script>
-  <script defer src="game/monde/effets.js?v=12"></script>
-  <script defer src="game/monde/qualite.js?v=12"></script>
-  <script defer src="game/monde/ambiances.js?v=12"></script>
-    <script defer src="game/monde/matiere.js?v=12"></script>
-  <script defer src="game/monde/couches.js?v=12"></script>
-  <script defer src="game/monde/batir.js?v=12"></script>
-  <script defer src="game/monde/objets.js?v=12"></script>
-  <script defer src="game/monde/betes.js?v=12"></script>
-  <script defer src="game/monde/batir_formes.js?v=12"></script>
-  <script defer src="game/monde/batir_pieces.js?v=12"></script>
-  <script defer src="game/monde/batir_vitres.js?v=12"></script>
-  <script defer src="game/monde/batir_facade.js?v=12"></script>
-  <script defer src="game/monde/batir_enseignes.js?v=12"></script>
-  <script defer src="game/monde/batir_reserve.js?v=12"></script>
-  <script defer src="game/monde/batir_styles.js?v=12"></script>
-  <script defer src="game/monde/batir_outils.js?v=12"></script>
-  <script defer src="game/monde/batir_lumina.js?v=12"></script>
-  <script defer src="game/monde/batir_bourse.js?v=12"></script>
-  <script defer src="game/monde/batir_chrono.js?v=12"></script>
-  <script defer src="game/monde/batir_cendre.js?v=12"></script>
-  <script defer src="game/monde/batir_forge.js?v=12"></script>
-  <script defer src="game/monde/batir_aetheris.js?v=12"></script>
-  <script defer src="game/monde/batir_kinetik.js?v=12"></script>
-  <script defer src="game/monde/batir_solyra.js?v=12"></script>
-  <script defer src="game/monde/decor.js?v=12"></script>
-  <script defer src="game/monde/monuments.js?v=12"></script>
-  <script defer src="game/monde/ecrans.js?v=12"></script>
-  <script defer src="game/monde/interieurs.js?v=12"></script>
-  <script defer src="game/monde/pieces1.js?v=12"></script>
-  <script defer src="game/monde/pieces2.js?v=12"></script>
-  <script defer src="game/monde/ajouts.js?v=12"></script>
-  <script defer src="game/monde/mobilier.js?v=12"></script>
-<script defer src="game/monde/pieces_lieux.js?v=12"></script>
-<script defer src="game/monde/pieces_enveloppe.js?v=12"></script>
-<script defer src="game/monde/pieces_meubles.js?v=12"></script>
-<script defer src="game/monde/pieces_vie.js?v=12"></script>
-<script defer src="game/monde/pieces_comble.js?v=12"></script>
-<script defer src="game/monde/pieces_atelier.js?v=12"></script>
-<script defer src="game/monde/pieces_salles1.js?v=12"></script>
-<script defer src="game/monde/pieces_salles2.js?v=12"></script>
-<script defer src="game/monde/pieces_salles3.js?v=12"></script>
-<script defer src="game/monde/pieces_salles4.js?v=12"></script>
-  <script defer src="game/monde/terre_plan.js?v=12"></script>
-  <script defer src="game/actifs/terre/relief.js?v=12"></script>
-  <script defer src="game/monde/carte.js?v=12"></script>
-  <script defer src="game/monde/sols_plan.js?v=12"></script>
-  <script defer src="game/monde/sols.js?v=12"></script>
-  <script defer src="game/monde/villes.js?v=12"></script>
-  <script defer src="game/monde/monde.js?v=12"></script>
-  <script defer src="game/monde/campagne.js?v=12"></script>
-  <script defer src="game/monde/terre_semis.js?v=12"></script>
-  <script defer src="game/monde/terre_routes.js?v=12"></script>
-  <script defer src="game/monde/terre_lieux.js?v=12"></script>
-  <script defer src="game/monde/terre_abords.js?v=12"></script>
-  <script defer src="game/monde/terre_ombre.js?v=12"></script>
-  <script defer src="game/monde/terre_tex.js?v=12"></script>
-  <script defer src="game/monde/terre_sol.js?v=12"></script>
-  <script defer src="game/monde/terre_relief.js?v=12"></script>
-  <script defer src="game/monde/terre_eau.js?v=12"></script>
-  <script defer src="game/monde/terre_rochers.js?v=12"></script>
-  <script defer src="game/monde/terre_vege.js?v=12"></script>
-  <script defer src="game/monde/terre_herbe.js?v=12"></script>
-  <script defer src="game/monde/guidage.js?v=12"></script>
-  <script defer src="game/monde/sieges.js?v=12"></script>
-  <script defer src="game/monde/assise.js?v=12"></script>
-  <script defer src="game/monde/habitants.js?v=12"></script>
-  <script defer src="game/monde/trafic.js?v=12"></script>
-  <script defer src="game/monde/plans.js?v=12"></script>
-  <script defer src="game/monde/camera.js?v=12"></script>
-  <script defer src="game/monde/scene.js?v=12"></script>
-  <script defer src="game/monde/interagir.js?v=12"></script>
-  <script defer src="game/monde/interagir_effets.js?v=12"></script>
-  <script defer src="game/monde/interagir_textes.js?v=12"></script>
-  <script defer src="game/monde/interagir_genres.js?v=12"></script>
-  <script defer src="game/monde/interagir_facades.js?v=12"></script>
-  <script defer src="game/monde/interagir_lieux.js?v=12"></script>
-  <script defer src="game/monde/interagir_pieces.js?v=12"></script>
-  <script defer src="game/monde/interagir_physique.js?v=12"></script>
-  <script defer src="game/monde/moteur.js?v=12"></script>
-  <script defer src="game/data/music.js?v=12"></script>
-  <script defer src="game/data/voices.js?v=12"></script>
-  <script defer src="game/mission.js?v=12"></script>
-  <script defer src="game/transitions.js?v=12"></script>
-  <script defer src="game/app.js?v=12"></script>
-  <script defer src="game/lecteur.js?v=12"></script>
-  <script defer src="game/menus.js?v=12"></script>
-  <script defer src="game/interface-perso.js?v=12"></script>
-  <script defer src="game/carnet.js?v=12"></script>
-  <script defer src="game/data/lieux.js?v=12"></script>
-  <script defer src="game/data/ch00.js?v=12"></script>
-  <script defer src="game/data/ch01.js?v=12"></script>
-  <script defer src="game/data/ch02.js?v=12"></script>
-  <script defer src="game/data/ch03.js?v=12"></script>
-  <script defer src="game/data/ch04.js?v=12"></script>
-  <script defer src="game/data/ch05.js?v=12"></script>
-  <script defer src="game/data/ch06.js?v=12"></script>
-  <script defer src="game/data/ch07.js?v=12"></script>
-  <script defer src="game/data/ch08.js?v=12"></script>
-  <script defer src="game/data/ch09.js?v=12"></script>
-  <script defer src="game/data/ch10.js?v=12"></script>
-  <script defer src="game/data/gens-lumina.js?v=12"></script>
-  <script defer src="game/data/gens-cendre.js?v=12"></script>
-  <script defer src="game/data/gens-forge.js?v=12"></script>
-  <script defer src="game/data/gens-ideon.js?v=12"></script>
-  <script defer src="game/data/gens-solyra.js?v=12"></script>
-  <script defer src="game/data/gens-chrono.js?v=12"></script>
-  <script defer src="game/data/gens-bourse.js?v=12"></script>
-  <script defer src="game/data/gens-kinetik.js?v=12"></script>
-  <script defer src="game/data/gens-aetheris.js?v=12"></script>
-  <script defer src="game/data/gens-port.js?v=12"></script>
-  <script defer src="game/demarrage.js?v=12"></script>
+  <script defer src="game/actifs.js?v=13"></script>
+  <script defer src="game/kit.js?v=13"></script>
+  <script defer src="game/icones.js?v=13"></script>
+  <script defer src="game/vignettes.js?v=13"></script>
+  <script defer src="game/tactile.js?v=13"></script>
+  <script defer src="game/interface-monde.js?v=13"></script>
+  <script defer src="game/art.js?v=13"></script>
+  <script defer src="game/eco.js?v=13"></script>
+  <script defer src="game/core.js?v=13"></script>
+  <script defer src="game/recit.js?v=13"></script>
+  <script defer src="game/plot.js?v=13"></script>
+  <script defer src="game/corps/anime.js?v=13"></script>
+  <script defer src="game/corps/tetes-matiere.js?v=13"></script>
+  <script defer src="game/corps/tetes-identite.js?v=13"></script>
+  <script defer src="game/corps/tetes.js?v=13"></script>
+  <script defer src="game/actifs/corps/table.js?v=13"></script>
+  <script defer src="game/corps/gabarits.js?v=13"></script>
+  <script defer src="game/corps/corps.js?v=13"></script>
+  <script defer src="game/corps/garde-robe.js?v=13"></script>
+  <script defer src="game/avatar.js?v=13"></script>
+  <script defer src="game/gestes.js?v=13"></script>
+  <script defer src="game/corps/mouvement-clips.js?v=13"></script>
+  <script defer src="game/corps/mouvement.js?v=13"></script>
+  <script defer src="game/corps/mouvement-anatomie.js?v=13"></script>
+  <script defer src="game/corps/mouvement-objets.js?v=13"></script>
+  <script defer src="game/corps/mouvement-gestes.js?v=13"></script>
+  <script defer src="game/corps/mouvement-prise.js?v=13"></script>
+  <script defer src="game/corps/mouvement-actions.js?v=13"></script>
+  <script defer src="game/corps/mouvement-visage.js?v=13"></script>
+  <script defer src="game/corps/mouvement-souple.js?v=13"></script>
+  <script defer src="game/corps/branche.js?v=13"></script>
+  <script defer src="game/sons.js?v=13"></script>
+  <script defer src="game/audio.js?v=13"></script>
+  <script defer src="game/monde/rendu.js?v=13"></script>
+  <script defer src="game/monde/ciel.js?v=13"></script>
+  <script defer src="game/monde/nuages.js?v=13"></script>
+  <script defer src="game/monde/effets.js?v=13"></script>
+  <script defer src="game/monde/qualite.js?v=13"></script>
+  <script defer src="game/monde/ambiances.js?v=13"></script>
+    <script defer src="game/monde/matiere.js?v=13"></script>
+  <script defer src="game/monde/couches.js?v=13"></script>
+  <script defer src="game/monde/batir.js?v=13"></script>
+  <script defer src="game/monde/objets.js?v=13"></script>
+  <script defer src="game/monde/betes.js?v=13"></script>
+  <script defer src="game/monde/batir_formes.js?v=13"></script>
+  <script defer src="game/monde/batir_pieces.js?v=13"></script>
+  <script defer src="game/monde/batir_vitres.js?v=13"></script>
+  <script defer src="game/monde/batir_facade.js?v=13"></script>
+  <script defer src="game/monde/batir_enseignes.js?v=13"></script>
+  <script defer src="game/monde/batir_reserve.js?v=13"></script>
+  <script defer src="game/monde/batir_styles.js?v=13"></script>
+  <script defer src="game/monde/batir_outils.js?v=13"></script>
+  <script defer src="game/monde/batir_lumina.js?v=13"></script>
+  <script defer src="game/monde/batir_bourse.js?v=13"></script>
+  <script defer src="game/monde/batir_chrono.js?v=13"></script>
+  <script defer src="game/monde/batir_cendre.js?v=13"></script>
+  <script defer src="game/monde/batir_forge.js?v=13"></script>
+  <script defer src="game/monde/batir_aetheris.js?v=13"></script>
+  <script defer src="game/monde/batir_kinetik.js?v=13"></script>
+  <script defer src="game/monde/batir_solyra.js?v=13"></script>
+  <script defer src="game/monde/decor.js?v=13"></script>
+  <script defer src="game/monde/monuments.js?v=13"></script>
+  <script defer src="game/monde/ecrans.js?v=13"></script>
+  <script defer src="game/monde/interieurs.js?v=13"></script>
+  <script defer src="game/monde/pieces1.js?v=13"></script>
+  <script defer src="game/monde/pieces2.js?v=13"></script>
+  <script defer src="game/monde/ajouts.js?v=13"></script>
+  <script defer src="game/monde/mobilier.js?v=13"></script>
+<script defer src="game/monde/pieces_lieux.js?v=13"></script>
+<script defer src="game/monde/pieces_enveloppe.js?v=13"></script>
+<script defer src="game/monde/pieces_meubles.js?v=13"></script>
+<script defer src="game/monde/pieces_vie.js?v=13"></script>
+<script defer src="game/monde/pieces_comble.js?v=13"></script>
+<script defer src="game/monde/pieces_atelier.js?v=13"></script>
+<script defer src="game/monde/pieces_salles1.js?v=13"></script>
+<script defer src="game/monde/pieces_salles2.js?v=13"></script>
+<script defer src="game/monde/pieces_salles3.js?v=13"></script>
+<script defer src="game/monde/pieces_salles4.js?v=13"></script>
+  <script defer src="game/monde/terre_plan.js?v=13"></script>
+  <script defer src="game/actifs/terre/relief.js?v=13"></script>
+  <script defer src="game/monde/carte.js?v=13"></script>
+  <script defer src="game/monde/sols_plan.js?v=13"></script>
+  <script defer src="game/monde/sols.js?v=13"></script>
+  <script defer src="game/monde/villes.js?v=13"></script>
+  <script defer src="game/monde/monde.js?v=13"></script>
+  <script defer src="game/monde/campagne.js?v=13"></script>
+  <script defer src="game/monde/terre_semis.js?v=13"></script>
+  <script defer src="game/monde/terre_routes.js?v=13"></script>
+  <script defer src="game/monde/terre_lieux.js?v=13"></script>
+  <script defer src="game/monde/terre_abords.js?v=13"></script>
+  <script defer src="game/monde/terre_ombre.js?v=13"></script>
+  <script defer src="game/monde/terre_tex.js?v=13"></script>
+  <script defer src="game/monde/terre_sol.js?v=13"></script>
+  <script defer src="game/monde/terre_relief.js?v=13"></script>
+  <script defer src="game/monde/terre_eau.js?v=13"></script>
+  <script defer src="game/monde/terre_rochers.js?v=13"></script>
+  <script defer src="game/monde/terre_vege.js?v=13"></script>
+  <script defer src="game/monde/terre_herbe.js?v=13"></script>
+  <script defer src="game/monde/guidage.js?v=13"></script>
+  <script defer src="game/monde/sieges.js?v=13"></script>
+  <script defer src="game/monde/assise.js?v=13"></script>
+  <script defer src="game/monde/habitants.js?v=13"></script>
+  <script defer src="game/monde/voitures.js?v=13"></script>
+  <script defer src="game/monde/plans.js?v=13"></script>
+  <script defer src="game/monde/camera.js?v=13"></script>
+  <script defer src="game/monde/scene.js?v=13"></script>
+  <script defer src="game/monde/interagir.js?v=13"></script>
+  <script defer src="game/monde/interagir_effets.js?v=13"></script>
+  <script defer src="game/monde/interagir_textes.js?v=13"></script>
+  <script defer src="game/monde/interagir_genres.js?v=13"></script>
+  <script defer src="game/monde/interagir_facades.js?v=13"></script>
+  <script defer src="game/monde/interagir_lieux.js?v=13"></script>
+  <script defer src="game/monde/interagir_pieces.js?v=13"></script>
+  <script defer src="game/monde/interagir_physique.js?v=13"></script>
+  <script defer src="game/monde/moteur.js?v=13"></script>
+  <script defer src="game/data/music.js?v=13"></script>
+  <script defer src="game/data/voices.js?v=13"></script>
+  <script defer src="game/mission.js?v=13"></script>
+  <script defer src="game/transitions.js?v=13"></script>
+  <script defer src="game/app.js?v=13"></script>
+  <script defer src="game/lecteur.js?v=13"></script>
+  <script defer src="game/menus.js?v=13"></script>
+  <script defer src="game/interface-perso.js?v=13"></script>
+  <script defer src="game/carnet.js?v=13"></script>
+  <script defer src="game/data/lieux.js?v=13"></script>
+  <script defer src="game/data/ch00.js?v=13"></script>
+  <script defer src="game/data/ch01.js?v=13"></script>
+  <script defer src="game/data/ch02.js?v=13"></script>
+  <script defer src="game/data/ch03.js?v=13"></script>
+  <script defer src="game/data/ch04.js?v=13"></script>
+  <script defer src="game/data/ch05.js?v=13"></script>
+  <script defer src="game/data/ch06.js?v=13"></script>
+  <script defer src="game/data/ch07.js?v=13"></script>
+  <script defer src="game/data/ch08.js?v=13"></script>
+  <script defer src="game/data/ch09.js?v=13"></script>
+  <script defer src="game/data/ch10.js?v=13"></script>
+  <script defer src="game/data/gens-lumina.js?v=13"></script>
+  <script defer src="game/data/gens-cendre.js?v=13"></script>
+  <script defer src="game/data/gens-forge.js?v=13"></script>
+  <script defer src="game/data/gens-ideon.js?v=13"></script>
+  <script defer src="game/data/gens-solyra.js?v=13"></script>
+  <script defer src="game/data/gens-chrono.js?v=13"></script>
+  <script defer src="game/data/gens-bourse.js?v=13"></script>
+  <script defer src="game/data/gens-kinetik.js?v=13"></script>
+  <script defer src="game/data/gens-aetheris.js?v=13"></script>
+  <script defer src="game/data/gens-port.js?v=13"></script>
+  <script defer src="game/demarrage.js?v=13"></script>
 </head>
 <body class="mv-page">
   <noscript><p style="padding:2rem;color:#fff">Le jeu a besoin de JavaScript.</p></noscript>

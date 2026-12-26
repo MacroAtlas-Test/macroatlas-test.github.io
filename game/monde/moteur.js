@@ -1,6 +1,6 @@
 /* LE POULS DES NATIONS · Terra Oeconomica — moteur : un monde continu où l’on entre dans les bâtiments sans coupure (la pièce est dessinée à
    travers la vraie porte), le médaillon qui vole à tes côtés, la caméra, le guidage. Les habitants, les voitures et la mise en scène des
-   cinématiques sont dans habitants.js, trafic.js et scene.js ; ils reçoivent le contexte E.
+   cinématiques sont dans habitants.js, voitures.js et scene.js ; ils reçoivent le contexte E.
    window.MVMonde.create(container, cfg) → API utilisée par app.js et mission.js. */
 (() => {
   'use strict';

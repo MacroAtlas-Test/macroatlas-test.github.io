@@ -214,7 +214,7 @@ L'ancien jeu « Macroverse » (neuf régions, The Zero Council) est remplacé pa
   - `eco.js` : tous les calculs économiques (avec leurs tests) ; `core.js` : sauvegardes et progression ; `recit.js` : lecture du langage texte ; `mission.js`, `carnet.js`, `menus.js`, `app.js` : écrans ; `plot.js` : graphiques ; `audio.js` : musiques et bruitages.
   - `avatar.js`, `gestes.js` : les personnages et leurs gestes.
   - `sons.js` : les bruitages (enregistrements réels, dans un seul fichier pour marcher sans internet).
-  - `game/monde/` : le monde ouvert (`carte.js`, `villes.js`, `campagne.js`, `batir.js`, `decor.js`, `interieurs.js`, `pieces1.js`, `pieces2.js`, `ajouts.js`…), les habitants (`habitants.js`), les voitures (`trafic.js`), la mise en scène (`scene.js`), les sièges (`assise.js`, `sieges.js`) et le moteur (`monde.js`, `moteur.js`).
+  - `game/monde/` : le monde ouvert (`carte.js`, `villes.js`, `campagne.js`, `batir.js`, `decor.js`, `interieurs.js`, `pieces1.js`, `pieces2.js`, `ajouts.js`…), les habitants (`habitants.js`), les voitures (`voitures.js`), la mise en scène (`scene.js`), les sièges (`assise.js`, `sieges.js`) et le moteur (`monde.js`, `moteur.js`).
 - `audio/` : les musiques.
 
 ## À savoir (honnêteté sur les graphiques)
