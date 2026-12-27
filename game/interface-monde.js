@@ -54,7 +54,7 @@
     const bou = el('mv-compass', `<span class="mv-compass-arrow"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M39 20 25 28V12z"/></svg></span><i>${ico('guide')}</i><span class="mv-compass-d"></span>`); calque.appendChild(bou); bou.addEventListener('click', () => { if (X.targets[0]) X.goTo(X.targets[0]); }); hud.boussole = bou;
 
     /* ---------- planche (et, au doigt, saut) ---------- */
-    const bP = el('mv-ride', ico('planche') + '<kbd>V</kbd>', 'button'); bP.title = 'Hoverboard : aller plus vite (V)'; bP.setAttribute('aria-label', 'Hoverboard'); calque.appendChild(bP); bP.addEventListener('click', e => { e.stopPropagation(); if (!X.blocked()) X.ride(!X.S.ride); });
+    const bP = el('mv-ride', ico('planche') + '<kbd>V</kbd>', 'button'); bP.title = 'Hoverboard : aller plus vite (V)'; bP.setAttribute('aria-label', 'Hoverboard'); calque.appendChild(bP); bP.addEventListener('click', e => { e.stopPropagation(); if (!X.blocked()) X.ride(!X.veutPlanche()); });
 
     /* ---------- manette tactile ---------- */
     const manette = MVDoigt.manette(calque, X); hud.lache = manette.lache; /* tactile.js */
