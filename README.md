@@ -10,14 +10,15 @@ Site de révision en français pour **Analyse économique : Macroéconomie** (HE
 
 Aucune connexion Internet ni serveur n'est nécessaire : les formules (MathJax), les graphiques, la 3D et les musiques sont fournis dans le dossier. La progression est enregistrée dans le navigateur.
 
-## Version 24 (sprint, planche volante, barbes, regards)
+## Version 24 (sprint, planche volante, barbes, regards, voix)
 
-L'histoire, les textes, les corrigés, les voix et les musiques n'ont pas changé.
+L'histoire, les textes, les corrigés et les musiques n'ont pas changé.
 
 - **Sprint** : la tête reste droite et regarde la route. Avant, elle tournait d'environ 15° et penchait de 14° à chaque foulée. Les coudes partent loin derrière et les bras s'ouvrent : les mains passent maintenant derrière les hanches.
 - **Planche volante** : on saute dessus et on en saute, à l'arrêt, en marchant ou en sprintant. La planche se glisse sous les pieds pendant le saut. En courant, le départ se fait toujours du pied gauche (moins d'une demi-seconde d'attente), pour que les jambes ne se croisent pas.
 - **Barbes** : toutes les mèches sont pressées contre la peau et leur racine y plonge. Avant, presque aucune ne la touchait (de 1 à 10 mm de vide). Le poil continue sous les mèches jusqu'à l'oreille et sous la mâchoire, et suit la bouche quand la personne parle.
 - **Yeux** : ce sont de vrais globes bombés, avec un iris en disque qui se tourne vers ce que la personne regarde. L'iris reste visible de profil. Les paupières glissent dessus.
+- **Voix** : 229 répliques redites. Abel et Théophile, qui avaient une voix de femme, ont une voix d'homme. Marco, Viktor et Théo Calque ont aussi une nouvelle voix, plus naturelle. Les répliques qui sonnaient robotiques chez les autres personnages ont été rejouées avec leur voix habituelle.
 - **Questions** : une réponse choisie reste lisible quand la souris est dessus (texte crème sur fond bleu).
 - **Robes et jupes** : en pleine course, la jambe ne s'arrête plus au bord du tissu quand il remonte.
 
