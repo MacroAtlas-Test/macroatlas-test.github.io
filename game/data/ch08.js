@@ -79,12 +79,14 @@ plot: beveridge u=10
 Lire la **courbe de Beveridge**, distinguer les deux sortes d’attente, et trouver ce que Lina peut vraiment changer.
 --- travail
 ? num calcul | Quel est le taux de chômage de Kinetik-Ville ?
+rappel: Population active : 1 000 (milliers) | En emploi : 900 (milliers)
 rep: ECO.chomage(1000, 900) * 100
 unite: %
 dec: 0
 piege: 11.1 :: Tu as divisé par l’emploi. On divise par la population **active**.
 sol: \((1\,000 - 900) \div 1\,000 = 10\,\%\).
 ? num calcul | Quel est le taux de **vacance** (postes vacants ÷ emploi total) ?
+rappel: Postes vacants : 27 (milliers) | Emploi total : 900 (milliers)
 rep: 27 / 900 * 100
 unite: %
 dec: 1
@@ -92,6 +94,7 @@ tol: 0.05
 piege: 2.7 :: Attention, cette fois on divise par l’**emploi** (900), pas par la population active.
 sol: \(27 \div 900 = 3\,\%\).
 ? num calcul | Chaque année, au moins **10 %** des emplois sont créés ou détruits. Combien d’emplois cela fait-il ici, au minimum ?
+rappel: Emploi total : 900 (milliers)
 rep: 900 * 0.10
 unite: milliers
 dec: 0
@@ -130,7 +133,11 @@ plot: beveridge u=6
 - Croire que « des postes vacants existent » prouve que « les chômeurs ne veulent pas travailler ».
 - Chercher une équation du chômage frictionnel dans le cours : il n’y en a pas.
 --- scene lieu=emploi lina=x4 bastian=x6 sora=1.6,-1.8 mus=analyse
-sora {serious} [loupe]: Les offres, sur ce mur… Elles sont rangées comment ?
+* sora absorbe 0,-4.4
+* sora remarque 0.7
+sora {serious} [montre]: Les offres, sur ce mur… Elles sont rangées comment ?
+* lina absorbe 0,-4.4
+* lina remarque 0.8
 lina {happy} [montre]: Par ordre alphabétique ! Regardez : « Abel », « Adler », « Aubry »…
 sora {surprised} [pense]: Mais ce sont les **noms des patrons** !
 lina {smirk} [oui]: Oui, bien sûr. On fait comme ça depuis trente ans.
@@ -186,6 +193,7 @@ dec: 1
 piege: 19 :: Tu as divisé. Si chaque panier coûte plus cher, il faut **plus** d’écus.
 sol: \(W = \omega^* \times P^a = 20 \times 1{,}05 = 21\) écus.
 ? num calcul | Un an plus tard, le panier coûte en fait **1,10**. Combien de paniers ce salaire achète-t-il vraiment ?
+rappel: Le salaire signé : 21 écus par jour (question 1) | L’objectif était 20 paniers, avec un panier attendu à 1,05 écu
 rep: 21 / 1.10
 unite: paniers
 dec: 1
@@ -283,12 +291,14 @@ Productivité du dernier embauché | \(A F'_L(N)\) | 25 casseroles par jour, ave
 Trouver le prix choisi par une entreprise, voir ce que change la concurrence, puis écrire la relation **PS**.
 --- travail
 ? num meca | Avec \(\epsilon = 4\), Céleste augmente son prix de **1 %**. De combien ses ventes baissent-elles ?
+rappel: Demande : \(y = D \times p^{-(1+\epsilon)}\) : si le prix monte de 1 %, les ventes baissent de \((1+\epsilon)\) %
 rep: 1 + 4
 unite: %
 dec: 0
 piege: 4 :: L’élasticité vaut \(1 + \epsilon\), pas \(\epsilon\).
 sol: De \((1 + 4) = 5\,\%\). Les clients fidèles restent, les autres découvrent la Vulcain.
 ? num calcul | Quel prix lui rapporte le plus ? \(p^* = \left(1 + \dfrac{1}{\epsilon}\right) c\)
+rappel: \(c = 40\) écus : le coût de fabrication d’une casserole | \(\epsilon = 4\) : la sensibilité des clients
 rep: ECO.travail.prix(4, 40)
 unite: écus
 dec: 0
@@ -296,11 +306,13 @@ piege: 200 :: Tu as calculé \((1 + 4) \times 40\). C’est \(1/\epsilon\), pas 
 piege: 10 :: 10, c’est la **marge** en écus. Il faut l’ajouter au coût.
 sol: \((1 + 0{,}25) \times 40 = 50\) écus. Son taux de marge est \(m = 1/\epsilon = 25\,\%\).
 ? num calcul | Dix concurrents ouvrent leurs portes. Les clients deviennent plus exigeants : \(\epsilon = 9\). Quel est le nouveau prix ?
+rappel: \(p^* = \left(1 + \dfrac{1}{\epsilon}\right) c\) | \(c = 40\) écus : le coût de fabrication | Avec \(\epsilon = 4\), le prix était de 50 écus (question 2)
 rep: ECO.travail.prix(9, 40)
 unite: écus
 dec: 1
 sol: \((1 + 1/9) \times 40 \approx 44{,}4\) écus. La marge tombe de 25 % à 11 %. La concurrence a fait **baisser** le prix sans que personne ne le demande poliment.
 ? qcm meca | Que se passe-t-il si la concurrence devient **parfaite** (\(\epsilon \to \infty\)) ?
+rappel: \(p^* = \left(1 + \dfrac{1}{\epsilon}\right) c\) | Avec \(\epsilon = 4\) : 50 écus ; avec \(\epsilon = 9\) : 44,4 écus (questions 2 et 3)
 + La marge disparaît, et le prix égale le coût : 40 écus :: \(1/\epsilon\) tend vers zéro. C’est le cas limite des manuels.
 - Le prix devient infini :: C’est l’inverse : trop de concurrents, plus personne ne peut augmenter.
 - Rien ne change :: Regarde : 50, puis 44,4, puis…
@@ -311,6 +323,7 @@ o m | Un site qui compare tous les prix en un clic :: Les clients deviennent tr�
 o p | Les concurrents fusionnent :: Il y a moins de portes où frapper.
 o m | On ouvre les frontières à des produits similaires :: Plus de choix, moins de marge.
 ? num calcul | Avec 900 (mille) personnes en emploi, le dernier embauché produit 25 casseroles par jour et coûte 20 écus. La marge est de 25 %. À quel niveau de prix les entreprises arrivent-elles ? \(P = (1+m)\dfrac{W}{A F'_L}\)
+rappel: \(m = 1/\epsilon = 25\,\%\) : la marge trouvée à la question 2 | \(\dfrac{W}{A F^{\prime}_L}\) : le salaire divisé par ce que produit le dernier embauché
 rep: 1.25 * 20 / ECO.travail.productivity(D.travail, 900)
 unite: écu
 dec: 1
@@ -367,9 +380,13 @@ diapos: D8 p. 4-5, 24-27 et 29
 fiches: 8 8.1 8.2.5 8.2.6 8.3 8.3.1
 statut: conforme | exacte | 1 | oui
 --- aller lieu:residence | Monte dîner à la Résidence du Canal | Zofia t’attend. De l’autre côté du pont.
---- scene lieu=residence zofia=poste marco=siege1 celeste=siege2 bastian=siege3 sora=0,3.6 mus=douceur jour=19
+--- scene lieu=residence zofia=4.9,1.9,1.57 marco=siege1 celeste=siege2 bastian=siege3 sora=0,3.6 mus=douceur jour=19
+* zofia devant faitout
+* zofia tient remue
+* zofia absorbe
+* zofia remarque 0.2
 @ large
-zofia {happy} [remue] >tous: Bienvenue ! Ici, on ne parle pas d’argent avant la soupe. C’est la règle de la maison.
+zofia {happy} [oui] >tous: Bienvenue ! Ici, on ne parle pas d’argent avant la soupe. C’est la règle de la maison.
 ~ 0.8
 * zofia lache
 marco {happy} [mange]: Zofia, c’est la meilleure soupe de la ville.
@@ -401,6 +418,7 @@ jetons: \omega^* ; A F'_L(N_n) ; m ; P^a ; L
 indice: ce que veulent les salariés = ce que peuvent offrir les entreprises, une fois leur marge prise.
 sol: Il n’y a pas de prix dans cette équation. C’est tout le secret du long terme.
 ? num calcul | Calcule l’**emploi structurel** \(N_n\). (\(20 = \dfrac{750/\sqrt N}{1{,}25}\))
+rappel: 20 : le salaire réel visé, en paniers (WS) | \(750/\sqrt N\) : ce que produit le dernier embauché | 1,25 : \(1 + m\), avec une marge de 25 % (PS)
 rep: ECO.travail.Nn(D.travail)
 unite: milliers
 dec: 0
@@ -409,16 +427,19 @@ piege: 1406 :: Tu as oublié la marge : il faut \(750/\sqrt N = 20 \times 1{,}25
 indice: \(\sqrt N = 750 \div 25\).
 sol: \(750/\sqrt N = 25\), donc \(\sqrt N = 30\) et \(N_n = 900\) milliers.
 ? num calcul | Quel est le **chômage structurel** \(u_n\) ?
+rappel: \(N_n = 900\) milliers en emploi (question 2) | Population active : \(L = 1\,000\) milliers
 rep: ECO.travail.un(D.travail) * 100
 unite: %
 dec: 0
 sol: \(1 - 900/1\,000 = 10\,\%\). Même sans crise, même sans erreur de prévision.
 ? num calcul | Quelle est la **production structurelle** \(Y_n = 1\,500\sqrt{N_n}\) ?
+rappel: \(N_n = 900\), donc \(\sqrt{N_n} = 30\) (question 2)
 rep: ECO.travail.Yn(D.travail)
 dec: 0
 piege: 1350000 :: Tu as multiplié par \(N\). Il faut sa **racine** : 30.
 sol: \(1\,500 \times 30 = 45\,000\). Si tout le monde travaillait, on aurait \(1\,500\sqrt{1\,000} \approx 47\,434\) : c’est \(Y_{max}\), hors d’atteinte avec ces règles.
 ? qcm meca | L’inflation passe de 2 % à 10 %, et tout le monde l’avait **prévu**. Que devient \(Y_n\) ?
+rappel: L’équilibre de la question 1 : \(\omega^* = \dfrac{A F^{\prime}_L(N_n)}{1+m}\)
 + Rien : salaires et prix montent ensemble, les paniers ne changent pas :: Voilà pourquoi l’**offre de long terme (OALT)** est **verticale** : \(Y_n\) ne dépend pas de l’inflation.
 - Il augmente :: Les étiquettes changent, pas les casseroles.
 - Il diminue :: Pas dans ce modèle. (Dans la vraie vie, une forte inflation a d’autres coûts : on verra ça à Aetheris.)
@@ -430,6 +451,7 @@ sol: \(1\,500 \times 30 = 45\,000\). Si tout le monde travaillait, on aurait \(1
 # On recommence, de moins en moins fort, jusqu’au nouvel équilibre
 indice: salaire, coût, prix, ventes… et retour au salaire.
 ? curseur interp | À toi de négocier. Trouve un compromis qui ramène le chômage structurel **sous 6 %**.
+rappel: Aujourd’hui : \(\omega^* = 20\) paniers, \(m = 0{,}25\) | Chômage structurel : 10 % (question 3)
 plot: wsps
 param: w | 19 | 21 | 0.1 | 20 | Salaire réel visé ω* | paniers | 1
 param: m | 0.2 | 0.3 | 0.01 | 0.25 | Marge m |  | 2
@@ -458,7 +480,7 @@ sol: Avec \(\omega^* = 19{,}5\) seul : 5,3 %. Avec \(m = 0{,}22\) seul : 5,5 %. 
 * marco debout
 * celeste debout
 @ duo marco celeste
-marco {serious} [serre_main]: On signe demain, à huit heures.
+marco {serious} [precise]: On signe demain, à huit heures.
 celeste {serious} [oui]: À sept heures. J’ouvre à sept heures.
 marco {smirk} [croise]: **Exploiteuse !**
 celeste {smirk} [hausse]: **Râleur !**
@@ -512,6 +534,7 @@ plot: phillips u=3
 Calculer l’inflation et la production, comprendre **dans quel sens** va la cause, et voir ce qui arrive quand les gens changent de prévision.
 --- travail
 ? num calcul | Quelle est l’inflation de Kinetik ?
+rappel: \(\pi - \pi^a = -\alpha\,(u - u_n)\) | \(\pi^a = 2\,\%\) : l’inflation attendue ; \(\alpha = 0{,}5\) : la pente | \(u = 3\,\%\) : le chômage observé ; \(u_n = 5\,\%\) : le chômage structurel
 rep: ECO.phillips(D.phillips)
 unite: %
 dec: 0
@@ -519,6 +542,7 @@ piege: 1 :: Le signe ! \(u - u_n = -2\), et \(-0{,}5 \times (-2) = +1\).
 piege: 4 :: Tu as oublié la pente \(\alpha = 0{,}5\).
 sol: \(\pi = 2 - 0{,}5 \times (3 - 5) = 2 + 1 = 3\,\%\).
 ? num calcul | De combien la production dépasse-t-elle son niveau structurel ? (Okun)
+rappel: \(Y - Y_n = -L\,(u - u_n)\) | \(L = 1\,000\) milliers | \(u = 3\,\%\) et \(u_n = 5\,\%\)
 rep: ECO.okun(1000, 0.03, 0.05)
 unite: milliers d’unités
 dec: 0
@@ -538,6 +562,7 @@ but: Math.abs(pa - 5) < 0.2
 repere: pa=5
 sol: Toute la courbe **monte**. À chômage égal, l’inflation est maintenant de 5 %. Rien n’a changé dans les usines. Seulement dans les têtes.
 ? num calcul | Avec \(\pi^a = 5\,\%\), et un chômage revenu à sa valeur normale (5 %), quelle est l’inflation ?
+rappel: \(\pi - \pi^a = -\alpha\,(u - u_n)\), avec \(\alpha = 0{,}5\) | \(u_n = 5\,\%\) : le chômage structurel
 rep: ECO.phillips(Object.assign({}, D.phillips, { expected: 5, unemployment: 5 }))
 unite: %
 dec: 0
@@ -549,6 +574,7 @@ o a | Il a le bon modèle, et toutes les données :: Il ne se trompe pas de faç
 o b | Il a le bon modèle, mais il ignore qu’un choc vient d’arriver :: Il se trompe une fois, puis il corrige.
 o c | Il dit : « L’an prochain sera comme cette année » :: \(\pi^a_t = \pi_{t-1}\). Il conduit en regardant le rétroviseur.
 ? qcm interp | Emil te montre deux listes. Les prévisions officielles : 4, 4,5, 5 %. Ce qu’attendent vraiment les habitants : 2 %. Que faut-il en penser ?
+rappel: Quand la prévision est de 5 % et que le chômage est normal, l’inflation est de 5 % (question 5)
 + Se tromper toujours **dans le même sens** n’est pas une erreur de calcul : quelqu’un essaie d’amener les gens vers son chiffre :: Une erreur honnête tombe des deux côtés. Celle-ci a une direction.
 - C’est normal : prévoir est difficile :: Oui, mais une difficulté ne penche pas toujours du même côté.
 - Les habitants ont tort, les experts ont raison :: L’inflation observée est de 3 %. Les habitants étaient plus près.
@@ -598,10 +624,14 @@ fiches: 8.3.5
 statut: conforme | exacte | 1 | oui
 --- aller lieu:manufacture | Retourne à la Manufacture | Il y a un attroupement devant le four.
 --- scene lieu=manufacture bastian=x1 celeste=2.4,0.4 marco=x3 sora=0.4,7.4 mus=invention
+* bastian devant
 * bastian tient marteau
+* bastian absorbe
 @ large
-bastian {happy} [appelle]: Attention les yeux ! … **Clac.** Et voilà.
+bastian {happy} [-]: Attention les yeux ! … **Clac.** Et voilà.
 # son marteau
+* bastian lache
+* bastian remarque 0.1
 ~ 0.8
 celeste {surprised} [bouche]: C’est tout ? La poignée est déjà soudée ?
 bastian {happy} [montre]: Oui ! J’ai fabriqué un support qui tient la poignée à la bonne place. Du coup, je vais beaucoup plus vite. Je suis un peu **paresseux**, madame Duroc. Ça aide !
@@ -627,12 +657,14 @@ plot: wsps
 Déterminer si le progrès technique détruit ou crée des emplois **dans ce modèle**, puis décider qui en profite.
 --- travail
 ? num calcul | Avec 900 (mille) personnes, combien produit maintenant le **dernier** embauché ? (Avant : 25.)
+rappel: \(A\) passe de 1 à 1,05 : 5 % de plus | 25 casseroles : la production du dernier embauché avant le gabarit (mission 8.3)
 rep: ECO.travail.productivity(Object.assign({}, D.travail, { tech: 1.05 }), 900)
 unite: casseroles par jour
 dec: 2
 piege: 30 :: +5 %, pas +5 casseroles.
 sol: \(1{,}05 \times 25 = 26{,}25\). Il rapporte plus qu’il ne coûte : on peut donc embaucher **encore**.
 ? num calcul | Calcule le nouvel emploi structurel \(N_n\). (\(20 \times 1{,}25 = 1{,}05 \times 750/\sqrt N\))
+rappel: 20 : le salaire réel visé, en paniers ; 1,25 : \(1 + m\), avec une marge de 25 % | 1,05 : la nouvelle technique ; \(750/\sqrt N\) : le dernier embauché, avant | Avant le gabarit : \(N_n = 900\) milliers
 rep: ECO.travail.Nn(Object.assign({}, D.travail, { tech: 1.05 }))
 unite: milliers
 dec: 0
@@ -642,6 +674,7 @@ piege: 31.5 :: C’est \(\sqrt N\). Mets au carré.
 indice: \(\sqrt N = 787{,}5 \div 25 = 31{,}5\).
 sol: \(31{,}5^2 \approx 992\) milliers. L’emploi **augmente**.
 ? num calcul | Quel est le nouveau chômage structurel ?
+rappel: \(N_n \approx 992\) milliers (question 2) | Population active : \(L = 1\,000\) milliers
 rep: ECO.travail.un(Object.assign({}, D.travail, { tech: 1.05 })) * 100
 unite: %
 dec: 1
@@ -654,6 +687,7 @@ o o | L’offre de long terme (OALT), vers la droite :: \(Y_n\) augmente : plus 
 o o | L’offre de court terme (OACT), vers la droite :: Elle suit, puisqu’elle passe par \(Y_n\) quand \(\pi = \pi^a\).
 o n | La demande agrégée (DA) :: Bastian a changé la façon de produire, pas l’envie d’acheter.
 ? num modele | Marco renégocie : \(\omega^*\) passe à **21** paniers (+5 %, comme la productivité). Que devient l’emploi structurel ?
+rappel: \(\omega^* \times 1{,}25 = 1{,}05 \times \dfrac{750}{\sqrt N}\) | Avec 20 paniers : \(N_n \approx 992\) (question 2) | Avant le gabarit : 900
 rep: ECO.travail.Nn(Object.assign({}, D.travail, { tech: 1.05, realWage: 21 }))
 unite: milliers
 dec: 0
@@ -662,6 +696,7 @@ piege: 816 :: Tu as gardé l’ancienne technique, \(A = 1\).
 indice: \(21 \times 1{,}25 = 26{,}25\), et \(787{,}5 \div 26{,}25 = 30\).
 sol: Il revient à **900**. Tout le progrès est allé dans les salaires, et rien dans l’embauche. Ni bien ni mal : c’est un **choix**.
 ? qcm interp | « Les machines tuent l’emploi. » Que réponds-tu, avec ce modèle ?
+rappel: Salaire réel inchangé : l’emploi passe de 900 à 992 (question 2) | Salaire réel +5 % : l’emploi reste à 900 (question 5)
 + Ici, une technique plus productive permet d’embaucher davantage **ou** de mieux payer. Le partage se négocie. Mais le modèle ne dit rien de ceux dont le métier disparaît :: Complet et honnête. La moyenne monte, et certains tombent quand même. Il faut les deux phrases.
 - C’est faux, le progrès profite toujours à tout le monde :: À la **moyenne**. Pas forcément à celui qui soudait à la main depuis trente ans.
 - C’est vrai, il faut casser les machines :: On retomberait à 900… puis on chercherait d’où vient la vie chère.

@@ -12,12 +12,15 @@ fiches: 1.1.1 6 6.1
 statut: conforme | exacte | 1 | sans calcul
 --- scene lieu=atelier hector=etabli jour=17.6 pluie=0.8 mus=atelier
 # tictac 0.6
+* hector devant montre
 * hector tient marteau
+* hector absorbe
 @ large
 ~ 1.6
 *! sora entre centre
 sora [hausse]: Bonjour Hector ! Tu voulais me voir ? Encore une horloge à réparer ?
 * hector lache
+* hector remarque
 * hector tourne sora
 hector {smirk} [oui]: Non, pas une horloge. Un objet qui va t’aider à comprendre l’économie d’un pays.
 sora {happy} [croise]: L’économie ? Ça a l’air compliqué.

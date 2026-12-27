@@ -22,8 +22,10 @@ diapos: D2 p. 12-15 et 23-24
 fiches: 2.2 2.2.1 2.2.2 2.2.3 2.2.4 2.2.11
 statut: conforme | exacte | 1 | oui
 --- aller ville:cendre | Prends le monorail pour Cendréblé-sur-Fief | Ouvre la carte (M) ou va à la gare. Le voyage est gratuit : Léonie a sifflé pour toi.
---- scene at=46,40,-2.2 tomas=0,0.6 sora=0,-3.4 mus=village
+--- scene at=46,40,-2.2 tomas=0,0.6,1.9 sora=0,-3.4 mus=village
 * tomas tient pelle
+* tomas absorbe bas
+* tomas remarque 0.45
 @ large
 ~ 1.4
 sora [appelle]: Bonjour ! C’est bien ici, le village de Cendréblé ?
@@ -42,9 +44,14 @@ sora {worried} [medaillon_]: Bizarre : l’aiguille du long terme a bougé… pu
 tomas {smirk} [hausse]: Venez à ma forge, je vais vous montrer les plans de ma charrue. On y réfléchira ensemble.
 --- aller lieu:forge | Rejoins Tomas à sa forge | Au nord du village, à droite de la place. On entend le marteau.
 --- scene lieu=forge tomas=poste sora=0,4 mus=invention
-* tomas marteau 2.4
+* tomas devant marteau
+* tomas tient marteau
+* tomas absorbe
 ~ 1.6
-*! sora va -1,-0.6
+*! sora va 0.3,-0.4
+* tomas lache
+* tomas absorbe 3.2,0.8
+* tomas remarque 0.45
 tomas {happy} [montre]: Voilà ma charrue. Je vais donner les plans à toute la vallée, gratuitement !
 sora {serious} [pense]: Si tout le monde récolte vingt pour cent de plus, que va-t-il se passer ?
 tomas {happy} [rit]: Eh bien, les gens mangeront mieux ! Moins de bébés mourront. Les jeunes se marieront plus tôt et feront plus d’enfants.
@@ -72,6 +79,7 @@ Calculer l’effet immédiat de la charrue sur le **revenu par tête**, puis sui
 - Parce que la récolte totale diminue :: Non : plus de bras donnent plus de blé au total. C’est la part **de chacun** qui baisse.
 - Parce que les nouvelles familles sont moins courageuses :: Le modèle ne dit rien de tel. C’est la terre qui manque, pas le courage.
 ? num calcul | Juste après l’invention, avec 100 familles et \(A = 1{,}2\), quel est le revenu par tête ?
+rappel: Revenu par tête : \(y = 10 \times A \times \sqrt{T/pop}\) | Terre : \(T = 100\) parcelles
 rep: ECO.malthus.income(D.malthus, 100, 1.2)
 unite: sacs
 dec: 1
@@ -79,6 +87,7 @@ piege: 10 :: C’est le revenu **avant** la charrue. Maintenant, \(A\) vaut 1,2.
 indice: \(10 \times 1{,}2 \times \sqrt{100/100}\).
 sol: \(10 \times 1{,}2 \times 1 = 12\) sacs. Pour l’instant, Tomas a raison : tout le monde mange mieux.
 ? num calcul | Avec 12 sacs par tête, de combien la **population** grandit-elle chaque année ? (natalité moins mortalité)
+rappel: **12 sacs** : le revenu juste après la charrue (question 2) | Natalité : 4 % + 0,2 point par sac au-dessus de 10 | Mortalité : 4 % − 0,3 point par sac au-dessus de 10
 rep: ECO.malthus.growth(D.malthus, 12) * 100
 unite: % par an
 dec: 1
@@ -87,11 +96,13 @@ piege: 3.4 :: 3,4 %, c’est la mortalité. On cherche la différence.
 indice: natalité = 4 + 0,2 × 2. Mortalité = 4 − 0,3 × 2.
 sol: Natalité : \(4 + 0{,}2 \times 2 = 4{,}4\) %. Mortalité : \(4 - 0{,}3 \times 2 = 3{,}4\) %. La population gagne **1 % par an**.
 ? qcm modele | La population augmente. Que devient alors le revenu par tête, année après année ? Essaie chaque réponse sur le graphique.
+rappel: Aujourd’hui : 100 familles, 12 sacs par tête (question 2) | La population grandit de 1 % par an (question 3)
 plot: ypop A=1.2 pop=100
 + Il redescend le long de la courbe, jusqu’à la subsistance @ pop=144 :: Voilà la trappe : la vallée se remplit, et chacun revient à 10 sacs.
 - Il reste à 12 sacs pour toujours @ pop=100 :: Il faudrait que la population ne bouge plus. Or, à 12 sacs, elle grandit de 1 % par an.
 - Il continue de monter @ pop=75 :: Il faudrait que la population **diminue**.
 ? num calcul | Quand le revenu est revenu à 10 sacs, combien y a-t-il de familles ?
+rappel: \(y = 10 \times A \times \sqrt{100/pop}\), avec \(A = 1{,}2\) depuis la charrue | **10 sacs** : le revenu d’avant la charrue, celui où la population ne bouge plus
 rep: ECO.malthus.popStar(D.malthus, 1.2)
 unite: familles
 dec: 0
@@ -99,6 +110,7 @@ piege: 120 :: Tu as ajouté 20 %. Mais avec la racine carrée, il faut que \(\sq
 indice: on cherche pop tel que \(10 = 12 \times \sqrt{100 / pop}\).
 sol: \(\sqrt{100/pop} = 10/12\), donc \(pop = 100 \times 1{,}2^2 = 144\) familles.
 ? qcm interp | Finalement, qu’a changé la charrue de Tomas, à très long terme ?
+rappel: Avant la charrue : 100 familles, 10 sacs par tête | Longtemps après : 144 familles, 10 sacs par tête (question 5)
 + Il y a plus de monde dans la vallée, mais chacun mange autant qu’avant :: C’est la conclusion de Malthus : le progrès se transforme en population, pas en niveau de vie.
 - Rien du tout :: Si : 44 familles vivent grâce à elle. Seul le revenu **par tête** n’a pas changé.
 - Chacun mange 20 % de plus pour toujours :: C’est vrai la première année. L’effet est **transitoire**.
@@ -143,10 +155,14 @@ fiches: 2.1 2.1.1 2.1.2 2.1.3 2.2.5 2.2.6 2.2.7
 statut: conforme | exacte | 1 | oui
 --- aller lieu:monastere | Va voir Sœur Clotilde à l’abbaye des Registres | Tout au sud du village, après la place. La grande porte s’ouvre quand tu approches.
 --- scene lieu=monastere clotilde=x1 sora=0,8 mus=souvenir
-* clotilde ecrit 3
+* clotilde devant
+* clotilde tient ecrit
+* clotilde absorbe
 @ large
 ~ 1.6
 *! sora va 0.4,-2.6
+* clotilde lache
+* clotilde remarque 0.12
 clotilde {serious} [regarde_montre]: Bonjour. C’est Tomas qui vous envoie, je suppose ? Il vient encore de découvrir que sa charrue ne suffira pas.
 sora {surprised} [salue_bas]: Oui. Comment le savez-vous ?
 clotilde {smirk} [hausse]: Parce que tous les inventeurs du village finissent par venir me voir. Entrez.
@@ -176,6 +192,7 @@ dec: 0
 piege: 18 :: Tu as multiplié. On cherche combien de livres on peut **acheter** : on divise.
 sol: \(12 \div 1{,}5 = 8\) livres par jour. C’est un salaire **réel** : il parle de pain, pas de pièces.
 ? curseur meca | Trouve la population pour laquelle natalité et mortalité sont **égales** (avec \(A = 1\)).
+rappel: Revenu : \(y = 10\,A\sqrt{100/pop}\) | Natalité : \(b = 4 + 0{,}2\,(y - 10)\), en % | Mortalité : \(m = 4 - 0{,}3\,(y - 10)\), en %
 plot: bm A=1
 param: pop | 60 | 220 | 5 | 160 | Population | familles
 but: Math.abs(pop - 100) <= 5
@@ -183,6 +200,7 @@ repere: pop=100
 indice: les deux points doivent se rejoindre à l’endroit où les droites se croisent.
 sol: Avec 100 familles, \(y = 10\) sacs, et \(b = m = 4\,\%\). La population ne bouge plus : c’est l’**équilibre de subsistance**, noté \(y^*\).
 ? num calcul | Une mauvaise année fait tomber le revenu à **8 sacs**. Quelle est la croissance de la population ?
+rappel: Natalité : \(b = 4 + 0{,}2\,(y - 10)\), en % | Mortalité : \(m = 4 - 0{,}3\,(y - 10)\), en % | L’équilibre est à 10 sacs (question 3)
 rep: ECO.malthus.growth(D.malthus, 8) * 100
 unite: % par an
 dec: 1
@@ -190,6 +208,7 @@ piege: 1 :: Le chiffre est bon, mais pas le signe. Avec 8 sacs, il y a plus de d
 indice: \(b = 4 + 0{,}2 \times (8 - 10)\) et \(m = 4 - 0{,}3 \times (8 - 10)\).
 sol: \(b = 3{,}6\,\%\) et \(m = 4{,}6\,\%\) : la population baisse de **1 % par an**.
 ? ordre meca | Le revenu est à 8 sacs. Remets dans l’ordre ce qui ramène la vallée à l’équilibre.
+rappel: À 8 sacs, la population baisse de 1 % par an (question 4) | L’équilibre : 100 familles, 10 sacs par tête (question 3)
 # On mange mal : il y a plus de décès que de naissances
 # La population diminue
 # Il y a plus de terre pour chaque famille
@@ -234,10 +253,15 @@ diapos: D2 p. 18-20
 fiches: 2.2.7 2.2.8 2.1.4
 statut: conforme | exacte | 1 | oui
 --- aller point:registres | Examine le grand registre au fond de l’abbaye | Il est posé sur le lutrin, derrière Sœur Clotilde.
---- scene lieu=monastere clotilde=x1 sora=0.6,-3.4 mus=gravite jour=17.8
+--- scene lieu=monastere clotilde=x1 sora=-0.55,-4.5 mus=gravite jour=17.8
+* clotilde devant
+* clotilde absorbe
+* sora absorbe -1.4,-5.5
 # son papier
 clotilde {serious} [montre]: Nous sommes en 1348. Regardez : l’écriture change trois fois sur la même page.
-sora {worried} [lit_]: Le moine qui écrivait est mort. Le suivant aussi. Et ensuite…
+sora {worried} [bouche]: Le moine qui écrivait est mort. Le suivant aussi. Et ensuite…
+* sora remarque 0.3
+* clotilde remarque 0.3
 clotilde {sad} [salue_bas]: Ensuite, plus personne n’a écrit pendant onze mois.
 * sora lache
 ~ 1.2
@@ -261,12 +285,14 @@ Distinguer une **perturbation** d’un changement de paramètre, puis suivre le 
 - La statique comparative : on compare l’ancien équilibre à un nouvel équilibre :: Ce serait le bon outil si un **paramètre** avait changé, comme \(A\) avec la charrue.
 - Aucun : un modèle ne peut rien dire d’une épidémie :: Il ne dit rien de la douleur. Mais il prédit très bien ce qui arrive aux salaires.
 ? num calcul | Quel est le revenu par tête juste après l’épidémie ?
+rappel: \(y = 10 \times A \times \sqrt{100/pop}\) | \(A = 1{,}2\), inchangée depuis la charrue | Il reste 100 familles, sur 144
 rep: ECO.malthus.income(D.malthus, 100, 1.2)
 unite: sacs
 dec: 0
 piege: 10 :: C’était le revenu **avant**, avec 144 familles.
 sol: \(10 \times 1{,}2 \times \sqrt{100/100} = 12\) sacs, contre 10 avant l’épidémie.
 ? num calcul | De combien, en pourcentage, le revenu des survivants a-t-il augmenté ?
+rappel: Avant l’épidémie : 10 sacs par tête, avec 144 familles | Après : 12 sacs par tête (question 2)
 rep: 20
 unite: %
 dec: 0
@@ -352,6 +378,7 @@ o b | Royaume-Uni, de 1760 à 1840. :: Industrialisation, urbanisation : la prem
 - Parce que les machines ne s’usent jamais :: Elles s’usent, tu le verras à Forgédon. Mais on peut les remplacer et en ajouter.
 - Parce que la population cesse aussitôt d’augmenter :: Non : au début du décollage, elle augmente même très vite.
 ? num calcul | À Forgédon, de combien croît le revenu par tête chaque année ? \(g_y = g_A + \alpha\,(g_K - g_{pop})\)
+rappel: \(g_A = 1\,\%\) : la technique | \(g_K = 3\,\%\) : le capital | \(g_{pop} = 1\,\%\) : la population | \(\alpha = 0{,}5\) : la part du capital
 rep: ECO.sortieTrappe(0.01, 0.03, 0.01, 0.5) * 100
 unite: % par an
 dec: 1
@@ -432,6 +459,7 @@ o m | Croisades et guerres :: La courbe \(m(y)\) monte.
 o b | Contrôle des naissances :: On freine **avant** la naissance : c’est préventif.
 o m | Migration forcée :: Pour la vallée, un départ compte comme une perte de population.
 ? num calcul | Avec des mariages plus tardifs, quel est le **nouveau revenu de subsistance** ?
+rappel: Natalité : \(b = 4 + 0{,}2\,(y - 10)\) ; les mariages tardifs la baissent de 0,5 point | Mortalité : \(m = 4 - 0{,}3\,(y - 10)\) | À l’équilibre, \(b = m\)
 rep: ECO.malthus.yStar(Object.assign({}, D.malthus, { preventive: 0.005 }))
 unite: sacs
 dec: 0
@@ -440,6 +468,7 @@ piege: 9 :: Dans l’autre sens ! Moins de naissances, c’est plus de terre pou
 indice: résous \(3{,}5 + 0{,}2(y-10) = 4 - 0{,}3(y-10)\).
 sol: \(0{,}5\,(y - 10) = 0{,}5\), donc \(y^* = 11\) sacs. Cette fois, le gain est **permanent**.
 ? num calcul | Combien de familles la vallée compte-t-elle dans ce nouvel équilibre ? (avec \(A = 1{,}2\))
+rappel: Le nouvel équilibre est à **11 sacs** (question 2) | \(y = 10 \times A \times \sqrt{100/pop}\) | L’ancien équilibre : 144 familles à 10 sacs
 rep: ECO.malthus.popStar(Object.assign({}, D.malthus, { preventive: 0.005 }), 1.2)
 unite: familles
 dec: 0
@@ -447,6 +476,7 @@ piege: 144 :: C’est l’équilibre à 10 sacs. Ici, chacun en veut 11.
 indice: \(11 = 12 \times \sqrt{100/pop}\).
 sol: \(pop = 100 \times (12/11)^2 \approx 119\). Moins de monde, et un peu mieux nourri.
 ? qcm meca | Et avec plus de guerres et d’exils ? Essaie sur le graphique.
+rappel: Les guerres augmentent la mortalité de 0,5 point | Avec les mariages tardifs, on trouvait 11 sacs et 119 familles (questions 2 et 3)
 plot: bm A=1.2 pop=144
 + Le revenu de subsistance monte aussi à 11 sacs, mais parce qu’on meurt davantage @ pos=0.5 pop=119 :: C’est exact, et c’est glaçant. Même résultat sur le papier, pas du tout le même prix humain.
 - Le revenu de subsistance baisse @ prev=0 pos=0 pop=144 :: La courbe de mortalité monte : le croisement se fait plus à droite, donc à un revenu plus élevé.

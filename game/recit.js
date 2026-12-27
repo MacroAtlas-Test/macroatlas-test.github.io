@@ -63,7 +63,7 @@
   const kv = s => { const o = {}; (s.match(/[\wÀ-ÿ.-]+=(?:"[^"]*"|\S+)/g) || []).forEach(x => { const i = x.indexOf('='); o[x.slice(0, i)] = x.slice(i + 1).replace(/^"|"$/g, ''); }); return o; };
   const SCN = new Set(['lieu', 'rid', 'at', 'npc', 'sora', 'jour', 'pluie', 'brume', 'gris', 'mus', 'cache', 'reste', 'titre', 'sobre', 'garde', 'fondu']);
   const scn = (head, body) => { const h = kv(head), o = { cast: {}, k: 'scene', b: parse(body) }; for (const k in h) { if (!SCN.has(k)) { o.cast[k] = h[k] === 'ici' ? true : h[k]; continue; } o[k] = h[k]; } if (o.at) o.at = o.at.split(',').map(Number); if (o.cache) o.hidden = o.cache.split(','); return o; };
-  const Q_KEYS = /^(rep|tol|unite|dec|piege|indice|sol|cat|formule|jetons|plot|param|but|texte|repere|fiches|titre|essais|debut):\s?(.*)$/;
+  const Q_KEYS = /^(rappel|rep|tol|unite|dec|piege|indice|sol|cat|formule|jetons|plot|param|but|texte|repere|fiches|titre|essais|debut):\s?(.*)$/;
   function questions(body) {
     const out = []; let q = null, last = null; const add = (k, v) => { q[k] = v; last = [q, k]; };
     for (const raw of body.split('\n')) { const s = raw.trim(); if (s.startsWith('//')) continue; let m;

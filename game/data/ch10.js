@@ -75,18 +75,21 @@ o f | Le déficit de cette année :: Ce que l’on ajoute à la baignoire.
 o f | Les intérêts versés cette année :: Le robinet qui coule tout seul.
 o f | Le solde primaire :: Recettes moins dépenses, pendant l’année.
 ? num calcul | Calcule le **solde primaire** \(SP = T - G\).
+rappel: \(T = 190\) millions : les impôts et recettes | \(G = 200\) millions : les dépenses, hors intérêts
 rep: ECO.dette.soldePrimaire(190, 200)
 unite: millions
 dec: 0
 piege: 10 :: Le signe ! On dépense **plus** qu’on ne reçoit.
 sol: \(190 - 200 = -10\) millions. C’est un déficit primaire.
 ? num calcul | Combien d’**intérêts** faut-il payer cette année ?
+rappel: Dette au début de l’année : 800 millions | Taux d’intérêt apparent : 4 %
 rep: 800 * 0.04
 unite: millions
 dec: 0
 piege: 3200 :: 4 % s’écrit 0,04.
 sol: \(0{,}04 \times 800 = 32\) millions. Trois fois plus que le déficit primaire !
 ? num calcul | Quel est le **déficit total** ?
+rappel: Intérêts : 32 millions (question 3) | Solde primaire : −10 millions (question 2)
 rep: ECO.dette.deficit(800, 0.04, -10)
 unite: millions
 dec: 0
@@ -94,16 +97,19 @@ piege: 22 :: Attention au signe : \(32 - (-10)\). Les deux robinets coulent dans
 piege: 10 :: Tu as oublié les intérêts.
 sol: \(i^bB_{t-1} - SP = 32 - (-10) = 42\) millions.
 ? num calcul | À combien s’élève la dette à la fin de l’année ?
+rappel: Dette au début de l’année : 800 millions | Déficit total : 42 millions (question 4)
 rep: ECO.dette.stock(800, 0.04, -10)
 unite: millions
 dec: 0
 sol: \(800 + 42 = 842\) millions.
 ? num modele | Au début de l’année, que valait la dette en **% du PIB** (1 000 millions) ?
+rappel: Dette au début de l’année : 800 millions
 rep: 800 / 1000 * 100
 unite: %
 dec: 0
 sol: \(800 \div 1\,000 = 80\,\%\). On compare toujours une dette à ce que l’on gagne : 800, ce n’est pas la même chose pour une boulangerie et pour un pays.
 ? qcm interp | Fabien s’exclame : « Il suffit d’équilibrer le budget, hors intérêts, et la dette ne bougera plus ! » A-t-il raison ?
+rappel: Intérêts à payer : 32 millions (question 3) | Solde primaire : −10 millions (question 2)
 + Non : même avec un solde primaire nul, les intérêts font grossir la dette :: Le second robinet coule toujours : +32 millions. Il faudra autre chose pour compenser. On y arrive.
 - Oui : plus de déficit, plus de dette :: Il a oublié la moitié de la phrase : « hors intérêts ».
 - Oui, si l’on ferme les yeux :: Ada ne ferme jamais les yeux.
@@ -173,6 +179,7 @@ exact: i=4 g=2
 Mesurer la **tension** sur la dette, séparer l’effet boule de neige du déficit de l’année, et comparer l’approximation du cours avec la formule exacte.
 --- travail
 ? num calcul | Quelle est la **tension** \(\tau = i^b - g^n\) ?
+rappel: \(i^b = 4\,\%\) : le taux apparent | \(g^n = 2\,\%\) : la croissance nominale
 rep: ECO.dette.tension(4, 2)
 unite: %
 dec: 2
@@ -181,6 +188,7 @@ piege: 1.96 :: C’est la formule **exacte** : \(1{,}04/1{,}02 - 1\). Bravo pour
 piege: 6 :: On fait la **différence** : l’un pousse, l’autre retient.
 sol: \(4 - 2 = 2\,\%\). Le taux court plus vite que la croissance.
 ? num calcul | De combien de **points de PIB** l’effet boule de neige fait-il monter la dette ? (\(\tau \times b_{t-1}\))
+rappel: \(\tau = 2\,\%\), soit 0,02 (question 1) | \(b_{t-1} = 80\,\%\) du PIB : la dette héritée
 rep: ECO.dette.boule(80, 0.02)
 unite: points
 dec: 2
@@ -189,6 +197,7 @@ piege: 1.57 :: C’est le résultat de la formule **exacte**. La réponse notée
 piege: 160 :: \(0{,}02 \times 80\), pas \(2 \times 80\).
 sol: \(0{,}02 \times 80 = 1{,}60\) point. Sans rien décider, sans rien dépenser.
 ? num calcul | En ajoutant le déficit primaire de 1 %, de combien de points le ratio monte-t-il en **tout** ?
+rappel: Effet boule de neige : +1,60 point (question 2) | \(sp = -1\,\%\) : c’est un déficit, il s’ajoute
 rep: ECO.dette.boule(80, 0.02) + 1
 unite: points
 dec: 2
@@ -197,10 +206,12 @@ piege: 2.57 :: Encore la formule exacte ! Le cours arrondit à 2,60.
 piege: 0.6 :: \(-sp = -(-1) = +1\) : un déficit s’**ajoute**.
 sol: \(1{,}60 + 1 = 2{,}60\) points. La dette passe de 80 à 82,6 % du PIB.
 ? qcm meca | Quels sont les **deux moteurs** de cette hausse ?
+rappel: Boule de neige : +1,60 point (question 2) | Déficit primaire : +1 point (question 3)
 + L’écart entre taux et croissance, appliqué à la dette passée ; et le déficit primaire de l’année :: Hier et aujourd’hui. Deux moteurs, deux remèdes différents.
 - Les impôts et les dépenses, uniquement :: Tu oublies le robinet qui coule tout seul.
 - L’inflation et le chômage :: Ils jouent **à l’intérieur** de \(g^n\) et de \(sp\).
 ? num modele | En termes **réels** : \(i^b = 4\,\%\), inflation 1,5 %, croissance réelle 0,5 %. Calcule \(\tau = r^b - \gamma^y\).
+rappel: Taux réel : \(r^b = i^b - \text{inflation}\) | \(\gamma^y\) : la croissance réelle
 rep: (4 - 1.5) - 0.5
 unite: %
 dec: 1
@@ -280,6 +291,7 @@ jetons: \tau ; b_{t-1} ; sp^{stab} ; G ; \pi^a
 indice: la boule de neige doit être exactement compensée.
 sol: Donc \(sp^{stab} = \tau\,b_{t-1}\).
 ? num calcul | Quel solde primaire stabilise la dette ?
+rappel: \(sp^{stab} = \tau\,b_{t-1}\) (question 1) | \(\tau = i^b - g^n = 4 - 2 = 2\,\%\) | \(b_{t-1} = 80\,\%\) du PIB
 rep: ECO.dette.stabilisant(80, 0.02)
 unite: % du PIB
 dec: 2
@@ -289,6 +301,7 @@ piege: 2.6 :: 2,60, c’est la hausse du ratio **sans** effort.
 piege: -1.6 :: Avec \(\tau > 0\), il faut un **excédent**.
 sol: \(0{,}02 \times 80 = +1{,}60\,\%\) du PIB : il faut un **excédent**.
 ? num calcul | Aujourd’hui, le solde primaire est de −1 %. Quel **effort** faut-il faire, en points de PIB ?
+rappel: Le solde primaire qui stabilise la dette : +1,60 % du PIB (question 2)
 rep: ECO.dette.stabilisant(80, 0.02) - (-1)
 unite: points
 dec: 2
@@ -296,18 +309,21 @@ tol: 0.01
 piege: 0.6 :: On part de **moins** 1 : il faut d’abord remonter à zéro.
 sol: \(1{,}60 - (-1) = 2{,}60\) points de PIB. C’est énorme : des écoles, des routes, des impôts. Voilà pourquoi ce débat est difficile.
 ? curseur meca | Règle le solde primaire jusqu’à ce que la dette reste **plate** à 80 %.
+rappel: \(\tau = 2\,\%\) ; dette : 80 % du PIB | Le solde qui stabilise : +1,60 % (question 2)
 plot: dette b0=80 tau=2 n=30
 param: sp | -2 | 3 | 0.1 | -1 | Solde primaire | % du PIB
 but: Math.abs(sp - 1.6) < 0.06
 repere: sp=1.6
 sol: À +1,6 %, la courbe est horizontale. Un peu moins, elle s’envole. Un peu plus, elle descend.
 ? num calcul | Changement de vent : \(i^b = 1\,\%\) et \(g^n = 2\,\%\). Avec la même dette, quel solde primaire la stabilise ?
+rappel: \(sp^{stab} = \tau\,b_{t-1}\), avec \(\tau = i^b - g^n\) | Dette : 80 % du PIB
 rep: ECO.dette.stabilisant(80, -0.01)
 unite: % du PIB
 dec: 1
 piege: 0.8 :: La tension est maintenant **négative** : \(1 - 2 = -1\).
 sol: \(-0{,}01 \times 80 = -0{,}8\,\%\). Un petit **déficit** primaire suffit. Quand la croissance court plus vite, le quai porte la dette tout seul.
 ? qcm interp | Fabien n’aime pas couper dans les écoles. Que peut-il faire **d’autre** pour stabiliser la dette ?
+rappel: \(sp^{stab} = (i^b - g^n)\,b_{t-1}\)
 + Agir sur la course : plus de croissance durable, ou un taux plus bas grâce à la confiance :: Oui. Capital, idées, éducation (Forgédon, Idéon), et crédibilité (Aetheris). Tout le voyage est dans cette petite lettre, \(\tau\).
 - Rien : seule la coupe dans les dépenses fonctionne :: \(sp\) est l’un des leviers. \(\tau\) en contient deux autres.
 - Cacher le grand livre :: Ada vient de poser son stylo très lentement.
@@ -343,12 +359,17 @@ fiches: 10.3 10.3.1 10.3.2
 statut: conforme | exacte (à \(\tau\) constant) | 1 | oui
 --- aller lieu:garage | Rejoins Nils et Ysolde au Garage des Docks | Il y a des billes partout. Regarde où tu mets les pieds.
 --- scene lieu=garage nils=0.6,-0.4 ysolde=x1 matthias=poste sora=0,5 mus=atelier
+* nils devant gueridon
 *! sora va -1.4,1.2
+* nils absorbe
+* nils remarque 0.75
 nils {happy} [montre]: Regarde ! Ça, c’est un **bol**. Je pose une bille au bord… Elle descend, elle remonte, et elle finit **toujours** au milieu !
 matthias {smirk} [croise]: Maintenant, retourne le bol.
+* nils absorbe
 nils {happy} [depose]: Je pose la bille tout en haut. Elle tient ! … Mais si je souffle un peu…
 # son chute
 ~ 0.7
+* nils remarque
 nils {surprised} [cherche]: Oh ! Elle est partie sous la voiture.
 @ gros ysolde
 ysolde {serious} [explique] >sora: On avait deux ports, avant : Port-Vieux et Port-Neuf. Ils avaient la même dette. Port-Vieux est toujours là. Mais de Port-Neuf, il ne reste que le phare.
@@ -363,17 +384,20 @@ sora {serious} [medaillon_]: L’un était comme la bille au fond du bol : **sta
 Trouver la cible de chaque port, puis prédire où va la dette quand elle s’en écarte un peu.
 --- travail
 ? num calcul | **Port-Vieux** : calcule la cible \(b^* = sp/\tau\).
+rappel: \(sp = -1\,\%\) du PIB : un petit déficit | \(\tau = -2\,\%\), soit −0,02
 rep: ECO.dette.cible(-1, -0.02)
 unite: % du PIB
 dec: 0
 piege: -50 :: Moins divisé par moins fait **plus**.
 sol: \((-1) \div (-0{,}02) = 50\,\%\) du PIB.
 ? num calcul | **Port-Neuf** : calcule la cible.
+rappel: \(b^* = sp/\tau\) | \(sp = +1\,\%\) du PIB ; \(\tau = +2\,\%\), soit 0,02
 rep: ECO.dette.cible(1, 0.02)
 unite: % du PIB
 dec: 0
 sol: \(1 \div 0{,}02 = 50\,\%\). La **même** cible. Et pourtant…
 ? num calcul | Port-Neuf commence à **60 %**. Où est-il l’année suivante ? (\(1{,}02 \times 60 - 1\))
+rappel: \(b_t = (1 + \tau)\,b_{t-1} - sp\) | Port-Neuf : \(\tau = +2\,\%\), \(sp = +1\,\%\), cible 50 % (question 2)
 rep: ECO.dette.suivant(60, 0.02, 1)
 unite: % du PIB
 dec: 1
@@ -381,6 +405,7 @@ tol: 0.04
 piege: 59 :: Tu as oublié la boule de neige.
 sol: \(61{,}2 - 1 = 60{,}2\,\%\). Il s’**éloigne**. Doucement. Puis de plus en plus vite.
 ? num calcul | Et s’il commence à **40 %** ?
+rappel: \(b_t = (1 + \tau)\,b_{t-1} - sp\) | Port-Neuf : \(\tau = +2\,\%\), \(sp = +1\,\%\), cible 50 %
 rep: ECO.dette.suivant(40, 0.02, 1)
 unite: % du PIB
 dec: 1
@@ -388,6 +413,7 @@ tol: 0.04
 piege: 40.2 :: En dessous de la cible, l’excédent est plus fort que la boule de neige : \(40{,}8 - 1\).
 sol: \(40{,}8 - 1 = 39{,}8\,\%\). Il s’éloigne aussi, mais vers le bas. Le sommet du bol pousse des **deux** côtés.
 ? qcm meca | Port-Vieux part de **90 %**, avec un déficit primaire tous les ans. Où va sa dette ?
+rappel: Port-Vieux : \(\tau = -2\,\%\), \(sp = -1\,\%\) | Sa cible : 50 % du PIB (question 1)
 plot: pentes tau=-2 sp=-1 b=90
 + Elle redescend vers 50 %, et s’y arrête @ tau=-2 sp=-1 b=55 :: Oui ! Pente de 0,98 : chaque année, un petit morceau de l’écart disparaît. Un déficit primaire permanent peut être **soutenable**, si la croissance court plus vite que le taux.
 - Elle explose, puisqu’il y a un déficit @ tau=2 sp=-1 b=90 :: Ce serait vrai avec \(\tau > 0\).
@@ -435,9 +461,11 @@ statut: conforme | exacte | 1 | oui
 --- aller lieu:halle | Entre dans la Halle des créances | À l’est de la place. Baisse la tête, il y a des fils partout.
 --- scene lieu=halle ada=-1.1,-7.4 fabien=1.5,-7.4 juno=-3.6,-1.8 sora=0.6,6.4 mus=souvenir
 @ large
-* juno ecrit
+* juno tient note
+* juno absorbe bas
 ~ 1.4
 *! sora va 0.4,-1.8 lent
+* juno remarque 0.75
 sora {surprised} [montre_haut]: Tous ces papiers suspendus… On dirait une forêt !
 juno {serious} [-]: Chaque feuille est une dette, avec sa date de remboursement. Ne touchez pas à celles de 2041, l’encre n’est pas encore sèche.
 *! juno va -1.6,-3.6
@@ -466,6 +494,7 @@ o a | Les intérêts payés, divisés par toute la dette héritée :: Il bouge l
 o m | Celui qui réagit à une rumeur :: Les marchés sont nerveux.
 o a | Celui qui entre dans \(\tau\), dans l’équation de la dette :: C’est bien le coût **moyen** \(i^b\) qui compte.
 ? num calcul | **Dans un an**, un cinquième de la dette aura été renouvelé à 4 %, le reste est toujours à 2 %. Quel est le taux apparent ?
+rappel: 2 % : le taux des vieux titres ; 4 % : celui des nouveaux | Un cinquième = 20 % ; il reste 80 % de vieux titres
 rep: 0.8 * 2 + 0.2 * 4
 unite: %
 dec: 1
@@ -473,17 +502,20 @@ piege: 3 :: Ce serait la moyenne simple. Mais il n’y a qu’un cinquième de t
 piege: 4 :: 4 %, c’est le taux du **marché**. On n’y est pas encore.
 sol: \(0{,}8 \times 2 + 0{,}2 \times 4 = 2{,}4\,\%\).
 ? num calcul | Et **dans deux ans** (deux cinquièmes renouvelés) ?
+rappel: 2 % : le taux des vieux titres ; 4 % : celui des nouveaux | Après un an : \(0{,}8 \times 2 + 0{,}2 \times 4 = 2{,}4\,\%\) (question 2)
 rep: 0.6 * 2 + 0.4 * 4
 unite: %
 dec: 1
 sol: \(1{,}2 + 1{,}6 = 2{,}8\,\%\). Un peu chaque année. Dans cinq ans, 4 %. Personne n’aura rien décidé.
 ? num calcul | Quand tout sera renouvelé, \(\tau = +2\,\%\) et la dette vaut 90 % du PIB. Quel excédent primaire la stabilise ? (\(sp_1 = \tau\,b_1\))
+rappel: \(\tau = 4 - 2\) : le taux du marché moins la croissance nominale
 rep: ECO.dette.stabilisant(90, 0.02)
 unite: % du PIB
 dec: 1
 piege: 1.6 :: 1,6, c’était pour une dette de 80 %. Elle a grandi.
 sol: \(0{,}02 \times 90 = 1{,}8\,\%\) du PIB.
 ? num calcul | Si l’on avait agi quand la dette était à **80 %**, il aurait suffi de 1,6 %. Quel est le prix de l’attente, en points de PIB **par an** ?
+rappel: Avec une dette de 90 %, il faut 1,8 % du PIB (question 4) | 1,6 % : \(0{,}02 \times 80\)
 rep: 1.8 - 1.6
 unite: point
 dec: 1
@@ -582,6 +614,7 @@ but: phi > 2.5
 repere: phi=7.5
 sol: Dès que \(\phi > \tau\), c’est-à-dire au-dessus de 2,5 %. La règle a **retourné le bol** dans le bon sens.
 ? num calcul | Avec \(\phi = 7{,}5\,\%\), quelle est la nouvelle **pente**, \(1 + \tau - \phi\) ?
+rappel: \(\tau = 2{,}5\,\%\), soit 0,025 : la tension | \(\phi = 0{,}075\) : la vitesse de la règle
 rep: 1 + 0.025 - 0.075
 dec: 2
 tol: 0.004
@@ -589,17 +622,20 @@ piege: 1.1 :: La règle **réduit** la pente : on retire \(\phi\).
 piege: 0.925 :: Tu as oublié la tension \(\tau\).
 sol: \(1{,}025 - 0{,}075 = 0{,}95\). Plus petite que 1 : la dette converge.
 ? num calcul | L’écart est de 10 points. Combien vaut-il après un an ?
+rappel: 10 points : la dette est à 70 %, la cible à 60 % | La pente : 0,95 (question 2) | \(b_t - b^* = (1 + \tau - \phi)\,(b_{t-1} - b^*)\)
 rep: 10 * (1 + 0.025 - 0.075)
 unite: points
 dec: 1
 piege: 0.5 :: 0,5, c’est ce qu’on a **gagné**. Il reste 9,5.
 sol: \(0{,}95 \times 10 = 9{,}5\) points. Lent, mais sûr. *(C’est l’exemple chiffré du cours, D10 p. 12.)*
 ? num calcul | Quel excédent primaire faudra-t-il une fois **arrivé** à la cible ? (\(sp^* = \tau b^*\))
+rappel: \(\tau = 2{,}5\,\%\), soit 0,025 | \(b^* = 60\,\%\) du PIB : la cible
 rep: 0.025 * 60
 unite: % du PIB
 dec: 1
 sol: \(0{,}025 \times 60 = 1{,}5\,\%\) du PIB.
 ? num calcul | Et cette année, avec 10 points d’écart ? (\(sp = sp^* + \phi \times 10\))
+rappel: \(sp^* = 1{,}5\,\%\) du PIB (question 4) | \(\phi = 7{,}5\,\%\), soit 0,075 : la vitesse de la règle
 rep: 0.025 * 60 + 0.075 * 10
 unite: % du PIB
 dec: 2
@@ -689,7 +725,7 @@ elena {serious} [croise]: Et sans règle, qui te fera confiance ?
 @ large
 * sora tient medaillon_main
 ~ 0.8
-*! sora va 0,-4 lent
+*! sora va 0.1,-5.55 lent
 * sora geste depose
 # medaillon calme
 # tictac 0.14
@@ -724,12 +760,14 @@ o w | Pourquoi reste-t-il du chômage, même quand tout va bien ? :: Salaire ré
 o o | La prévision de 5 % va-t-elle se réaliser ? :: Seulement si la banque centrale cède.
 o d | La dette va-t-elle grossir toute seule ? :: Le signe de \(\tau\).
 ? num calcul | Avec 4 % de taux et 2 % de croissance, quel excédent primaire stabiliserait la dette de 90 % ?
+rappel: \(sp = \tau\,b\), avec \(\tau = i^b - g^n\) (mission 10.3)
 rep: ECO.dette.stabilisant(90, 0.02)
 unite: % du PIB
 dec: 1
 piege: 3.6 :: Tu as pris le taux entier. C’est l’**écart** entre le taux et la croissance qui compte.
 sol: \(\tau = 2\,\%\), donc \(0{,}02 \times 90 = 1{,}8\,\%\) du PIB.
 ? num calcul | Avec le taux garanti du Cercle (2 %), que devient cet excédent ?
+rappel: \(sp = \tau\,b\), avec \(\tau = i^b - g^n\) | Croissance nominale : 2 % ; dette : 90 % du PIB | Avec un taux de 4 %, il fallait 1,8 % du PIB (question 2)
 rep: ECO.dette.stabilisant(90, 0)
 unite: % du PIB
 dec: 1
@@ -937,8 +975,8 @@ elena {cry} [-]: Trois personnages. Toi, Hector et moi. Tu m’avais dessiné un
 sora {tender} [-]: Je ne te pardonne pas. Pas encore. Mais je **comprends**.
 ~ 1.2
 * sora lache
+@ duo elena sora
 * elena calin
-@ large
 ~ 2.6
 # tictac 0.12
 # son cloche

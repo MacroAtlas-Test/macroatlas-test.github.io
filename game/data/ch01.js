@@ -42,8 +42,11 @@ nila [montre+appelle]: Va aux Archives statistiques, sur la grande place de Lumi
 * nila sort court
 sora {smirk} [pense]: Une seule ville, et deux niveaux de vie très différents. Allons voir les chiffres.
 --- aller lieu:archives | Entre aux Archives statistiques, sur la place de Lumina | Remonte vers le nord. Le bâtiment porte l’enseigne « Archives statistiques ». Les portes s’ouvrent toutes seules.
---- scene lieu=archives kaito=classeur sora=0,4.2 mus=souvenir
+--- scene lieu=archives kaito=0.1,-3.2,3.14 sora=0,4.2 mus=souvenir
+* kaito devant
 * kaito tient loupe
+* kaito absorbe
+* kaito remarque 0.6
 sora [salue_bas]: Bonjour, vous êtes Maître Kaito ? C’est Nila qui m’envoie.
 * kaito lache
 kaito {smirk} [oui]: Ah, Nila ! Elle m’envoie tous les gens qui posent de bonnes questions.
@@ -70,6 +73,7 @@ Calculer le PIB **par tête** des deux côtés, le convertir de deux façons, pu
 - Oui : 3 600 est plus grand que 900 :: Ce sont des nox d’un côté et des écus de l’autre. C’est comme comparer des centimètres et des kilomètres.
 - Oui, mais seulement si les deux pays ont le même climat :: Le climat n’a rien à voir avec l’unité de mesure.
 ? num calcul | Calcule le PIB par tête de **Lumina**.
+rappel: PIB de Lumina : 900 milliards d’écus | Population de Lumina : 20 millions d’habitants | PIB par tête = PIB ÷ population
 rep: ECO.parTete(D.nations.gdpLumina, D.nations.popLumina)
 unite: écus par habitant
 dec: 0
@@ -77,12 +81,14 @@ piege: 45 :: Tu as oublié que les milliards contiennent neuf zéros et les mill
 indice: 900 milliards ÷ 20 millions.
 sol: \(\dfrac{900\,000\,000\,000}{20\,000\,000} = 45\,000\) écus par habitant.
 ? num calcul | Nox a un PIB par tête de 120 000 nox. Convertis-le en écus avec le **taux de change** (12 nox pour 1 écu).
+rappel: **120 000 nox** par habitant : c’est le PIB de Nox (3 600 milliards) divisé par sa population (30 millions) | PIB par tête de Lumina : 45 000 écus (question 2)
 rep: ECO.auChange(120000, 12)
 unite: écus
 dec: 0
 piege: 1440000 :: Tu as multiplié. Un écu vaut 12 nox : il y a donc **moins** d’écus que de nox.
 sol: \(120\,000 \div 12 = 10\,000\) écus. Avec le taux de change, Lumina semble 4,5 fois plus riche.
 ? num calcul | Maintenant, convertis ces 120 000 nox en **PPA**, avec le prix du panier : 6 nox à Nox, 1 écu à Lumina.
+rappel: **120 000 nox** par habitant : 3 600 milliards de nox ÷ 30 millions d’habitants | PIB par tête de Lumina : 45 000 écus (question 2)
 rep: ECO.auChange(120000, ECO.ppa(6, 1))
 unite: écus PPA
 dec: 0
@@ -141,11 +147,13 @@ diapos: D1 p. 20-24
 fiches: 1.2.3 1.2.4 1.2.6
 statut: conforme | exacte (règle des 70 : approchée) | 1 | oui
 --- aller lieu:ecole | Rejoins Nila à l’École de Nox | L’école est au sud, dans le quartier de Nox.
---- scene lieu=ecole nila=tableau kaito=maitre sora=0,3.6 mus=douceur
+--- scene lieu=ecole nila=1.6,-4.92,3.14 kaito=maitre sora=0,3.6 mus=douceur
 * nila tient craie
+* nila absorbe droit
 nila {serious} [tableau]: 1 000, plus un pour cent. Plus un pour cent. Plus un pour cent… Maître, je vais y passer la nuit !
 kaito {smirk} [croise]: Patience, Nila. Tu vas voir : ce petit calcul explique beaucoup de choses.
 *! sora va -1.4,-2.2
+* nila remarque 0.35
 sora {happy} [salut] >nila: Alors, Nila, c’est quoi ta nouvelle question ?
 * nila lache
 *! nila va sora
@@ -179,6 +187,7 @@ jetons: y_t ; G ; 100 ; g \times t
 indice: on part du revenu initial, et on multiplie par (1 + g) une fois par an.
 sol: \[ y_t = y_0\,(1+g)^t \] Chaque année multiplie par \((1+g)\). Après \(t\) années, on a multiplié \(t\) fois.
 ? num calcul | Calcule le revenu de **A** après 35 ans.
+rappel: Revenu de départ : \(y_0 = 1\,000\) | Croissance de A : 1 % par an, soit \(g = 0{,}01\) | Formule de la question 2 : \(y_t = y_0\,(1+g)^t\)
 rep: ECO.croissance(1000, 0.01, 35)
 unite: unités
 dec: 0
@@ -188,6 +197,7 @@ piege: 1416 :: Presque ! 1 416,60 s’arrondit à 1 417, pas à 1 416.
 indice: 1000 × 1,01^35 (la calculatrice est en haut).
 sol: \(1\,000 \times 1{,}01^{35} = 1\,416{,}60 \approx 1\,417\) unités.
 ? num calcul | Et le revenu de **B** après 35 ans ?
+rappel: Même départ : \(y_0 = 1\,000\) | Croissance de B : 2 % par an, soit \(g = 0{,}02\) (question 1) | \(y_t = y_0\,(1+g)^t\) | Pour comparer, A arrive à 1 417 (question 3)
 rep: ECO.croissance(1000, 0.02, 35)
 unite: unités
 dec: 0
@@ -195,10 +205,12 @@ tol: 1.1
 piege: 1700 :: \(1\,000 \times (1 + 35 \times 0{,}02) = 1\,700\) : c’est l’erreur classique. On n’additionne pas les taux, on multiplie.
 sol: \(1\,000 \times 1{,}02^{35} = 1\,999{,}89 \approx 2\,000\) unités. B a **doublé**.
 ? qcm meca | Pourquoi l’économie B gagne-t-elle **plus d’unités** la 35e année que la première, avec le même taux de 2 % ?
+rappel: B part de 1 000 et arrive à 2 000 après 35 ans (question 4) | Elle grandit de 2 % chaque année
 + Parce que 2 % d’un revenu plus grand, cela fait plus d’unités :: Oui : 2 % de 1 000 font 20, mais 2 % de 1 960 font 39. La boule de neige grossit parce qu’elle est déjà grosse.
 - Parce que le taux augmente avec le temps :: Le taux reste à 2 %. C’est la **base** qui grandit.
 - Parce que la population augmente :: On raisonne par habitant : la population est déjà prise en compte.
 ? num calcul | Avec la **règle des 70**, en combien d’années A double-t-elle ?
+rappel: Croissance de A : 1 % par an ; celle de B : 2 % | Règle des 70 : temps de doublement ≈ \(70 \div G\), avec \(G\) en %
 rep: ECO.regle70(1)
 unite: ans
 dec: 0
@@ -253,11 +265,12 @@ fiches: 1.2.4 1.2.5 1.3 1.3.1 1.3.2 1.3.3 1.3.4 1.3.5 1.1.2 1.1.3
 statut: conforme | approchée (petits taux) | 1 | oui
 --- aller lieu:musee | Entre au Musée des Nations | Il donne sur la grande place de Lumina.
 --- scene lieu=musee arven=frise nila=visite2 sora=0,5 mus=chiffres
+* arven absorbe haut
 * arven montre_haut
 arven {angry} [hanches] >loin: Non, non et non ! Ce graphique est illisible. Le début est tout écrasé, et la fin sort du mur !
 *! sora va -1.2,3.4
 sora [salut]: Docteur Arven ? Maître Kaito nous envoie. On cherche pourquoi certains pays deviennent riches et pas d’autres.
-* arven tourne sora
+* arven remarque
 arven {happy} [serre_main]: Dario Arven, enchanté ! C’est justement ma question à moi aussi.
 nila {happy} [montre]: Alors on peut vous aider ?
 arven {smirk} [invite]: Avec plaisir. Ce musée montre la richesse des pays depuis deux siècles. Mais pour bien la dessiner, il faut choisir la bonne **échelle**.
@@ -329,7 +342,7 @@ arven {serious} [oui]: Oui. Un pays pauvre peut rattraper les autres, et un pays
 sora [pense]: Alors il y a forcément des raisons. Il faut les trouver.
 arven {worried} [croise] >tous: Attention, tout le monde croit connaître la raison ! Ce matin, un conseiller m’a dit : « Nox est pauvre parce qu’il y fait trop chaud. » Hier, un autre disait que c’était la faute des habitants.
 nila {angry} [poing]: La faute des habitants ?!
-arven {determined} [main_epaule] >tous: Rejoignez-moi à l’Institut. Je vais vous montrer la différence entre une vraie **cause** et une simple **coïncidence**.
+arven {determined} [invite] >tous: Rejoignez-moi à l’Institut. Je vais vous montrer la différence entre une vraie **cause** et une simple **coïncidence**.
 --- suite
 + rel arven 1
 Tu sais lire une histoire de deux siècles sur un seul mur. Et tu sais que rien n’est écrit d’avance.
@@ -412,7 +425,7 @@ Causes proximales : \(\Delta K_t\), \(\Delta H_t\), \(\Delta A_t\). Causes fonda
 - Croire que « fondamental » veut dire « prouvé ».
 - Écrire « Solow (1950) » : la diapositive simplifie, son article fondateur date de 1956.
 --- scene lieu=institut arven=poste nila=x1 sora=-1,-2.4 kaito=0,6 cache=kaito jour=20.5 mus=mystere
-arven {happy} [ecrit] >tous: Voilà : « Nous savons **comment** Nox a pris du retard. Nous ne sommes pas encore sûrs du **pourquoi**. » C’est honnête, et ça ne va plaire à personne.
+arven {happy} [note] >tous: Voilà : « Nous savons **comment** Nox a pris du retard. Nous ne sommes pas encore sûrs du **pourquoi**. » C’est honnête, et ça ne va plaire à personne.
 nila {happy} [applaudit]: Au moins, c’est vrai !
 # son door
 *! kaito entre centre vite

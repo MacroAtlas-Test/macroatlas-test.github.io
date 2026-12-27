@@ -49,7 +49,10 @@ sora {smirk} [pense]: Et « hop », ça fait combien, exactement ?
 fabien {worried} [nuque]: Euh… Bonne question. Mes conseillers évitent toujours d’y répondre.
 camille {smirk} [invite] >sora: Venez à mon atelier. J’ai une grande table et une calculatrice. On va compter.
 --- aller lieu:atelier | Entre dans l’atelier de Camille | Au nord-est de la place ronde.
---- scene lieu=atelier camille=-2.4,1.4 fabien=2.4,1.6 sora=0.4,4.6 mus=chiffres
+--- scene lieu=atelier camille=-2.4,1.4 fabien=1.3,0.35 sora=0.4,4.6 mus=chiffres
+* fabien devant
+* fabien absorbe
+* fabien remarque 0.75
 fabien {happy} [loupe]: Oh, une maquette ! Il y a même des **petits chiens** !
 camille {tender} [montre]: Un quartier sans chien, ce n’est pas un vrai quartier.
 *! sora va 0,2.9
@@ -84,18 +87,21 @@ o m | La consommation, quand le taux réel de long terme monte (H3) :: Le crédi
 o p | L’investissement, quand les ventes augmentent (H4) :: Il faut plus de machines pour servir tout le monde.
 o m | L’investissement, quand le taux réel de long terme monte (H5) :: Même sans emprunter ! Placer son argent rapporte davantage : c’est un **coût d’opportunité**.
 ? num calcul | Calcule le **multiplicateur** : \(\dfrac{1}{1 - C'}\).
+rappel: \(C^{\prime} = 0{,}6\) : sur 1 écu de plus, on en dépense 0,60
 rep: ECO.islm.multRate(D.islm)
 dec: 1
 piege: 1.67 :: Tu as fait 1 ÷ 0,6. Il faut diviser par ce qui **fuit** à chaque tour : 1 − 0,6 = 0,4.
 piege: 1.6 :: Tu as additionné 1 et 0,6 : c’est l’effet après deux tours seulement.
 sol: \(1 \div (1 - 0{,}6) = 1 \div 0{,}4 = 2{,}5\).
 ? ordre meca | Une dépense de 100 fait le tour de la ville. Remets les vagues dans l’ordre.
+rappel: À chaque tour, on dépense 60 % de ce qu’on a reçu
 # 100 : l’État paie les maçons
 # 60 : les maçons dépensent au marché
 # 36 : les maraîchers font réparer leurs camions
 # 21,6 : les garagistes achètent des chaussures
 indice: à chaque tour, on multiplie par 0,6.
 ? num calcul | De combien la demande augmente-t-elle **au total** avec le plan de Fabien ?
+rappel: Le multiplicateur : 2,5 (question 3) | Le plan de Fabien : \(\Delta G = 100\) millions | Demande avant le plan : 1 000 millions
 rep: ECO.islm.multRate(D.islm) * 100
 unite: millions
 dec: 0
@@ -108,6 +114,7 @@ sol: \(2{,}5 \times 100 = 250\) millions. La demande passe de 1 000 à 1 250.
 - La consommation, parce qu’elle est trop difficile à mesurer :: C’est la plus grosse part de la demande !
 - Rien : c’est la même formule :: Compare : dans la version générale, \(C\) **et** \(I\) dépendent chacun du revenu **et** du taux.
 ? qcm interp | Fabien s’écrie : « Alors, dépenser ne coûte rien ! » Que réponds-tu ?
+rappel: Résultat de la question 5 : 100 dépensés, 250 de demande en plus | L’hypothèse : le taux d’intérêt ne bouge pas
 + Le multiplicateur suppose un taux fixe, et quelqu’un devra financer les 100. En France, on l’estime plutôt vers 1,4 :: Exactement. 2,5 est un résultat **du modèle**, avec ces hypothèses. La réalité a des fuites partout.
 - Oui : 100 deviennent 250, c’est gratuit :: Il faut bien trouver les 100 premiers. On en parlera à table.
 - Non : une dépense publique n’a jamais aucun effet :: Avec des ouvriers disponibles et un taux stable, elle en a un.
@@ -150,8 +157,8 @@ statut: conforme | exacte | 1 | oui
 ~ 1
 theophile {worried} [appelle]: Je veux tout mon argent ! **Tout !** En petits billets ! Et en grands aussi !
 samia {tired} [billets]: Monsieur Théophile, c’est la troisième fois cette semaine. Vous retirez votre argent, vous avez peur des voleurs, et vous le rapportez.
-theophile {serious} [precise]: Oui, mais cette fois, j’ai acheté un **gros matelas** pour le cacher.
 *! jeanne va theophile
+theophile {serious} [precise]: Oui, mais cette fois, j’ai acheté un **gros matelas** pour le cacher.
 jeanne {tender} [main_epaule]: Théophile, votre argent est en sécurité ici.
 theophile {worried} [sac]: C’est toujours ce qu’on dit juste avant une catastrophe !
 *! theophile sort
@@ -178,6 +185,7 @@ Rendement réel d’un titre | \(r\) | 1 % par an ; inflation \(\pi = 2\,\%\)
 Mesurer ce que coûte la peur, trouver combien de monnaie il manque, et distinguer les deux **instruments** de la banque centrale.
 --- travail
 ? num calcul | En temps normal, combien de transactions cette monnaie permet-elle ? (\(TR = MV/P\))
+rappel: \(M = 500\) millions : la monnaie | \(V = 4\) : chaque écu sert quatre fois par an | \(P = 2\) écus : le prix moyen d’un achat
 rep: ECO.quantite.transactions(500, 4, 2)
 unite: millions
 dec: 0
@@ -185,11 +193,13 @@ piege: 2000 :: 2 000, c’est la **valeur** des achats en écus. Il reste à div
 piege: 4000 :: On divise par \(P\), on ne multiplie pas.
 sol: \(500 \times 4 \div 2 = 1\,000\).
 ? num calcul | Pendant la panique, la vitesse tombe à 3. Combien de transactions, avec la même monnaie et les mêmes prix ?
+rappel: \(TR = MV/P\) | \(M = 500\) millions ; \(P = 2\) écus | En temps normal, avec \(V = 4\) : 1 000 transactions (question 1)
 rep: ECO.quantite.transactions(500, 3, 2)
 unite: millions
 dec: 0
 sol: \(500 \times 3 \div 2 = 750\). Un quart des achats a disparu. Et pourtant, **pas un billet ne manque**.
 ? num calcul | Combien de monnaie Jeanne doit-elle **ajouter** pour revenir à 1 000 transactions, avec \(V = 3\) ?
+rappel: \(M \times V = P \times TR\) | \(P = 2\) écus et \(TR = 1\,000\), donc \(P \times TR = 2\,000\) | 500 millions circulent déjà
 rep: 2 * 1000 / 3 - 500
 unite: millions
 dec: 1
@@ -199,6 +209,7 @@ piege: 250 :: 250, c’est le nombre de transactions perdues, pas la monnaie qui
 indice: \(M = P \times TR \div V = 2 \times 1\,000 \div 3\).
 sol: Il faut \(2\,000 \div 3 \approx 666{,}7\), donc ajouter \(\approx 166{,}7\) millions.
 ? num modele | Quel est le **coût d’opportunité** de garder des billets, c’est-à-dire l’écart entre le rendement réel des titres (\(r = 1\,\%\)) et celui de la monnaie (\(-\pi = -2\,\%\)) ?
+rappel: \(\pi = 2\,\%\) : l’inflation, qui grignote les billets
 rep: 1 - (-2)
 unite: %
 dec: 0
@@ -296,12 +307,14 @@ tol: 0.05
 piege: 99.8 :: Tu as retiré 4 % de 104. Il faut **diviser** par 1,04.
 sol: \(104 \div 1{,}04 = 100\).
 ? num calcul | Le taux du marché tombe à **2 %**. Quel est son nouveau prix ?
+rappel: L’obligation verse toujours 104 écus dans un an | À 4 %, elle valait 100 écus (question 1)
 rep: ECO.prixObligation(104, 0.02)
 unite: écus
 dec: 2
 piege: 98 :: C’est l’inverse : quand le taux baisse, la vieille promesse de 104 devient plus précieuse.
 sol: \(104 \div 1{,}02 \approx 101{,}96\). **Taux en bas, prix en haut.** Comme une balançoire.
 ? num calcul | Quelle est l’**attractivité** de l’action du Tramway, une fois la peur retirée ?
+rappel: \(\mathcal A \approx E[\mathcal R] - (\gamma\,Var + \beta\,Cov)\) | \(E[\mathcal R] = 1{,}10\) ; \(Var = 0{,}02\) ; \(Cov = 0{,}01\) | Goût du risque : \(\gamma = 2\), \(\beta = 1\)
 rep: ECO.attractivite({ expected: 1.10, riskAversion: 2, variance: 0.02, hedgeTaste: 1, covariance: 0.01 })
 dec: 2
 piege: 1.15 :: La prime de risque se **retire** : le risque rend l’actif moins attirant.
@@ -402,6 +415,7 @@ jetons: C' ; I' ; L'_Y ; L'_i ; T
 indice: en haut, la chaîne « plus d’achats, plus de billets » ; en bas, la réaction au taux.
 sol: Le terme \(I'L'_Y/L'_i\) est positif (moins divisé par moins) : il **réduit** le multiplicateur. C’est l’éviction.
 ? num calcul | Calcule ce multiplicateur.
+rappel: \(\dfrac{1}{1 - C^{\prime} + I^{\prime}L^{\prime}_Y/L^{\prime}_i}\) (question 2) | \(C^{\prime} = 0{,}6\) ; \(I^{\prime} = -10\) | \(L^{\prime}_Y = 0{,}5\) ; \(L^{\prime}_i = -25\)
 rep: ECO.islm.multMoney(D.islm)
 dec: 2
 piege: 2.5 :: 2,5, c’est quand le **taux** est fixe. Ici, c’est la monnaie qui est fixe.
@@ -409,6 +423,7 @@ piege: 5 :: Attention aux signes : \((-10 \times 0{,}5) \div (-25) = +0{,}2\).
 indice: 1 − 0,6 + 0,2.
 sol: \(1 \div (0{,}4 + 0{,}2) = 1 \div 0{,}6 \approx 1{,}67\).
 ? num calcul | Avec \(\Delta G = 100\), combien de demande est **perdue** par rapport au cas où le taux ne bouge pas (250) ?
+rappel: Multiplicateur avec la monnaie fixe : 1,67 (question 3) | **250** : la hausse quand le taux ne bouge pas, soit 2,5 × 100 (mission 7.1)
 rep: (ECO.islm.multRate(D.islm) - ECO.islm.multMoney(D.islm)) * 100
 unite: millions
 dec: 1
@@ -416,12 +431,14 @@ tol: 0.3
 piege: 166.7 :: 166,7, c’est la hausse **obtenue**. On cherche ce qui manque pour arriver à 250.
 sol: \(250 - 166{,}7 = 83{,}3\) millions. L’État a acheté, le taux a monté, et des Camille ont renoncé : c’est l’**éviction financière**.
 ? num calcul | De combien de points le taux a-t-il monté ? (\(\Delta i = -\dfrac{L'_Y}{L'_i}\,\Delta Y\))
+rappel: \(\Delta Y = 166{,}7\) millions : la hausse obtenue (question 4) | \(L^{\prime}_Y = 0{,}5\) ; \(L^{\prime}_i = -25\) | Le taux partait de 6 %
 rep: ECO.islm.diMoney(D.islm, 100)
 unite: points
 dec: 2
 piege: -3.33 :: Deux signes moins : 0,5 ÷ 25 × 166,7 est positif.
 sol: \(0{,}5 \times 166{,}7 \div 25 \approx 3{,}33\) points. De 6 à 9,33 %.
 ? num calcul | Autre idée : Jeanne baisse son taux directeur de **4 points**. De combien la demande augmente-t-elle ? (\(\dfrac{dY}{di^*} = \dfrac{I'}{1 - C'}\))
+rappel: \(I^{\prime} = -10\) : un point de taux en plus, 10 millions en moins | \(1 - C^{\prime} = 0{,}4\)
 rep: ECO.islm.dYdi(D.islm) * -4
 unite: millions
 dec: 0
@@ -440,6 +457,7 @@ plot: islm v=50
 - Une récession aussi forte @ taux=0 :: Regarde avec la cible de taux : LM reste plate, le croisement ne bouge pas.
 - Une surchauffe @ taux=1 :: La demande ne bouge pas : ni plus, ni moins.
 ? num modele | Les achats chutent aussi : \(\tilde u = -40\). Le taux est l’instrument. De combien de points faut-il le **changer** pour compenser ? (\(\Delta i = \dfrac{\Delta u}{I'}\), avec \(\Delta u = 40\) à remplacer)
+rappel: \(I^{\prime} = -10\) : un point de taux en plus, 10 millions d’investissement en moins | Le taux est aujourd’hui à 6 %
 rep: ECO.islm.offsetIS(D.islm, -40).di
 unite: points
 dec: 0
@@ -486,7 +504,7 @@ camille {happy} [rit]: Et le chien.
 jeanne {serious} [note] >tous: D’accord, mais prudemment. J’ajouterai un peu d’argent chaque matin, et je regarderai le résultat chaque soir. On fera le point vendredi.
 @ gros camille
 camille {worried} [soupire]: Alors je commence par le bâtiment A, le plus petit.
-fabien {happy} [main_epaule]: C’est celui avec le chien ?
+fabien {happy} [precise]: C’est celui avec le chien ?
 camille {smirk} [oui]: … Oui, c’est celui avec le chien.
 [sinon]
 jeanne {serious} [oui] >tous: On attend trois mois, et on observe. Je publierai mes chiffres toutes les semaines. **Tous** mes chiffres.
@@ -542,11 +560,13 @@ Délai moyen en Europe | | environ 5 trimestres
 Équilibrer l’addition, compter combien d’instruments sont vraiment **libres**, puis découvrir pourquoi une bonne politique peut arriver trop tard.
 --- travail
 ? num calcul | Quel est le **déficit** de l’année ?
+rappel: \(G = 250\) millions : les dépenses | \(T = 200\) millions : les impôts
 rep: 250 - 200
 unite: millions
 dec: 0
 sol: \(G - T = 250 - 200 = 50\) millions.
 ? num calcul | La banque centrale en finance 10. Combien faut-il **emprunter** ?
+rappel: Déficit de l’année : 50 millions (question 1) | \(G - T = \dfrac{\Delta M}{P} + \dfrac{\Delta Dette}{P}\)
 rep: 250 - 200 - 10
 unite: millions
 dec: 0
@@ -647,12 +667,14 @@ plot: da
 Jouer la partition de Jeanne, construire la courbe de **demande agrégée**, et découvrir ce qui arrive quand la note demandée n’existe pas.
 --- travail
 ? num calcul | Quand l’inflation est **sur sa cible** (2 %), quel taux la règle donne-t-elle ? C’est le taux neutre.
+rappel: \(i^* = (r^* + \pi^a_{LT} - \Delta) + \theta\,(\pi - \pi^*)\) | \(r^* = 1\,\%\) ; \(\pi^a_{LT} = 2\,\%\) ; \(\Delta = 0{,}5\) | \(\theta = 1{,}5\) ; cible \(\pi^* = 2\,\%\)
 rep: ECO.taylor(Object.assign({}, D.taylor, { inflation: 2 }))
 unite: %
 dec: 1
 piege: 3.5 :: La prime \(\Delta\) se retire : la banque centrale fixe le taux **court**, et c’est le long qui doit être neutre.
 sol: \(1 + 2 - 0{,}5 + 1{,}5 \times 0 = 2{,}5\,\%\).
 ? num calcul | En janvier, l’inflation est à **4 %**. Quel taux Jeanne doit-elle fixer ?
+rappel: Taux neutre : 2,5 % (question 1) | \(\theta = 1{,}5\) : la force de la réaction | Cible d’inflation : \(\pi^* = 2\,\%\)
 rep: ECO.taylor(D.taylor)
 unite: %
 dec: 1
@@ -676,6 +698,7 @@ o d | Un desserrement monétaire (\(r^*\) baisse dans la règle) :: Les taux son
 o g | Les impôts augmentent :: Moins de revenu disponible.
 o l | L’inflation passe de 2 à 3 % :: L’inflation est sur l’axe : on se déplace **sur** la courbe.
 ? num calcul | La crise s’aggrave : l’inflation tombe à **−1 %**. Quel taux demande la partition ?
+rappel: Taux neutre : 2,5 % (question 1) | \(\theta = 1{,}5\) ; cible \(\pi^* = 2\,\%\) | En janvier, on avait trouvé \(2{,}5 + 1{,}5 \times (4 - 2) = 5{,}5\,\%\) (question 2)
 rep: ECO.taylor(Object.assign({}, D.taylor, { inflation: -1 }))
 unite: %
 dec: 1

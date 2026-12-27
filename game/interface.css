@@ -361,3 +361,4 @@ mv-visage{position:relative;display:block;width:100%;aspect-ratio:1;overflow:hid
 .cm-p{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;overflow:hidden}.cm-p.on{opacity:1}
 #mv .cm-p button{position:absolute;left:0;top:0;display:grid;justify-items:center;gap:2px;margin:0;padding:0;border:0;background:none;color:#fff;font:600 15px/1.15 inherit;text-shadow:0 1px 3px #0a1020,0 0 8px rgba(10,16,32,.8);cursor:pointer;pointer-events:none;will-change:transform;translate:-50% calc(-100% + 9px)}#mv .cm-p.on button{pointer-events:auto}
 #mv .cm-p i{width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.5);order:3}#mv .cm-p b{white-space:nowrap}#mv .cm-p .bas{translate:-50% -9px}#mv .cm-p .bas i{order:-1}#mv .cm-p small{font-size:12px;font-weight:500;color:#ffe29a}#mv .cm-p .sel i{width:20px;height:20px;border-color:#ffe29a}
+#mv canvas.tourne,canvas.tourne{cursor:none!important}

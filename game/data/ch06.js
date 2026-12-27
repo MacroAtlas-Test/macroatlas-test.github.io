@@ -92,6 +92,7 @@ o c | Des commandes qui s’effondrent pendant trois trimestres :: Quelques trim
 o l | De nouvelles machines installées année après année :: L’accumulation de capital, comme à Forgédon.
 o c | Un mois de panique à la Bourse :: Beaucoup de bruit, peu de temps.
 ? num calcul | Calcule la **tendance** de cette année.
+rappel: Les cinq années précédentes : 100, 104, 98, 96, 102 | Cette année : 94
 rep: ECO.tendance5(D.cycle)
 dec: 0
 piege: 99 :: Tu as mis l’année en cours (94) dans la moyenne. On prend seulement les cinq années **précédentes**.
@@ -99,6 +100,7 @@ piege: 102 :: 102, c’est l’an dernier. Il faut la moyenne des cinq.
 piege: 500 :: C’est la somme. Il reste à diviser par 5.
 sol: \((100 + 104 + 98 + 96 + 102) \div 5 = 500 \div 5 = 100\).
 ? num calcul | Calcule la **fluctuation** de cette année, \(f = Y - Y^{struc}\).
+rappel: \(Y = 94\) : la production de cette année | \(Y^{struc} = 100\) : la tendance (question 2)
 rep: ECO.fluctuation(D.cycleNow, ECO.tendance5(D.cycle))
 dec: 0
 piege: 6 :: Le signe compte ! On est **sous** la tendance.
@@ -123,6 +125,7 @@ piege: 6.3 :: 6,33, c’est l’écart en points d’indice. Il reste à diviser
 indice: (110,41 − 104,08) ÷ 110,41.
 sol: \(6{,}33 \div 110{,}41 \approx 5{,}7\,\%\). Rapporté à la tendance, on trouverait 6,1 %. Les deux sont justes : il faut toujours dire **par quoi** on divise.
 ? qcm interp | Il est 17 h 50. Que doit écrire Nadia ?
+rappel: Production : 94 ; tendance : 100 (question 2) | Fluctuation : −6 (question 3)
 + « Récession » : la ville produit 6 % de moins que sa tendance. Et comme la passoire est en retard, le vrai trou est peut-être un peu plus grand :: Oui. Si la ville grandissait un peu, sa vraie tendance est au-dessus de 100. L’écart mesuré est alors trop optimiste.
 - « Une pause » : 94, c’est presque 100 :: Six pour cent de la production d’une ville, ce sont des milliers de salaires.
 - « La ruine » : la tendance s’est effondrée :: La tendance vaut 100, comme avant. Les machines et les savoir-faire sont toujours là.
@@ -183,7 +186,7 @@ sora {sad} [-]: Il est mort. Il y a huit jours.
 ~ 1.8
 @ duo sora anatole
 anatole {sad} [main_epaule]: Ah.
-~ 0.6
+~ 1.6
 *! anatole va gauche
 * anatole geste depose
 # tictac 0
@@ -333,6 +336,7 @@ En emploi, aujourd’hui | \(N\) | 90 500 personnes
 Calculer le taux de chômage avant et après, compter les **personnes** derrière les pourcentages, et ne plus jamais confondre **points** et **pourcents**.
 --- travail
 ? num calcul | Quel était le taux de chômage **avant** la crise ?
+rappel: Population active : 100 000 personnes | En emploi avant la crise : 95 000 | \(u = \dfrac{L - N}{L}\)
 rep: ECO.chomage(D.salim.laborForce, D.salim.before) * 100
 unite: %
 dec: 1
@@ -340,18 +344,21 @@ piege: 5.3 :: Tu as divisé par les personnes en emploi. On divise par **toute**
 piege: 95 :: 95 %, c’est la part de ceux qui **ont** un travail.
 sol: \((100\,000 - 95\,000) \div 100\,000 = 5\,\%\).
 ? num calcul | Et **aujourd’hui** ?
+rappel: Population active : toujours 100 000 | En emploi aujourd’hui : 90 500 | \(u = \dfrac{L - N}{L}\)
 rep: ECO.chomage(D.salim.laborForce, D.salim.after) * 100
 unite: %
 dec: 1
 piege: 10.5 :: Tu as divisé par 90 500. On divise par \(L = 100\,000\).
 sol: \((100\,000 - 90\,500) \div 100\,000 = 9{,}5\,\%\).
 ? num calcul | De combien de **points** le chômage a-t-il augmenté ?
+rappel: Avant la crise : 5 % (question 1) | Aujourd’hui : 9,5 % (question 2)
 rep: (ECO.chomage(D.salim.laborForce, D.salim.after) - ECO.chomage(D.salim.laborForce, D.salim.before)) * 100
 unite: points
 dec: 1
 piege: 90 :: +90 %, c’est la hausse **relative** : 9,5 est presque deux fois 5. En points, on fait une soustraction.
 sol: \(9{,}5 - 5 = 4{,}5\) points.
 ? num calcul | Combien de personnes ont perdu leur emploi ?
+rappel: En emploi avant la crise : 95 000 | En emploi aujourd’hui : 90 500
 rep: D.salim.before - D.salim.after
 unite: personnes
 dec: 0
@@ -363,6 +370,7 @@ sol: \(95\,000 - 90\,500 = 4\,500\) personnes. Vérifie : 4,5 % de 100 000, c’
 - Un ancien monteur qui a arrêté de chercher, découragé :: Il **sort** de la population active. Il n’a toujours pas de travail, mais la statistique ne le voit plus.
 - Anatole, gardien de la tour :: Il travaille. Même si l’horloge fait presque tout.
 ? num modele | Le mois suivant, **1 000** chômeurs découragés cessent de chercher. Personne n’a été embauché. Quel est le nouveau taux ?
+rappel: Aujourd’hui : 9 500 chômeurs sur 100 000 actifs (question 2) | Celui qui ne cherche plus ne compte plus dans la population active
 rep: ECO.chomage(99000, 90500) * 100
 unite: %
 dec: 1
@@ -371,6 +379,7 @@ piege: 8.5 :: Tu as bien 8 500 chômeurs, mais il faut diviser par 99 000.
 indice: \(L = 99\,000\), \(N = 90\,500\).
 sol: \(8\,500 \div 99\,000 \approx 8{,}6\,\%\). Le taux **baisse**, et pourtant personne n’a retrouvé de travail. Un bon chiffre peut cacher une mauvaise nouvelle.
 ? qcm interp | *Le Quart* titre : « Le chômage augmente de 4,5 % ». Que réponds-tu ?
+rappel: Avant : 5 % ; aujourd’hui : 9,5 % (questions 1 et 2)
 + De 4,5 **points**. En pourcentage, il a presque doublé : +90 % :: Exactement. De 5 à 9,5, l’écart est de 4,5 points, et \(4{,}5 \div 5 = 90\,\%\).
 - C’est exact :: Si le chômage de 5 % augmentait « de 4,5 % », il vaudrait 5,2 %. Presque rien.
 - Il fallait écrire « 9,5 points » :: 9,5 %, c’est le **niveau**, pas la hausse.
@@ -495,6 +504,7 @@ but: Math.abs(a - 98) < 0.3
 repere: a=98
 sol: Le croisement glisse vers la **gauche** et vers le **bas** : moins de production, moins d’inflation.
 ? num calcul | Lis sur le graphique la production de **court terme** après le choc.
+rappel: La demande a reculé de 104 à 98 (question 2) | Départ : production 100, inflation 2 %
 plot: oada a=98
 rep: ECO.oada.equilibre(D.oada, 98, 2).Y
 dec: 0
@@ -503,6 +513,7 @@ piege: 100 :: 100, c’est la production de **long terme**. Regarde le croisemen
 piege: 98 :: 98, c’est la position de la courbe de demande, pas le croisement.
 sol: La production tombe à 97 et l’inflation à 0,5 %. La demande a reculé de 6, la production « seulement » de 3 : la baisse de l’inflation a amorti une partie du choc.
 ? num calcul | Et à **long terme**, quand les prix et les anticipations se sont ajustés, à combien revient la production ?
+rappel: À court terme : production 97, inflation 0,5 % (question 3) | L’offre de long terme est verticale, à 100
 plot: oada a=98 pa=-1
 rep: ECO.oada.equilibre(D.oada, 98, -1).Y
 dec: 0

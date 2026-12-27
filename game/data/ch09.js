@@ -34,13 +34,15 @@ diapos: D9 p. 3-9
 fiches: 9 9.1 9.1.1 9.1.2 9.1.3
 statut: conforme | exacte | 1 | oui
 --- aller ville:aetheris | Rejoins Aetheris-Fédéral | La capitale, au centre de la carte.
---- scene at=0,-17,0 mireille=-1.7,1.1 remi=1.9,3 jeanne=0.4,3.4 cache=jeanne sora=0.2,-6 mus=capitale jour=10
+--- scene at=0,-17,0 mireille=-1.7,1.1,0.9 remi=1.9,3 jeanne=0.4,3.4 cache=jeanne sora=0.2,-6 mus=capitale jour=10
 @ large
 * mireille tient compte
+* mireille absorbe bas
 ~ 1
 mireille {serious} [note] >loin: Un pain, deux œufs, une orange : un écu vingt. Hier, c’était un écu **quatorze**.
 * remi porte
 *! remi va 1.4,1.2
+* mireille remarque 0.35
 remi {happy} [porte_]: Bonjour, madame Mireille ! Quelle belle journée !
 mireille {smirk} [regarde_montre]: Belle, mais chère. Tout augmente !
 * remi lache
@@ -89,6 +91,7 @@ Construire l’équilibre **structurel** étage par étage, puis calculer l’é
 # On ajoute la prévision du moment : on calcule l’équilibre de court terme
 indice: d’abord ce qui dure, ensuite ce qui bouge.
 ? num calcul | Quelle est l’inflation **structurelle** ? (\(DA(\pi_n) = Y_n\))
+rappel: \(Y = 104 - 2\pi\) : la demande agrégée | \(Y_n = 100\) : la production structurelle
 rep: ECO.oada.piN(D.oada, 104)
 unite: %
 dec: 0
@@ -100,6 +103,7 @@ jetons: \bar\pi ; \lambda ; DA(\pi_t) ; Y_n ; N_n
 indice: ce qu’on attendait, plus la surprise.
 sol: L’inflation dépend de la demande… qui dépend de l’inflation. On cherche le nombre qui se répond à lui-même.
 ? num calcul | Emil annonce \(\bar\pi = 1\,\%\). Quelle sera l’inflation **réalisée** ?
+rappel: \(Y = 104 - 2\pi\) : la demande agrégée | \(\pi = \pi^a + 0{,}5\,(Y - Y_n)\) : l’offre de court terme, avec \(Y_n = 100\) | \(\pi^a = 1\,\%\) : tout le monde croit la prévision d’Emil
 rep: ECO.oada.equilibre(D.oada, 104, 1).pi
 unite: %
 dec: 1
@@ -108,11 +112,13 @@ piege: 1 :: Ce serait vrai si la prévision se réalisait.
 indice: \(\pi = 1 + 0{,}5\,(104 - 2\pi - 100)\), donc \(2\pi = 3\).
 sol: \(\pi = 1{,}5\,\%\). Emil s’est trompé d’un demi-point.
 ? num calcul | Et la production ?
+rappel: \(Y = 104 - 2\pi\) : la demande agrégée | \(\pi = 1{,}5\,\%\) : l’inflation réalisée (question 4)
 rep: ECO.oada.equilibre(D.oada, 104, 1).Y
 dec: 0
 piege: 104 :: 104, c’est la constante de la demande. Il faut retirer \(2\pi\).
 sol: \(104 - 2 \times 1{,}5 = 101\). Un peu au-dessus de la normale : la surprise d’inflation a fait produire davantage.
 ? curseur meca | Aide Emil : règle sa prévision pour qu’elle se **réalise exactement**.
+rappel: Avec une prévision de 1 %, l’inflation a été de 1,5 % (question 4) | L’inflation structurelle : 2 % (question 2)
 plot: oada pa=1
 param: pa | 0 | 5 | 0.25 | 1 | Prévision πᵃ | %
 but: Math.abs(pa - 2) < 0.13
@@ -173,17 +179,20 @@ plot: oada a=106 a0=106
 Calculer la prévision rationnelle, puis voir ce qui se passe quand la demande, ou l’offre, **surprend**.
 --- travail
 ? num calcul | Quelle inflation un prévisionniste rationnel annonce-t-il ? (\(106 - 2\pi^a = 100\))
+rappel: \(106 - 2\pi\) : la demande prévue pour l’an prochain | 100 : la production structurelle prévue
 rep: ECO.oada.piN(D.oada, 106)
 unite: %
 dec: 0
 piege: 6 :: \(106 - 100 = 6\), puis on divise par 2.
 sol: \(\pi^a = 3\,\%\).
 ? num calcul | Tout se passe comme prévu. Quelle est la production ?
+rappel: \(Y = 106 - 2\pi\) : la demande | \(\pi^a = 3\,\%\) : la prévision (question 1)
 rep: ECO.oada.equilibre(D.oada, 106, 3).Y
 dec: 0
 piege: 106 :: Il faut retirer \(2\pi = 6\).
 sol: \(106 - 2 \times 3 = 100 = Y_n\). La prévision se réalise, et la production est à son niveau structurel. **Information parfaite.**
 ? num calcul | Surprise n° 1 : la demande est en fait \(Y = 108 - 2\pi\). Tout le monde attendait 3 %. Quelle est l’inflation ?
+rappel: 3 % : la prévision de la question 1 | \(\pi = \pi^a + 0{,}5\,(Y - Y_n)\) : l’offre de court terme, avec \(Y_n = 100\)
 rep: ECO.oada.equilibre(D.oada, 108, 3).pi
 unite: %
 dec: 1
@@ -191,6 +200,7 @@ piege: 4 :: 4 %, c’est là où l’on ira **ensuite**, quand les prévisions a
 indice: \(\pi = 3 + 0{,}5\,(108 - 2\pi - 100)\), donc \(2\pi = 7\).
 sol: 3,5 %, et une production de 101. La demande a surpris : plus d’activité **et** plus d’inflation que prévu.
 ? num calcul | Surprise n° 2 : la demande est bien \(106 - 2\pi\), mais la production structurelle n’est que de **98**. Quelle est la production ?
+rappel: \(\pi^a = 3\,\%\) : la prévision de la question 1 | \(\pi = \pi^a + 0{,}5\,(Y - Y_n)\) : l’offre de court terme, avec maintenant \(Y_n = 98\)
 rep: ECO.oada.equilibre(D.oada, 106, 3, 98).Y
 dec: 0
 piege: 98 :: On n’y est pas encore : les prévisions étaient fondées sur 100.
@@ -208,11 +218,13 @@ o d | Les ménages reprennent confiance d’un seul coup :: Encore la demande.
 - Toutes : il suffit d’y croire :: Emil avait annoncé 1 %. On a eu 1,5 %.
 - Aucune : prévoir est impossible :: On vient d’en trouver une.
 ? num modele | Quelle constante faudrait-il dans la demande, \(Y = {?} - 2\pi\), pour que **5 %** soit une prévision rationnelle ?
+rappel: \(Y_n = 100\) : la production structurelle | Une prévision rationnelle : la demande à ce niveau d’inflation est égale à \(Y_n\) (question 1)
 rep: 100 + 2 * 5
 dec: 0
 piege: 105 :: Il faut \(100 + 2 \times 5\).
 sol: 110. Or la demande est à 104, peut-être 106. Pour que « 5 % » devienne vrai, il faudrait que quelqu’un **pousse la demande** jusqu’à 110.
 ? qcm interp | Qui peut pousser la demande jusque-là ?
+rappel: Il faudrait une demande \(Y = 110 - 2\pi\) (question 7) | Aujourd’hui : 104, peut-être 106
 + La banque centrale, si elle baisse ses taux :: … Voilà exactement ce qu’on demande à Jeanne.
 - Personne :: Une banque centrale le peut, un gouvernement aussi.
 - Emil, en changeant de crayon :: Il a essayé.
@@ -277,17 +289,20 @@ plot: impulsions
 Résoudre le même choc dans les trois régimes d’anticipations, lire les **fonctions d’impulsion**, et découvrir ce que la politique monétaire peut (et ne peut pas) faire.
 --- travail
 ? num calcul | Dans les trois films, l’histoire finit au même endroit. Quelle est l’inflation de **long terme** ?
+rappel: \(Y = 110 - 2\pi\) : la demande après la relance | 100 : la production structurelle, qui ne bouge pas
 rep: ECO.oada.piN(D.oada, 110)
 unite: %
 dec: 0
 sol: \(110 - 2\pi = 100\), donc \(\pi_\infty = 5\,\%\).
 ? num calcul | **Film 1.** Tout le monde savait. Quelle est la production, dès la première période ?
+rappel: \(Y = 110 - 2\pi\) | 5 % : l’inflation de long terme (question 1), que tout le monde attend déjà
 rep: ECO.oada.equilibre(D.oada, 110, 5).Y
 dec: 0
 piege: 110 :: Ils attendent déjà 5 % : \(110 - 2 \times 5\).
 piege: 103 :: 103, c’est le film où le choc est une **surprise**.
 sol: 100. Rien. Les prix ont tout absorbé avant même le premier coup de pioche.
 ? num calcul | **Film 2.** Personne ne savait : on attendait 2 %. Quelle est l’inflation, la première période ?
+rappel: \(Y = 110 - 2\pi\) : la demande après la relance | \(\pi = \pi^a + 0{,}5\,(Y - 100)\) : l’offre de court terme, avec \(\pi^a = 2\,\%\)
 rep: ECO.oada.equilibre(D.oada, 110, 2).pi
 unite: %
 dec: 1
@@ -295,10 +310,12 @@ piege: 7 :: Tu as oublié que la demande baisse avec l’inflation.
 indice: \(2\pi = 2 + 0{,}5 \times 10 = 7\).
 sol: \(\pi = 3{,}5\,\%\).
 ? num calcul | **Film 2**, suite. Quelle est la production, la première période ?
+rappel: \(Y = 110 - 2\pi\) | \(\pi = 3{,}5\,\%\) (question 3)
 rep: ECO.oada.equilibre(D.oada, 110, 2).Y
 dec: 0
 sol: \(110 - 7 = 103\). La surprise a fait travailler tout le monde un peu plus. **Une** période. Ensuite, les gens corrigent : (5 % ; 100).
 ? num calcul | **Film 3.** À la deuxième période, les gens attendent ce qu’ils viennent de voir, 3,5 %. Quelle est l’inflation ?
+rappel: 3,5 % : l’inflation de la première période (question 3) | \(Y = 110 - 2\pi\) et \(\pi = \pi^a + 0{,}5\,(Y - 100)\)
 rep: ECO.oada.equilibre(D.oada, 110, 3.5).pi
 unite: %
 dec: 2
@@ -325,6 +342,7 @@ o f | Un choc de demande **parfaitement anticipé** augmente la production. :: R
 o v | À long terme, un choc de demande ne change que les prix. :: C’est la **dichotomie classique**.
 o f | Une bonne politique monétaire peut augmenter durablement \(Y_n\). :: La monnaie est **neutre** à long terme. Elle peut stabiliser, pas enrichir.
 ? qcm interp | Fabien demande : « Et si on recommence la surprise **tous les ans** ? »
+rappel: La surprise n’agit qu’**une** période (question 4) | Ensuite : 5 % d’inflation, et une production revenue à 100
 + Les gens apprennent. Il faudrait des surprises de plus en plus grosses, et l’inflation finirait par être la seule à progresser :: On ne surprend pas quelqu’un tous les ans. Il finit par t’attendre à la porte.
 - Excellente idée : 3 % de production en plus chaque année :: Regarde le film 1 : une surprise attendue ne fait plus rien.
 - C’est interdit par la constitution :: Pas encore. Mais Milton Friedman l’avait proposé !
@@ -368,6 +386,7 @@ fiches: 9.2.2
 statut: conforme (DA ne se déplace pas, D9 p. 33) | exacte | 1 | oui
 --- aller lieu:audience | Entre au Palais des audiences | À l’est de la place. Une délégation est arrivée ce matin.
 --- scene lieu=audience aurore=juge klara=temoin1 maya=temoin2 lucio=bancG0 sora=0,6.8 mus=important
+* aurore devant
 # son maillet
 aurore {serious} [table]: L’Assemblée est ouverte. Les gens de Solyra ont demandé la parole. Asseyez-vous, monsieur. Non, **sur** le banc.
 lucio {smirk} [-]: Pardon ! À la mine, on s’assied par terre.
@@ -397,6 +416,7 @@ o p | La mer recouvre un dixième des terres d’une région :: Elles ne reviend
 o t | Une grève bloque les ports pendant trois semaines :: Puis les bateaux repartent.
 o p | Une technique permet de souder deux fois plus vite :: On ne la désapprendra pas.
 ? num calcul | **Choc A.** Quelle est l’inflation l’année où l’énergie est chère ?
+rappel: \(Y = 104 - 2\pi\) : la demande agrégée | \(\pi = \pi^a + 0{,}5\,(Y - 100) + 2\) : l’offre, avec \(\pi^a = 2\,\%\) ; le +2 est le choc
 rep: ECO.oada.equilibre(D.oada, 104, 2, 100, 2).pi
 unite: %
 dec: 0
@@ -404,18 +424,21 @@ piege: 4 :: Tu as ajouté tout le choc (+2) à l’inflation. La baisse de la de
 indice: \(\pi = 2 + 0{,}5\,(104 - 2\pi - 100) + 2\), donc \(2\pi = 6\).
 sol: 3 %, et la production tombe à 98. **Plus** d’inflation, **moins** d’activité. L’année suivante, retour à (2 % ; 100).
 ? num calcul | **Choc B**, la première année : \(Y_n\) vaut maintenant 96, mais on attendait encore 2 %. Quelle est la production ?
+rappel: \(Y = 104 - 2\pi\) : la demande agrégée | \(\pi = 2 + 0{,}5\,(Y - 96)\) : l’offre, avec \(\pi^a = 2\,\%\) et \(Y_n = 96\)
 rep: ECO.oada.equilibre(D.oada, 104, 2, 96).Y
 dec: 0
 piege: 96 :: On y arrivera l’année suivante. Pour l’instant, les gens attendaient encore 2 %.
 indice: \(\pi = 2 + 0{,}5\,(104 - 2\pi - 96)\), donc \(2\pi = 6\).
 sol: \(Y = 98\), avec 3 % d’inflation. Regarde bien : c’est **exactement le même point** que le choc A !
 ? num calcul | **Choc B**, à long terme : quelle est l’inflation, quand tout le monde a compris ?
+rappel: \(Y = 104 - 2\pi\) : la demande agrégée | \(Y_n = 96\) : la nouvelle production structurelle | La première année : 3 % et 98 (question 3)
 rep: ECO.oada.piN(D.oada, 104, 96)
 unite: %
 dec: 0
 piege: 2 :: La demande n’a pas bougé, mais la production structurelle, si : \(104 - 2\pi = 96\).
 sol: \(\pi = 4\,\%\), et \(Y = 96\). Cette fois, on ne revient pas.
 ? num calcul | **Choc C**, la première année : \(Y_n = 104\), et l’on attendait 2 %. Quelle est l’inflation ?
+rappel: \(Y = 104 - 2\pi\) : la demande agrégée | \(\pi = 2 + 0{,}5\,(Y - 104)\) : l’offre, avec \(\pi^a = 2\,\%\) et \(Y_n = 104\)
 rep: ECO.oada.equilibre(D.oada, 104, 2, 104).pi
 unite: %
 dec: 0
@@ -426,6 +449,7 @@ sol: 1 %, avec une production de 102. À long terme : 0 % et 104. Le progrès fa
 - Elle se déplace à gauche :: Personne n’a changé ses envies d’achat. C’est la capacité de produire qui a changé.
 - Elle devient verticale :: Ça, c’est au plancher de zéro. Demande à Jeanne.
 ? qcm interp | Le premier jour, la présidente voit : inflation 3 %, production 98. Que doit-elle comprendre ?
+rappel: Choc A, transitoire : 3 % et 98, puis retour à 2 % et 100 (question 2) | Choc B, permanent : 3 % et 98 aussi, puis 4 % et 96 (questions 3 et 4)
 + Qu’on ne peut pas encore savoir si le choc est passager ou définitif : il faut regarder sa **cause**, pas seulement le tableau de bord :: Voilà pourquoi ses deux rapports se contredisent. Même symptôme, deux maladies.
 - Qu’il faut relancer très fort :: Si le choc est permanent, on ne gagnera que de l’inflation.
 - Qu’il faut freiner très fort :: Si le choc est passager, on ajoutera du chômage pour rien.
@@ -506,6 +530,7 @@ but: Math.abs(pa - 5) < 0.2
 repere: pa=5
 sol: L’**OACT**, vers le haut. L’OALT ne bouge pas : ils n’ont touché à aucune usine. Seulement aux têtes.
 ? num calcul | Jeanne **tient** ses taux. Quelle est l’inflation ? (\(\pi = 5 + 0{,}5\,(104 - 2\pi - 100)\))
+rappel: 5 : l’inflation que tout le monde attend | \(104 - 2\pi\) : la demande si Jeanne tient ses taux | 100 : la production structurelle
 rep: ECO.oada.equilibre(D.oada, 104, 5).pi
 unite: %
 dec: 1
@@ -513,20 +538,24 @@ piege: 5 :: La prévision ne se réalise pas toute seule. Il lui manque la deman
 piege: 7 :: Il reste à diviser par 2 : \(2\pi = 7\).
 sol: \(2\pi = 7\), donc \(\pi = 3{,}5\,\%\). La prévision est **démentie**.
 ? num calcul | Et la production, si elle tient ?
+rappel: \(Y = 104 - 2\pi\) : la demande agrégée | \(\pi = 3{,}5\,\%\) (question 3)
 rep: ECO.oada.equilibre(D.oada, 104, 5).Y
 dec: 0
 sol: \(104 - 7 = 97\). Voilà le prix de la fermeté : trois points d’activité, donc des emplois.
 ? num calcul | Jeanne **cède** et baisse ses taux : \(DA'\) : \(Y = 110 - 2\pi\). Quelle est l’inflation ?
+rappel: \(\pi = 5 + 0{,}5\,(Y - 100)\) : l’offre, avec 5 % d’inflation attendue | Si elle tient ses taux : 3,5 % (question 3)
 rep: ECO.oada.equilibre(D.oada, 110, 5).pi
 unite: %
 dec: 0
 piege: 3.5 :: C’était avec l’ancienne demande. Prends \(110 - 2\pi\).
 sol: \(2\pi = 10\), donc \(\pi = 5\,\%\). Exactement ce qui était « prévu ».
 ? num calcul | Et la production, si elle cède ?
+rappel: \(Y = 110 - 2\pi\) | \(\pi = 5\,\%\) (question 5)
 rep: ECO.oada.equilibre(D.oada, 110, 5).Y
 dec: 0
 sol: \(110 - 10 = 100\). Personne ne perd son emploi. Et le Cercle a l’air d’avoir **raison**.
 ? qcm interp | Dans quel cas la prévision se réalise-t-elle vraiment ?
+rappel: Si Jeanne tient : 3,5 % d’inflation, production 97 (questions 3 et 4) | Si Jeanne cède : 5 % d’inflation, production 100 (questions 5 et 6)
 + Seulement si la banque centrale cède : la prophétie a besoin d’un **complice** :: C’est la prophétie auto-réalisatrice. Le Cercle ne voit pas l’avenir. Il oblige quelqu’un d’autre à le fabriquer.
 - Toujours : il suffit que les gens y croient :: S’ils y croient et que Jeanne tient, on obtient 3,5 %, pas 5 %.
 - Jamais : une prévision n’a aucun effet :: 97, ce n’est pas « aucun effet ».
@@ -610,6 +639,7 @@ Autre scénario | **déflation** | \(\pi = -2\,\%\)
 Calculer ce que l’inflation prend à Mireille et ce qu’elle donne à Rémi, trouver qui d’autre gagne ou perd, puis comprendre pourquoi la baisse des prix est encore plus dangereuse.
 --- travail
 ? num calcul | Après un an à 5 %, que vaut la retraite de Mireille, en écus d’**avant** ?
+rappel: Retraite de Mireille : 24 000 écus par an, fixe
 rep: ECO.reel(24000, 0.05)
 unite: écus
 dec: 0
@@ -618,6 +648,7 @@ piege: 22800 :: Tu as retiré 5 %. Il faut **diviser** par 1,05.
 piege: 25200 :: C’est ce qu’il lui faudrait pour garder son niveau de vie.
 sol: \(24\,000 \div 1{,}05 \approx 22\,857\) écus. Elle a perdu 1 143 écus sans que personne n’ait touché à son compte.
 ? num calcul | Quel est le taux d’intérêt **réel** de Rémi ?
+rappel: \(r = i - \pi\) | Sa dette est au taux fixe de 3 % | Inflation : 5 %
 rep: ECO.fisher(3, 5)
 unite: %
 dec: 0
@@ -625,6 +656,7 @@ piege: 2 :: Attention au signe : 3 − 5.
 piege: 8 :: On **retire** l’inflation.
 sol: \(r = i - \pi = 3 - 5 = -2\,\%\). Sa banque le paie pour qu’il emprunte. Enfin, elle ne l’avait pas **voulu**.
 ? num calcul | Dans un an, il devra 103 000 écus. Que vaudra cette dette, en écus d’**avant** ?
+rappel: 103 000 : les 100 000 écus empruntés, plus 3 % d’intérêts | Les prix auront monté de 5 %
 rep: 100000 * 1.03 / 1.05
 unite: écus
 dec: 0
@@ -639,6 +671,7 @@ o p | Une famille qui a prêté ses économies à taux fixe :: Créancier **net*
 o p | Un ouvrier dont le salaire est revu une fois par an :: Il court derrière les prix. C’est la rigidité nominale.
 o g | Un État très endetté à taux fixe :: Sa dette pèse moins lourd. C’est tentant. On en reparlera à Port-Créance.
 ? num modele | Théophile garde ses billets dans un matelas. Quel est leur **rendement réel** avec 5 % d’inflation ?
+rappel: \(r = i - \pi\) | Des billets à la maison rapportent \(i = 0\,\%\)
 rep: ECO.fisher(0, 5)
 unite: %
 dec: 0
@@ -646,6 +679,7 @@ piege: 0 :: Le billet affiche toujours « 10 », mais il achète moins.
 piege: 5 :: C’est une **perte**.
 sol: \(0 - 5 = -5\,\%\). C’est la **taxe inflationniste** : un impôt que personne n’a voté. *(La diapositive D9 p. 38 parle d’un « coût de \(-\pi\) » : \(-\pi\) est le rendement, le coût est \(+\pi\).)*
 ? num calcul | Changement de scénario : les prix **baissent** de 2 %. Quel est maintenant le taux réel de Rémi ?
+rappel: \(r = i - \pi\) | Sa dette est au taux fixe de 3 % | Avec 5 % d’inflation, son taux réel était de −2 % (question 2)
 rep: ECO.fisher(3, -2)
 unite: %
 dec: 0
@@ -752,11 +786,13 @@ plot: oada a=110 pa=5 a0=110
 Calculer le prix d’un point d’inflation en moins, puis comparer une promesse que l’on **croit** et une promesse que l’on ne croit pas.
 --- travail
 ? num calcul | Quel a été le **ratio de sacrifice** américain ?
+rappel: \(SR = \dfrac{\text{cumul des excès de chômage}}{\text{baisse de l’inflation}}\) | Chômage en trop, cumulé : 10,4 points | Inflation : 12,5 % en 1980, 3,9 % en 1984
 rep: ECO.sacrifice(10.4, 12.5, 3.9)
 dec: 2
 piege: 0.83 :: Tu as divisé dans l’autre sens. Le chômage en haut, l’inflation en bas.
 sol: \(10{,}4 \div (12{,}5 - 3{,}9) = 10{,}4 \div 8{,}6 \approx 1{,}21\). Chaque point d’inflation en moins a coûté 1,21 point de chômage, cumulé sur quatre ans.
 ? num calcul | À ce prix, combien de points de chômage cumulés pour passer de 5 % à 2 % ?
+rappel: Ratio de sacrifice : 1,21 point de chômage par point d’inflation (question 1)
 rep: 3 * 10.4 / 8.6
 unite: points
 dec: 1
@@ -764,16 +800,19 @@ tol: 0.06
 piege: 2.5 :: Tu as divisé 3 par 1,21. Il faut **multiplier**.
 sol: \(3 \times 1{,}21 \approx 3{,}6\) points.
 ? num calcul | **Annonce crédible.** La demande passe à \(104 - 2\pi\), et tout le monde attend déjà 2 %. Quelle est la production ?
+rappel: Tout le monde attend 2 %, et l’inflation est de 2 % | \(\pi = \pi^a + 0{,}5\,(Y - 100)\) : l’offre de court terme
 rep: ECO.oada.equilibre(D.oada, 104, 2).Y
 dec: 0
 sol: 100. L’inflation tombe à 2 % tout de suite, et **personne** n’a perdu son emploi. Le miracle s’appelle la confiance.
 ? num calcul | **Annonce non crédible.** Personne n’y croit : on attend toujours 5 %. Quelle est l’inflation, la première année ?
+rappel: \(Y = 104 - 2\pi\) : la demande freinée | \(\pi = \pi^a + 0{,}5\,(Y - 100)\) : l’offre, avec \(\pi^a = 5\,\%\)
 rep: ECO.oada.equilibre(D.oada, 104, 5).pi
 unite: %
 dec: 1
 piege: 2 :: 2 %, c’est l’objectif. On n’y est pas encore.
 sol: \(2\pi = 5 + 2\), donc 3,5 %. Et la production tombe à 97. Tu reconnais ce point ? C’est celui de la « prévision de trop ».
 ? num calcul | L’année d’après, on attend 3,5 %. Quelle est l’inflation ?
+rappel: 3,5 % : l’inflation de la première année (question 4) | \(Y = 104 - 2\pi\) et \(\pi = \pi^a + 0{,}5\,(Y - 100)\)
 rep: ECO.oada.equilibre(D.oada, 104, 3.5).pi
 unite: %
 dec: 2
@@ -868,33 +907,39 @@ but: Math.abs(pi - 2) < 0.13
 repere: pi=2
 sol: \(\pi = 2\). Tu avais promis zéro. Tu viens de mentir, un peu. C’était **tentant**.
 ? num calcul | Combien valait ta perte si tu avais tenu parole (\(\pi^a = 0\), \(\pi = 0\)) ?
+rappel: Perte : \(L = \tfrac12\pi^2 + \tfrac12\,(y - 4)^2\) | \(y = \pi - \pi^a\) : seule la surprise fait produire
 rep: ECO.barro.loss(0, 0, 4)
 dec: 0
 piege: 16 :: N’oublie pas le ½ devant le carré.
 sol: \(\tfrac12 \times 0 + \tfrac12 \times (0 - 4)^2 = 8\).
 ? num calcul | Et avec la surprise (\(\pi^a = 0\), \(\pi = 2\)) ?
+rappel: Perte : \(L = \tfrac12\pi^2 + \tfrac12\,(y - 4)^2\) | \(y = \pi - \pi^a\) | En tenant parole, la perte était de 8 (question 2)
 rep: ECO.barro.loss(2, 0, 4)
 dec: 0
 piege: 2 :: Tu as oublié la seconde moitié : \(y = 2\), il manque encore 2 pour arriver à 4.
 sol: \(\tfrac12 \times 4 + \tfrac12 \times (2 - 4)^2 = 2 + 2 = 4\). Deux fois mieux. Une fois.
 ? trou modele | Quelle est ta règle de décision, pour n’importe quelle attente ? (On annule la dérivée de la perte.)
+rappel: Perte : \(L = \tfrac12\pi^2 + \tfrac12\,(y - 4)^2\) | \(y = \pi - \pi^a\)
 formule: \pi^*_t = \frac{[\tilde y] + [\pi^a_t]}{[2]}
 jetons: \tilde y ; \pi^a_t ; 2 ; Y_n ; 4\pi
 indice: vérifie : avec \(\pi^a = 0\) et \(\tilde y = 4\), on doit trouver 2.
 sol: \(\pi - 0 + (\pi - \pi^a - \tilde y) = 0\), donc \(2\pi = \tilde y + \pi^a\).
 ? num calcul | Deuxième partie. Victor n’est plus naïf : il attend **2 %**. Que choisis-tu ?
+rappel: Ta règle de décision : \(\pi = \dfrac{\tilde y + \pi^a}{2}\) (question 4) | \(\tilde y = 4\) : l’écart de production visé
 rep: ECO.barro.best(2, 4)
 unite: %
 dec: 0
 piege: 2 :: S’il attend 2 et que tu fais 2, tu ne surprends personne.
 sol: \((4 + 2) \div 2 = 3\,\%\). Encore un cran au-dessus. Et Victor le note.
 ? num calcul | Victor sait maintenant comment tu raisonnes. Quelle inflation attend-il pour ne **jamais** se tromper ? (\(\pi^a = \frac{4 + \pi^a}{2}\))
+rappel: 4 : l’écart de production visé, \(\tilde y\) | Ta règle de décision : \(\pi = \dfrac{4 + \pi^a}{2}\) (question 4)
 rep: ECO.barro.equilibre(4).pi
 unite: %
 dec: 0
 piege: 2 :: Avec 2, tu choisirais 3 : il se tromperait encore.
 sol: \(2\pi^a = 4 + \pi^a\), donc \(\pi^a = 4\,\%\). Et ta meilleure réponse est alors… 4 %.
 ? num calcul | Quelle est ta perte, à la fin ? (\(\pi^a = 4\), \(\pi = 4\), \(y = 0\))
+rappel: Perte : \(L = \tfrac12\pi^2 + \tfrac12\,(y - 4)^2\) | 4 % : l’inflation à laquelle Victor ne se trompe jamais (question 6)
 rep: ECO.barro.equilibre(4).loss
 dec: 0
 piege: 8 :: Il y a deux moitiés : \(\tfrac12 \times 16 + \tfrac12 \times 16\).
@@ -912,6 +957,7 @@ indice: on commence par la fin. Comme quand on prépare un voyage à partir de l
 # Depuis 2008 : taux à zéro, achats de titres, stabilité financière, transition verte
 indice: la confiance, la trahison, la facture, le calme, les nouvelles questions.
 ? qcm interp | Quelle est la morale du jeu ?
+rappel: Parole tenue : perte 8 (question 2). Surprise, une seule fois : 4 (question 3) | Quand tout le monde a compris : 16 (question 7)
 + On perd à cause de la **tentation**, même avec de bonnes intentions. Il faut donc s’attacher les mains : c’est l’incohérence temporelle :: Ulysse au mât du navire. Il ne se méfie pas des sirènes. Il se méfie de **lui**.
 - Les banquiers centraux sont malhonnêtes :: Tu viens de mentir au premier coup. Tu te sens malhonnête ?
 - Il ne faut jamais faire de promesse :: Il faut en faire peu, et se donner les moyens de les tenir.

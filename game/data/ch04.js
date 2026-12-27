@@ -22,13 +22,17 @@ fiches: 4.1 4.1.1 4.1.3
 statut: conforme | exacte | 1 | oui
 --- aller lieu:mara | Va voir la chercheuse Mara, à Idéon | Son laboratoire est au sud du grand jardin rond.
 --- scene lieu=mara mara=x1 sora=0,5.6 mus=etude2 jour=21.5
-* mara loupe 3
+* mara devant microscope
+* mara tient table
+* mara absorbe
 @ large
 ~ 1.4
-*! sora va -3.6,2.4
-mara {tired} [non]: Pas maintenant ! Je compte mes cellules. Si je lève la tête, je dois tout recommencer.
+*! sora va -4.4,2.6
+mara {tired} [-]: Pas maintenant ! Je compte mes cellules. Si je lève la tête, je dois tout recommencer.
 sora [ecoute]: Je peux attendre.
 ~ 0.9
+* mara lache
+* mara remarque 0.42
 mara {happy} [victoire]: **Quarante et une !** Ça marche ! … Oh, pardon. Je ne vous avais pas {vu|vue}.
 sora {happy} [salut]: Je m’appelle {nom}. C’est Maren, de Forgédon, qui m’envoie.
 mara {tender} [serre_main]: Moi, c’est Mara. Je cherche un médicament contre une maladie grave, la fièvre grise. Ça fait onze ans que je cherche. Et ce soir, pour la première fois, ça marche !
@@ -54,6 +58,7 @@ o n | Le théorème de Pythagore :: Il sert depuis 2 500 ans, et il n’est touj
 o r | Une heure de travail de Mara :: Elle ne peut pas être dans deux laboratoires à la fois.
 o n | Un logiciel :: On le copie sans l’enlever à personne.
 ? num calcul | Si l’on ne vend que **1 million** de doses, quel est le coût moyen d’une dose ?
+rappel: Recherche, payée une seule fois : 900 millions d’écus | Fabrication : 10 écus par dose | \(C_M = \dfrac{\bar C}{Y} + c\)
 rep: ECO.coutMoyen(900, 10, 1)
 unite: écus
 dec: 0
@@ -61,12 +66,14 @@ piege: 900 :: Tu as oublié les 10 écus de fabrication.
 piege: 10 :: 10, c’est le coût **marginal** : le coût d’une dose de plus. Il faut aussi partager la recherche.
 sol: \(900 \div 1 + 10 = 910\) écus la dose.
 ? num calcul | Et avec **10 millions** de doses ?
+rappel: Recherche : 900 millions ; fabrication : 10 écus par dose | \(C_M = \dfrac{\bar C}{Y} + c\) | Avec 1 million de doses : 910 écus (question 2)
 rep: ECO.coutMoyen(900, 10, 10)
 unite: écus
 dec: 0
 piege: 91 :: Tu as divisé aussi les 10 écus. Eux, on les paie à **chaque** dose.
 sol: \(900 \div 10 + 10 = 100\) écus. La recherche est la même : on la partage entre dix fois plus de malades.
 ? qcm modele | Que fait le coût moyen quand les ventes augmentent ? Déplace le point.
+rappel: 1 million de doses : 910 écus la dose (question 2) | 10 millions de doses : 100 écus (question 3) | 10 écus : fabriquer une dose de plus
 plot: cm prix=120 q=10
 + Il baisse et se rapproche du coût marginal, sans jamais l’atteindre @ q=28 :: Oui : \(\bar C / Y\) devient minuscule, mais il en reste toujours un peu. C’est la signature d’un bien-idée.
 - Il augmente : produire plus coûte plus @ q=5 :: Le coût **total** augmente. Le coût **moyen**, lui, baisse.
@@ -106,7 +113,7 @@ statut: conforme | exacte | 1 | oui
 --- aller npc:mara | Retrouve Mara dans son laboratoire | Elle dort peu. Elle est sûrement déjà debout.
 --- scene lieu=mara mara=x2 sora=2.4,4 mus=science jour=9.5
 * mara boit
-mara {happy} [tableau]: J’ai imaginé un pays très simple. Mille habitants : neuf cents fabriquent des objets, et cent cherchent des idées.
+mara {happy} [compte]: J’ai imaginé un pays très simple. Mille habitants : neuf cents fabriquent des objets, et cent cherchent des idées.
 sora {smirk} [pense]: Et personne ne se repose ?
 mara {smirk} [hausse]: C’est un modèle ! On simplifie.
 *! mara va x3
@@ -130,23 +137,27 @@ jetons: K_t ; \delta ; Y_t
 indice: le nombre d’idées trouvées par chercheur, fois le nombre de chercheurs.
 sol: \(\tau\) est le taux de découverte par chercheur, \(L_{a,t} = s_R L_t\) le nombre de chercheurs.
 ? num calcul | Combien de nouvelles idées la ville trouve-t-elle la première année ? (\(\rho = 0{,}02\))
+rappel: \(\Delta A = \rho \times s_R \times L\) | Population \(L = 1\,000\) ; chercheurs : 10 %, donc 100 personnes
 rep: 0.02 * 0.1 * 1000
 unite: idées
 dec: 0
 piege: 20 :: Tu as pris toute la population. Seuls 10 % sont chercheurs : 100 personnes.
 sol: \(0{,}02 \times 100 = 2\) idées.
 ? num calcul | Quel est alors le taux de croissance du stock d’idées, \(g_A = \Delta A / A\) ?
+rappel: \(\Delta A = 2\) idées nouvelles (question 2) | Stock d’idées au départ : \(A_0 = 100\)
 rep: ECO.romer.path(D.romer, 0)[0].g * 100
 unite: % par an
 dec: 0
 sol: \(2 \div 100 = 2\,\%\) la première année.
 ? num calcul | À long terme, \(g_A^* = n = 1\,\%\). Quel est le niveau du stock d’idées sur ce sentier, pour \(L = 1\,000\) ?
+rappel: \(A^* = \dfrac{\rho\, s_R\, L}{g_A^*}\) | \(\rho = 0{,}02\) ; \(s_R = 10\,\%\) | \(\rho\, s_R\, L = 2\) idées par an (question 2)
 rep: ECO.romer.aStarSimple(D.romer)
 unite: idées
 dec: 0
 piege: 2 :: Il faut encore diviser par \(g_A^* = 0{,}01\).
 sol: \(A^* = \dfrac{0{,}02 \times 0{,}1 \times 1\,000}{0{,}01} = 200\) idées.
 ? qcm meca | On double la part des chercheurs, de 10 % à 20 %. Que devient la croissance **à long terme** ? Regarde.
+rappel: À long terme : \(g_A^* = n = 1\,\%\) | \(A^* = \dfrac{\rho\, s_R\, L}{g_A^*}\) : 200 idées avec 10 % de chercheurs (question 4)
 plot: romer sR=0.1
 + Elle accélère d’abord, puis revient à \(n = 1\,\%\) @ sR=0.2 :: La façade de la Fondation ment : l’effet sur la **croissance** est temporaire. Il reste un effet sur le **niveau**.
 - Elle double pour toujours @ sR=0.4 :: Regarde la fin de la courbe : elle retourne toujours vers 1 %.
@@ -218,17 +229,20 @@ Repère du cours : un médicament type | production 6,2 % du prix, distribution 
 Comprendre pourquoi l’imitation **chasse** l’inventeur, à quoi sert un brevet, et ce que ce brevet **coûte** aux malades.
 --- travail
 ? num calcul | Quel est le coût moyen d’une dose pour Mara, avec 10 millions de doses ?
+rappel: Recherche : 900 millions, payés par Mara | Fabrication : 10 écus par dose | \(C_M = \dfrac{\bar C}{Y} + c\) (mission 4.1)
 rep: ECO.coutMoyen(900, 10, 10)
 unite: écus
 dec: 0
 sol: \(900/10 + 10 = 100\) écus. À 120 écus, elle gagne 20 écus par dose.
 ? num calcul | Mara doit s’aligner sur les 40 écus de Calque. Combien gagne-t-elle, ou perd-elle, **par dose** ? (mets le signe)
+rappel: Coût moyen de Mara : 100 écus par dose (question 1) | Fabrication seule : 10 écus
 rep: 40 - ECO.coutMoyen(900, 10, 10)
 unite: écus
 dec: 0
 piege: 30 :: 30, c’est le gain de **Calque** : 40 − 10. Mara, elle, doit aussi rembourser sa recherche.
 sol: \(40 - 100 = -60\) écus par dose. Plus elle soigne, plus elle se ruine.
 ? qcm meca | Quelle condition permet à un imitateur de chasser l’inventeur ?
+rappel: Prix de Calque : 40 écus ; coût de fabrication : 10 écus | Coût moyen de Mara, recherche comprise : 100 écus (question 1)
 + \(c \le p < C_M\) : un prix au-dessus du coût marginal, mais au-dessous du coût moyen de l’inventeur :: Oui. Calque peut vivre à 40 écus. Mara, non.
 - \(p > C_M\) : un prix au-dessus du coût moyen :: À ce prix-là, l’inventeur survit : c’est la condition \(c < C_M \le p^*\).
 - \(p < c\) : un prix au-dessous du coût marginal :: Même Calque perdrait de l’argent sur chaque dose.
@@ -238,6 +252,7 @@ o s | Avec un brevet, une malade ne peut pas payer 120 écus, alors que la dose 
 o d | Sans brevet, plus aucun laboratoire ne finance de recherche sur la fièvre grise. :: Le traitement suivant ne sera jamais trouvé, et personne ne saura ce qui manque.
 o s | Un logiciel coûte cher, alors qu’une copie de plus ne coûte rien. :: Encore un prix très au-dessus du coût marginal.
 ? num calcul | Dans le médicament type du cours, quelle part du prix n’est **ni** production **ni** distribution ?
+rappel: Production : 6,2 % du prix ; distribution : 10,2 % | Recherche : 40,3 % ; marge : 43,3 %
 rep: 100 - 6.2 - 10.2
 unite: % du prix
 dec: 1
@@ -311,17 +326,20 @@ o n | Ambre et Cobalt inventent le même capteur en même temps. :: C’est un d
 o p | Un théorème sert à dix mille ingénieurs. :: Le stock d’idées \(A\) rend toute la recherche plus efficace.
 o n | Cent équipes courent après le même brevet, une seule gagne. :: Quatre-vingt-dix-neuf efforts sont en partie perdus.
 ? num calcul | Avec \(\lambda = 0{,}5\), on **quadruple** le nombre de chercheurs. Par combien les découvertes sont-elles multipliées ?
+rappel: \(\Delta A = \rho\, A^{\phi}\, L_a^{\lambda}\) : \(L_a\) est le nombre de chercheurs | \(\lambda = 0{,}5\) : il y a des doublons
 rep: Math.pow(4, 0.5)
 dec: 0
 piege: 4 :: Ce serait vrai sans doublons (\(\lambda = 1\)).
 sol: \(4^{0{,}5} = 2\). Quatre fois plus de chercheurs, seulement deux fois plus de découvertes.
 ? num calcul | Quel est le taux de croissance de long terme, \(g_A^* = \dfrac{\lambda\, n}{1 - \phi}\) ?
+rappel: \(\lambda = 0{,}5\) : les doublons entre chercheurs | \(n = 1\,\%\) : la croissance de la population | \(\phi = 0{,}5\) : l’appui sur les idées passées
 rep: ECO.romer.gStar(D.romer2) * 100
 unite: % par an
 dec: 1
 piege: 0.5 :: Tu as calculé \(\lambda n\). Il faut encore diviser par \(1 - \phi = 0{,}5\).
 sol: \(\dfrac{0{,}5 \times 1}{1 - 0{,}5} = 1\) % par an.
 ? num calcul | On publie mieux les résultats : \(\phi\) passe à **0,75**. Et maintenant ?
+rappel: \(g_A^* = \dfrac{\lambda\, n}{1 - \phi}\) | \(\lambda = 0{,}5\) et \(n = 1\,\%\) ne changent pas | Avec \(\phi = 0{,}5\) : 1 % par an (question 3)
 rep: ECO.romer.gStar(Object.assign({}, D.romer2, { knowledge: 0.75 })) * 100
 unite: % par an
 dec: 1
@@ -389,6 +407,7 @@ Avoirs nets à l’étranger | \(F\) | −200 (le pays est endetté)
 Prédire le sens des flux de capitaux, calculer un **compte courant**, puis expliquer pourquoi la réalité contredit la prédiction.
 --- travail
 ? num calcul | Sans échanges avec l’extérieur, quel serait le taux \(r^{AUT}\) du pays émergent ?
+rappel: \(\dfrac{r^{AUT}+\delta}{r^w+\delta} = \left(\dfrac{k^w}{k^{AUT}}\right)^{1-\alpha}\) | \(k^w = 4\), \(k^{AUT} = 1\), \(\alpha = 0{,}5\) | \(r^w = 5\,\%\) : le taux mondial ; \(\delta = 5\,\%\) : l’usure
 rep: ECO.ouverte.rAut(D.capitaux) * 100
 unite: %
 dec: 0
@@ -397,16 +416,19 @@ piege: 10 :: Tu as multiplié seulement \(r^w\) par 2. C’est \(r^w + \delta = 
 indice: \((4/1)^{0{,}5} = 2\), donc \(r^{AUT} + 5 = 2 \times (5 + 5)\).
 sol: \(r^{AUT} + 5 = 20\), donc \(r^{AUT} = 15\,\%\). Une machine y rapporte trois fois plus qu’ailleurs.
 ? qcm meca | On ouvre les frontières. Que font les capitaux ? Déplace le point.
+rappel: Dans le pays émergent, une machine rapporte 15 % (question 1) | Dans le reste du monde : 5 %
 plot: pmk k=1
 + Ils entrent, jusqu’à ce que le rendement local tombe à 5 % @ k=4 :: Oui : l’argent va là où il rapporte le plus. En arrivant, il fait baisser ce rendement.
 - Ils sortent du pays émergent @ k=0.6 :: Pourquoi quitter un placement à 15 % pour un placement à 5 % ? *(La diapositive D4 p. 33 contient d’ailleurs une erreur de signe : un rendement local plus élevé **attire** les capitaux.)*
 - Ils ne bougent pas @ k=1 :: Avec 10 points d’écart, ils ont de bonnes raisons de voyager.
 ? num calcul | Calcule le compte courant du pays, \(CC = NX + r^w F\).
+rappel: \(NX = -30\) : les exportations nettes | \(F = -200\) : la dette envers l’étranger | \(r^w = 5\,\%\), soit 0,05
 rep: ECO.ouverte.compteCourant(-30, 0.05, -200)
 dec: 0
 piege: -20 :: Attention au signe : \(0{,}05 \times (-200) = -10\). Le pays **paie** des intérêts.
 sol: \(-30 + 0{,}05 \times (-200) = -30 - 10 = -40\). Le pays reçoit 40 de capitaux étrangers.
 ? num calcul | Combien peut-il donc **investir**, \(I = S - CC\) ?
+rappel: \(S = 100\) : l’épargne du pays | \(CC = -40\) : le compte courant (question 3)
 rep: ECO.ouverte.investissement(100, -40)
 dec: 0
 piege: 60 :: Moins par moins fait plus : \(100 - (-40)\).

@@ -10,6 +10,21 @@ Site de révision en français pour **Analyse économique : Macroéconomie** (HE
 
 Aucune connexion Internet ni serveur n'est nécessaire : les formules (MathJax), les graphiques, la 3D et les musiques sont fournis dans le dossier. La progression est enregistrée dans le navigateur.
 
+## Version 23 (caméra, scènes, contacts, rappels, calculatrice)
+
+L'histoire, les textes dits, les corrigés et les musiques n'ont pas changé. Les voix de ta version « v22 (voix corrigées) » servent de base.
+
+- **Caméra à la souris** : pendant qu'on tourne la vue, le curseur disparaît et reste sur place.
+- **Sprint vu de derrière** : les mains ne balaient plus que 10 à 15 cm de gauche à droite, au lieu de 30 à 37.
+- **Cinématiques** : une personne absorbée par son travail reste tournée vers lui jusqu'au moment où elle remarque le joueur. Celle qui écrit, tape ou examine quelque chose est placée devant une vraie table, avec l'objet visible.
+- **Contacts entre personnes** : la main se pose sur la vraie surface du corps (épaule, main, dos), doigts repliés au contact. On marche vraiment jusqu'à l'autre avant de le toucher. Dans la moitié des scènes, le geste se faisait dans le vide.
+- **Contacts avec les objets** : paumes à plat sur les caisses et les colis, poignée de valise relevée, chaises tirées vers les tables, hauteur d'assise rectifiée.
+- **Questions** : les graphiques qui changent avec la réponse choisie ne se chevauchent plus. Un encadré « Rappel » donne l'origine des chiffres dans les questions qui en avaient besoin.
+- **Portes** : l'image ne se fige plus au passage.
+- **Calculatrice** : ce qu'on tape s'insère à l'endroit touché dans le calcul. La touche « exp » fonctionne.
+
+Limites : pendant une étreinte, les manches des gros manteaux s'écrasent encore l'une contre l'autre sur 2 à 5 cm. La fluidité dépend de l'appareil.
+
 ## Version 22 (voix, dialogues en marchant, corps, contacts)
 
 L'histoire, les questions, les corrigés, les textes et les musiques n'ont pas changé.

@@ -20,7 +20,7 @@
   MV.course = () => { if (MV._c) return MV._c; const data = window.COURS_DATA || [], bank = window.EXAM_BANK || { qcm: [], open: [] }; return (MV._c = { data, by: Object.fromEntries(data.map(p => [p.id, p])), bank }); };
 
   /* ================= état ================= */
-  const settings0 = () => ({ music: 0.55, sfx: 0.7, voice: true, voiceRate: 1, textSpeed: 'normal', auto: true, quality: 'high', day: 'auto', mouseSens: 1, mouseCam: 'libre', fontScale: 1, reduce: false, guide: true });
+  const settings0 = () => ({ music: 0.55, sfx: 0.7, voice: true, voiceRate: 1, textSpeed: 'normal', auto: true, quality: 'high', day: 'auto', mouseSens: 1, mouseCam: 'glisser', mouseV: 2, fontScale: 1, reduce: false, guide: true });
   const fresh = () => ({
     v: MV.VERSION, name: 'Sora', pron: 'f', look: null, created: Date.now(), updated: Date.now(), played: 0, sandbox: false,
     region: 'lumina', world: null, started: false,
@@ -35,7 +35,7 @@
   const read = n => parse(ls.get(NS + 'slot-' + n));
   MV.slot = (parse(ls.get(NS + 'index')) || {}).current || 1;
   const old = () => { /* réglages de l’ancienne version (volumes, graphismes) : repris une seule fois, les anciennes parties ne sont ni lues ni effacées */ for (let n = 1; n <= 6; n++) { const o = parse(ls.get('macroverse-slot-' + n)); if (o && o.settings) return o.settings; } return null; };
-  MV.settings = Object.assign(settings0(), parse(ls.get(NS + 'settings')) || old() || {});
+  { const lu = parse(ls.get(NS + 'settings')) || old() || {}; /* v23 : la caméra tourne tant que le clic est tenu ; l’ancien réglage par défaut (souris capturée) est remplacé une fois */ if (lu.mouseV !== 2) { delete lu.mouseCam; lu.mouseV = 2; } MV.settings = Object.assign(settings0(), lu); }
   if (!['high', 'eco', 'mini', '2d'].includes(MV.settings.quality)) MV.settings.quality = 'high';
   if (!MV.settings.v18) { MV.settings.auto = true; MV.settings.v18 = 1; } /* l’ancien bouton ⏸ des cinématiques coupait la lecture automatique pour toujours */
   MV.saveSettings = () => ls.set(NS + 'settings', JSON.stringify(MV.settings));

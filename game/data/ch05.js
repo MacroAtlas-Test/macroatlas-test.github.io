@@ -82,12 +82,14 @@ dec: 0
 piege: 26 :: Racines d’abord : 5 + 1.
 sol: \((5 + 1)^2 = 36\). Le même bien-être ! Avec \(\sigma = 2\), plus de consommation **compense** la nature perdue.
 ? num calcul | Maintenant, avec \(\sigma = 0{,}5\), la formule devient \(U = \dfrac{1}{1/C + 1/E}\). Calcule la **situation 2** (25 ; 1).
+rappel: Situation 2 : \(C = 25\) et \(E = 1\) | Situation 1 (16 ; 4), avec cette formule : 3,2 | Avec \(\sigma = 2\), les deux situations valaient 36 (questions 2 et 3)
 rep: ECO.ces(25, 1, 0.5)
 dec: 2
 piege: 36 :: 36, c’était avec \(\sigma = 2\).
 indice: 1 ÷ (0,04 + 1).
 sol: \(1 \div 1{,}04 \approx 0{,}96\), contre 3,2 dans la situation 1. Cette fois, rien ne compense : le bien-être s’écroule.
 ? curseur modele | Fais glisser \(\sigma\) jusqu’à ce que les deux points donnent **le même** bien-être.
+rappel: Situation 1 : \(C = 16\), \(E = 4\) | Situation 2 : \(C = 25\), \(E = 1\)
 plot: ces
 param: sig | 0.3 | 3 | 0.1 | 0.6 | Élasticité de substitution σ |
 but: Math.abs(ECO.ces(25,1,sig) - ECO.ces(16,4,sig)) < 0.05
@@ -154,6 +156,7 @@ Prix du minerai aujourd’hui | \(p_t\) | 100 écus ; \(\rho = 5\,\%\)
 Comprendre la **règle d’Hotelling**, puis trouver l’innovation nécessaire pour que le revenu par tête continue de croître.
 --- travail
 ? num calcul | Selon la règle d’Hotelling, à quel prix le minerai doit-il se vendre **l’an prochain** pour que Klara soit indifférente entre extraire maintenant ou attendre ?
+rappel: Prix aujourd’hui : \(p_t = 100\) écus | \(\rho = 5\,\%\) : ce que rapporte un placement | \(\dfrac{p_{t+1}}{p_t} = 1 + \rho\)
 rep: ECO.hotelling(100, 0.05, 1)
 unite: écus
 dec: 0
@@ -164,6 +167,7 @@ sol: \(100 \times (1 + 0{,}05) = 105\) écus. Garder du minerai sous terre doit 
 - Elle attend :: Attendre rapporterait 2 %, vendre et placer rapporterait 5 %.
 - Elle ne change rien :: Elle n’est indifférente que si le prix monte exactement de 5 %.
 ? num calcul | Quel progrès technique minimum \(g_A\) faut-il pour que le revenu par tête ne **baisse pas** ? \(g_A = \dfrac{\phi\,(p + n)}{\beta}\)
+rappel: \(\phi = 0{,}15\) : la part de la ressource | \(\beta = 0{,}60\) : la part du travail | \(p = 2{,}88\,\%\) : le prélèvement ; \(n = 1{,}12\,\%\) : la population
 rep: ECO.ressource.gAmin(D.ressource, 0.0288) * 100
 unite: % par an
 dec: 1
@@ -171,6 +175,7 @@ piege: 0.72 :: Tu as oublié la population : elle aussi doit se partager la ress
 indice: 0,15 × (2,88 + 1,12) ÷ 0,60.
 sol: \(0{,}15 \times 4 \div 0{,}60 = 1\) % par an. En dessous, Solyra s’appauvrit.
 ? num calcul | La direction veut accélérer : \(p = 6{,}88\,\%\). Quelle innovation faudrait-il maintenant ?
+rappel: \(g_A = \dfrac{\phi\,(p + n)}{\beta}\) | \(\phi = 0{,}15\), \(\beta = 0{,}60\), \(n = 1{,}12\,\%\) | Avec \(p = 2{,}88\,\%\) : 1 % par an (question 3)
 rep: ECO.ressource.gAmin(D.ressource, 0.0688) * 100
 unite: % par an
 dec: 1
@@ -250,12 +255,14 @@ Taux d’actualisation social | \(\rho\) | 1 % ou 4 %
 Comprendre l’**actualisation**, mesurer son effet, et voir que le choix de \(\rho\) n’est pas un simple calcul.
 --- travail
 ? num calcul | Avec \(\rho = 1\,\%\), combien vaut aujourd’hui un dommage de 100 qui arrivera dans 50 ans ?
+rappel: \(\text{valeur} = \dfrac{X}{(1+\rho)^t}\)
 rep: ECO.actualise(100, 0.01, 50)
 dec: 1
 piege: 50 :: Tu as retiré 1 % × 50 = 50 %. Mais c’est une croissance **composée**, à l’envers.
 indice: 100 ÷ 1,01^50.
 sol: \(100 \div 1{,}01^{50} \approx 60{,}8\).
 ? num calcul | Et avec \(\rho = 4\,\%\) ?
+rappel: \(\text{valeur} = \dfrac{X}{(1+\rho)^t}\), avec \(X = 100\) et \(t = 50\) ans | Avec \(\rho = 1\,\%\) : 60,8 (question 1)
 rep: ECO.actualise(100, 0.04, 50)
 dec: 1
 piege: -100 :: Composée, pas additionnée : 100 ÷ 1,04^50.
@@ -270,6 +277,7 @@ plot: actu rho=4
 - Maximiser uniquement le bien-être de l’année en cours :: Ce serait un \(\rho\) infini.
 - Garder le PIB constant pour toujours :: Le modèle parle de **bien-être**, avec l’environnement dedans.
 ? qcm meca | Dans la mine, que se passe-t-il si \(\rho\) augmente ?
+rappel: Règle d’Hotelling (mission 5.2) : garder du minerai doit rapporter autant qu’un placement, \(\dfrac{p_{t+1}}{p_t} = 1 + \rho\)
 + On extrait plus vite :: C’est le lien avec Hotelling : plus on est impatient, moins on laisse sous terre.
 - On extrait moins vite :: C’est l’inverse : préférer le présent, c’est vider plus vite.
 - Rien : \(\rho\) ne concerne que le climat :: C’est le même \(\rho\) dans la règle d’Hotelling.
@@ -336,11 +344,13 @@ Progrès technique | \(\bar g_{A,t} = g_{A,t} - \gamma T_t\) | \(\gamma = 0{,}00
 Calculer le réchauffement et les dommages, montrer qu’ils **accélèrent**, puis ajouter les deux externalités oubliées.
 --- travail
 ? num calcul | Quelle est la température (au-dessus du niveau préindustriel) pour 2 500 unités de carbone accumulé ?
+rappel: \(T = \beta \times \text{carbone accumulé}\) | \(\beta = 0{,}0018\)
 rep: ECO.climat.temperature(D.climat, 2500)
 unite: °C
 dec: 1
 sol: \(0{,}0018 \times 2\,500 = 4{,}5\) °C.
 ? num calcul | Quelle part de la production est alors **perdue** ? (calcule \(1 - D\))
+rappel: \(D = \dfrac{1}{1+\theta_1T^{\theta_2}}\) : la part qui reste | \(T = 4{,}5\) °C (question 1) | \(\theta_1 = 0{,}002384\) ; \(\theta_2 = 2\)
 rep: (1 - ECO.climat.damage(D.climat, 4.5)) * 100
 unite: %
 dec: 1
@@ -349,6 +359,7 @@ piege: 95.4 :: 95,4 %, c’est ce qui **reste**. On cherche la part perdue.
 indice: \(\theta_1T^2 = 0{,}002384 \times 20{,}25 \approx 0{,}0483\).
 sol: \(D = 1/1{,}0483 \approx 0{,}954\). On perd environ **4,6 %** de la production, chaque année.
 ? num calcul | Et si la température double, à **9 °C** ?
+rappel: \(D = \dfrac{1}{1+\theta_1T^{\theta_2}}\), avec \(\theta_1 = 0{,}002384\) et \(\theta_2 = 2\) | À 4,5 °C, on perdait 4,6 % (question 2)
 rep: (1 - ECO.climat.damage(D.climat, 9)) * 100
 unite: %
 dec: 1
@@ -360,6 +371,7 @@ sol: \(\theta_1 \times 81 \approx 0{,}193\), donc \(D \approx 0{,}838\) : on per
 - Parce qu’on ne peut pas diviser par une température :: On peut très bien. C’est le résultat qui est absurde.
 - Ce n’est pas impossible : le climat rend riche :: Une formule peut être bien recopiée et fausse. Il faut toujours essayer une valeur simple.
 ? num calcul | Avec \(T = 3\) °C, quel est le nouveau taux d’**usure du capital**, \(\delta_t\) ?
+rappel: \(\delta_t = \delta_0 + \delta_1T_t\) | \(\delta_0 = 7\,\%\) : l’usure normale ; \(\delta_1 = 0{,}01\) : un point de plus par degré
 rep: ECO.climat.depreciation(D.climat, 3) * 100
 unite: % par an
 dec: 0
@@ -435,12 +447,14 @@ Repère du cours : Covid-19 | activité −30 à −40 % sur un trimestre | émi
 Choisir et chiffrer les **outils** d’une politique environnementale, comprendre les limites de la décroissance, et résoudre le problème du **passager clandestin**.
 --- travail
 ? num calcul | De combien doit être la **taxe pigouvienne** pour que la mine paie le vrai coût de chaque tonne ?
+rappel: Produire une tonne coûte 40 écus à la mine | Chaque tonne cause 15 écus de dommage aux autres
 rep: ECO.pigou(D.pigou).tax
 unite: écus par tonne
 dec: 0
 piege: 55 :: 55, c’est le coût **total** pour la société. La taxe ajoute seulement la partie que la mine ne paie pas.
 sol: La taxe vaut le dommage : 15 écus. Le coût privé (40) devient égal au coût social (55). On dit qu’on **internalise** l’externalité.
 ? num calcul | Avec cette taxe, le prix passe à 55. Quelle quantité est alors vendue ? (\(p = 100 - q\))
+rappel: 55 : 40 écus de production + 15 écus de taxe (question 1) | Aujourd’hui, sans taxe : 60 tonnes à 40 écus
 rep: 100 - 55
 unite: tonnes
 dec: 0
@@ -459,6 +473,7 @@ dec: 0
 piege: 4 :: Attention au signe : elle paie plus qu’elle ne reçoit.
 sol: \(2 - 6 = -4\). Seule, elle perd. Alors chacune attend que les autres commencent : c’est le **passager clandestin**.
 ? num calcul | Et si les **dix** régions agissent ensemble, quel est le gain net de chacune ?
+rappel: Chaque effort coûte 6 à la région qui le fait | Il rapporte 2 à **chacune** des 10 régions | Seule, une région perdait 4 (question 4)
 rep: ECO.clandestin(D.clandestin).together
 dec: 0
 sol: \(10 \times 2 - 6 = 14\). Tout le monde gagne beaucoup, à condition que tout le monde joue.

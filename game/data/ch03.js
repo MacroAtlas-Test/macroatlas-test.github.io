@@ -85,17 +85,20 @@ dec: 1
 piege: 2 :: Tu as divisé dans l’autre sens : une part est toujours comprise entre 0 et 1.
 sol: \(100 \div 200 = 0{,}5\). L’autre moitié rémunère le capital : \(\alpha = \dfrac{r^kK}{PY} = 0{,}5\). Dans les données américaines du 20e siècle, trois choses sont à peu près **constantes** : ces parts, le rendement du capital, et le taux de croissance du PIB par tête.
 ? num calcul | Calcule l’**état stationnaire** : \(\tilde k^* = \left(\dfrac{s}{n+g+\delta}\right)^{\frac{1}{1-\alpha}}\)
+rappel: \(s = 20\,\%\) : l’épargne | \(n = 1\,\%\), \(g = 2\,\%\), \(\delta = 7\,\%\) : population, progrès technique, usure. Ensemble : 0,10 | \(\alpha = 0{,}5\) (question 3)
 rep: ECO.solow.kStar(D.solow)
 dec: 1
 piege: 2 :: Tu as trouvé 0,2 ÷ 0,1 = 2. Il reste l’exposant : 1 ÷ (1 − 0,5) = 2.
 indice: 0,20 ÷ 0,10, puis au carré.
 sol: \(\left(\dfrac{0{,}20}{0{,}10}\right)^2 = 2^2 = 4\). C’est le niveau d’avant-guerre. Et \(\tilde y^* = \sqrt 4 = 2\).
 ? qcm meca | Après la guerre, \(\tilde k = 2{,}56\). Que se passe-t-il ? Essaie sur le graphique.
+rappel: Avant la guerre : \(\tilde k^* = 4\), l’état stationnaire (question 4) | La guerre a détruit 36 % du capital : \(4 \times 0{,}64 = 2{,}56\)
 plot: solow s=0.2 k=2.56
 + L’investissement dépasse l’usure : le capital se reconstitue vers 4 @ k=3.6 :: Oui. À gauche de \(\tilde k^*\), la courbe verte est au-dessus de la rouge : on construit plus vite que ça ne s’use.
 - L’usure dépasse l’investissement : la ville continue de s’effondrer @ k=1.6 :: Regarde les deux courbes à 2,56 : l’investissement vaut 0,32 et l’usure 0,256.
 - Forgédon reste bloquée à 2,56 @ k=2.56 :: Ce serait un état stationnaire, mais il n’y en a qu’un, à 4.
 ? num calcul | Le capital par travailleur efficace croît alors de **2,43 %** par an. Quel est le taux de croissance du PIB **par tête**, \(g_y = g + \alpha\, g_{\tilde k}\) ?
+rappel: \(g = 2\,\%\) : le progrès technique | \(\alpha = 0{,}5\) : la part du capital | \(\tilde k\) remonte de 2,56 vers 4 (question 5)
 rep: ECO.solow.gy(D.solow, 2.56) * 100
 unite: % par an
 dec: 2
@@ -126,8 +129,8 @@ maren {smirk} [non]: Pas toute seule ! Il faut mettre de côté vingt pour cent 
 tomas {serious} [pense] >tous: Dans mon village, quand on produisait plus, on faisait plus d’enfants. Ici, vous achetez des machines. C’est ça, la différence.
 @ gros leo
 leo {serious} [oui] >maren: D’accord, j’ai compris. Mais ça prend vingt ans, maman… J’en aurai trente-neuf !
-maren {tender} [soupire]: Je sais.
 *! maren va leo
+maren {tender} [soupire]: Je sais.
 maren {determined} [main_epaule]: J’ai une idée pour aller plus vite. Mais elle ne va plaire à personne.
 --- suite
 + rel maren 1
@@ -140,8 +143,12 @@ fiches: 3.1.18 3.1.19 3.1.20 3.1.21
 statut: conforme | exacte | 1 | oui
 --- aller npc:maren | Retrouve Maren sur le chantier | Elle fait le tour des ateliers. Suis la lumière au sol.
 --- scene lieu=ateliers maren=x1 tomas=x3 sora=0,5 mus=usines
-* tomas marteau 2
+* tomas devant
+* tomas tient marteau
+* tomas absorbe
 *! sora va maren
+* tomas lache
+* tomas remarque 0.5
 maren {serious} [explique] >tous: Voilà mon idée. Aujourd’hui, on épargne vingt pour cent de ce qu’on produit. Passons à **trente** ! On aura plus de machines, plus vite.
 tomas {worried} [essuie]: Trente ? Mais il restera combien, pour vivre ?
 maren {tired} [compte]: Septante pour cent. Moins de viande, et pas de chaussures neuves pendant deux hivers.
@@ -160,21 +167,25 @@ Autres paramètres | \(\alpha = 0{,}5\) | \(n + g + \delta = 0{,}10\)
 Distinguer l’effet sur le **niveau** et l’effet sur la **croissance**, puis suivre la **consommation** : d’abord, plus tard, et par tête.
 --- travail
 ? num calcul | Le jour où l’on passe à 30 %, le capital n’a pas encore bougé (\(\tilde y = 2\)). Que devient la consommation \(\tilde c\) ?
+rappel: \(\tilde c = (1 - s)\,\tilde y\) : ce qui reste après l’épargne | \(\tilde y = 2\) et \(\tilde c = 1{,}6\) : la situation avec 20 % d’épargne
 rep: (1 - 0.3) * 2
 dec: 1
 piege: 1.6 :: 1,6 était la consommation avec 20 % d’épargne.
 piege: 0.6 :: 0,6, c’est l’épargne. On cherche ce qui **reste**.
 sol: \((1 - 0{,}3) \times 2 = 1{,}4\), contre 1,6 la veille. Le premier effet est un **sacrifice**.
 ? num calcul | Quel est le nouvel état stationnaire \(\tilde k^*\) ?
+rappel: \(\tilde k^* = \left(\frac{s}{n+g+\delta}\right)^{\frac{1}{1-\alpha}}\) | \(s\) passe à 0,30 ; \(n+g+\delta = 0{,}10\) | \(\alpha = 0{,}5\) : l’exposant vaut donc 2
 rep: ECO.solow.kStar(Object.assign({}, D.solow, { saving: 0.3 }))
 dec: 0
 piege: 6 :: Tu as multiplié 4 par 1,5. Mais il y a un exposant 2 : \((0{,}3/0{,}1)^2\).
 sol: \((0{,}30 / 0{,}10)^2 = 9\). Le capital fait plus que doubler, et \(\tilde y^* = 3\).
 ? num calcul | Et la nouvelle consommation stationnaire \(\tilde c^*\) ?
+rappel: \(\tilde k^* = 9\) (question 2), donc \(\tilde y^* = \sqrt 9 = 3\) | \(\tilde c^* = (1 - s)\,\tilde y^*\), avec \(s = 0{,}30\) | Avant : \(\tilde c^* = 1{,}6\)
 rep: ECO.solow.cStar(Object.assign({}, D.solow, { saving: 0.3 }))
 dec: 1
 sol: \(0{,}7 \times 3 = 2{,}1\), contre 1,6 avant. À long terme, on consomme **plus**, même en épargnant davantage.
 ? qcm meca | Quelle courbe est celle de la **consommation** ? Regarde les trajectoires avant de répondre.
+rappel: \(\tilde c\) avant : 1,6 | Le jour du changement : 1,4 (question 1) | À long terme : 2,1 (question 3)
 plot: epargne s1=0.3
 + Celle qui chute d’abord, puis dépasse son ancien niveau :: Oui : 1,6 → 1,4, puis elle remonte jusqu’à 2,1.
 - Celle qui saute vers le haut dès le premier jour :: Celle-là, c’est l’**investissement** : il passe de 0,4 à 0,6 d’un coup.
@@ -186,6 +197,7 @@ o t | Le PIB par tête croît plus vite que 2 %. :: Effet de **croissance** : il
 o t | La consommation est plus basse qu’avant. :: C’est le prix à payer pendant les premières années.
 o p | Le capital par travailleur efficace est plus grand. :: Il passe de 4 à 9.
 ? qcm interp | À long terme, avec 30 % d’épargne, à quelle vitesse grandit le PIB **par tête** ?
+rappel: Progrès technique : \(g = 2\,\%\) par an | À l’état stationnaire, \(\tilde k\) et \(\tilde y\) ne bougent plus
 + À 2 % par an, comme avant : c’est la vitesse du progrès technique :: Oui. L’épargne choisit la **hauteur** de la route. Le progrès technique choisit sa **pente**.
 - À 3 % par an, pour toujours :: Le rendement décroissant du capital finit toujours par freiner l’accélération.
 - À 0 % : on a atteint l’état stationnaire :: Zéro, c’est pour \(\tilde y\). Par tête, on multiplie encore par \(A_t\), qui croît de 2 %.
@@ -262,6 +274,7 @@ repere: s=0.5
 indice: regarde \(\tilde c^*\) dans l’encadré. Il monte, puis il redescend.
 sol: Le maximum est atteint pour \(s^{OR} = \alpha = 0{,}5\). C’est la **règle d’or**.
 ? num calcul | Combien vaut la consommation stationnaire avec \(s = 0{,}5\) ?
+rappel: \(\tilde k^* = \left(\frac{s}{n+g+\delta}\right)^{2}\), avec \(n+g+\delta = 0{,}10\) et \(\alpha = 0{,}5\) | \(\tilde y^* = \sqrt{\tilde k^*}\) | \(\tilde c^* = (1 - s)\,\tilde y^*\)
 rep: ECO.solow.cStar(Object.assign({}, D.solow, { saving: 0.5 }))
 dec: 1
 piege: 5 :: 5, c’est la production \(\tilde y^*\). Il faut encore retirer l’épargne.
@@ -269,16 +282,19 @@ piege: 25 :: 25, c’est le capital \(\tilde k^*\).
 indice: \(\tilde k^* = (0{,}5/0{,}1)^2\), puis la racine, puis × 0,5.
 sol: \(\tilde k^* = 25\), \(\tilde y^* = 5\), \(\tilde c^* = 0{,}5 \times 5 = 2{,}5\).
 ? num calcul | Et avec les 60 % du conseil ?
+rappel: \(\tilde k^* = (s/0{,}10)^2\), \(\tilde y^* = \sqrt{\tilde k^*}\), \(\tilde c^* = (1 - s)\,\tilde y^*\) | Avec 50 % d’épargne : \(\tilde c^* = 2{,}5\) (question 3)
 rep: ECO.solow.cStar(Object.assign({}, D.solow, { saving: 0.6 }))
 dec: 1
 piege: 6 :: 6, c’est la production. La consommation en est 40 %.
 sol: \(\tilde k^* = 36\), \(\tilde y^* = 6\), \(\tilde c^* = 0{,}4 \times 6 = 2{,}4\). Moins qu’avec 50 %, alors qu’on travaille avec **plus** de machines.
 ? tri interp | **Sous-épargne** ou **sur-épargne** ?
+rappel: La règle d’or est à \(s = 50\,\%\) (question 2)
 cat: a=📉 Sous-épargne | b=📈 Sur-épargne
 o a | \(s = 20\,\%\) : on consommerait plus à long terme en épargnant davantage. :: On est à gauche du sommet. Mais y aller demande un sacrifice aujourd’hui.
 o b | \(s = 60\,\%\) : on peut consommer plus dès aujourd’hui **et** plus tard. :: On est à droite du sommet. Baisser l’épargne ne coûte rien à personne.
 o a | Forgédon à 30 % :: 30 % est encore à gauche de 50 %.
 ? qcm interp | Maren doit-elle passer immédiatement à 50 % ?
+rappel: Forgédon épargne aujourd’hui 30 % (mission 3.2) | 50 % : le sommet, avec \(\tilde c^* = 2{,}5\) (question 3)
 + La règle d’or dit où est le sommet, pas s’il faut payer l’effort pour y monter :: Exactement. Entre 30 % et 50 %, les générations d’aujourd’hui perdent et celles de demain gagnent. C’est un **choix**, pas un calcul.
 - Oui, c’est obligatoire : c’est la règle « d’or » :: Son nom est trompeur. Elle compare des états de très long terme et oublie la route.
 - Non : il faut toujours épargner le moins possible :: En dessous de 50 %, on laisse de la consommation future sur la table.
@@ -342,6 +358,7 @@ Usure des machines, épargne, \(\alpha\) | \(\delta = 8\,\%\) | \(s = 20\,\%\) ;
 Chiffrer le choix de Léo, puis comprendre comment la **formation** fait croître toute une économie, et ce qui peut arrêter cette croissance.
 --- travail
 ? num calcul | Pendant ses quatre ans d’études, combien Léo **renonce-t-il** à gagner, au total ?
+rappel: À l’usine : 30 000 par an | Pendant ses études : 6 000 par an de bourse
 rep: ECO.etudes(D.leo).cost
 unite: écus
 dec: 0
@@ -349,17 +366,20 @@ piege: 120000 :: Tu as oublié la bourse : il touche quand même 6 000 par an.
 piege: 24000 :: C’est ce qu’il perd en **une seule** année.
 sol: \(4 \times (30\,000 - 6\,000) = 96\,000\). C’est le **coût d’opportunité** de ses études.
 ? num calcul | Après son diplôme, en combien d’années aura-t-il récupéré cette somme ?
+rappel: Somme à récupérer : 96 000 écus (question 1) | Avec le diplôme : 40 000 par an ; à l’usine : 30 000
 rep: ECO.etudes(D.leo).payback
 unite: ans
 dec: 1
 piege: 2.4 :: Tu as divisé par 40 000. Il gagne seulement 10 000 **de plus** qu’à l’usine.
 sol: \(96\,000 \div (40\,000 - 30\,000) = 9{,}6\) ans. Ensuite, chaque année est un gain.
 ? num calcul | Pour toute la ville, quel est le taux de croissance du capital humain, \(g_H = u - \delta_H\) ?
+rappel: \(u = 5\,\%\) : le temps passé à se former | \(\delta_H = 3\,\%\) : les savoirs qui se perdent
 rep: ECO.lucas.gH(D.lucas) * 100
 unite: % par an
 dec: 0
 sol: \(5 - 3 = 2\) % par an. Sur le sentier de croissance équilibrée, c’est aussi la croissance du PIB par tête. Cette fois, elle ne tombe pas du ciel : elle vient de l’**école**. La croissance est **endogène**.
 ? qcm meca | Forgédon décide de se former davantage : \(u\) passe de 5 % à 6 %. Que se passe-t-il ?
+rappel: \(g_H = u - \delta_H\) : avec \(u = 5\,\%\), on a trouvé 2 % (question 3) | On produit pendant le temps qui reste : \(1 - u\)
 + On produit un peu moins tout de suite, puis on grandit plus vite, pour toujours :: Oui. À court terme, \((1-u)\) baisse : il y a moins de bras à l’atelier. À long terme, \(g_H\) passe de 2 % à 3 %.
 - On produit plus tout de suite, puis plus rien :: C’est l’inverse : l’effort vient d’abord.
 - Rien : dans Solow, l’éducation ne change rien :: Dans Solow, peut-être. Dans **Lucas**, le travail devient un facteur que l’on accumule.
@@ -445,12 +465,14 @@ Communs aux trois | \(\alpha = 0{,}5\), \(g = 2\,\%\) | \(n+g+\delta = 0{,}10\),
 Calculer la croissance de chaque pays, distinguer convergence **absolue** et **conditionnelle**, et vérifier l’étude du fonds anonyme.
 --- travail
 ? num calcul | Pour P1 (\(\tilde k = 1\), \(s = 0{,}2\)), calcule \(g_{\tilde k} = \dfrac{0{,}2 \times 1 - 0{,}1 \times 1}{1{,}01 \times 1{,}02}\).
+rappel: 0,2 : l’épargne \(s\) de P1 ; 0,1 : \(n+g+\delta\), ce qu’il faut remplacer | Le premier 1 est \(\tilde k^{\alpha} = \sqrt 1\), le second est \(\tilde k = 1\) | 1,01 et 1,02 : \(1+n\) et \(1+g\)
 rep: ECO.solow.gk(D.solow, 1) * 100
 unite: % par an
 dec: 1
 tol: 0.35
 sol: \(0{,}1 \div 1{,}0302 \approx 0{,}097\), soit **9,7 %** par an.
 ? num calcul | Quel est donc le taux de croissance du PIB **par tête** de P1 ?
+rappel: \(g_{\tilde k} = 9{,}7\,\%\) : la croissance du capital de P1, trouvée à la question 1 | \(\alpha = 0{,}5\) : la part du capital ; \(g = 2\,\%\) : le progrès technique | La formule de la mission 3.1 : \(g_y = g + \alpha\,g_{\tilde k}\)
 rep: ECO.solow.gy(D.solow, 1) * 100
 unite: % par an
 dec: 2
@@ -458,11 +480,13 @@ tol: 0.12
 piege: 9.7 :: C’est la croissance du capital intensif. Applique \(g_y = g + \alpha\,g_{\tilde k}\).
 sol: \(2 + 0{,}5 \times 9{,}7 \approx 6{,}85\) % par an. Pendant ce temps, le pays riche croît à 2 %. P1 **rattrape**.
 ? num calcul | Et P2, qui n’épargne que 10 % ? Calcule d’abord son état stationnaire \(\tilde k^*\).
+rappel: \(\tilde k^* = \left(\frac{s}{n+g+\delta}\right)^{\frac{1}{1-\alpha}}\) | \(n+g+\delta = 0{,}10\) ; \(\alpha = 0{,}5\), donc l’exposant vaut 2 | Avec 20 % d’épargne, la cible de P1 et de R est 4
 rep: ECO.solow.kStar(Object.assign({}, D.solow, { saving: 0.1 }))
 dec: 0
 piege: 4 :: C’est la cible de P1. P2 épargne deux fois moins.
 sol: \((0{,}10/0{,}10)^2 = 1\). P2 est **déjà** à son état stationnaire : il ne rattrapera personne.
 ? qcm modele | P1 et P2 ont la même pauvreté aujourd’hui. Pourquoi leur avenir est-il si différent ? Essaie les deux cas.
+rappel: Les deux partent de \(\tilde k = 1\) | Cible de P1 (20 % d’épargne) : 4. Cible de P2 (10 %) : 1 (question 3) | Croissance du capital de P1 : 9,7 % par an (question 1)
 plot: converge s2=0.2 k=1
 + Chacun converge vers **son** état stationnaire : c’est la convergence conditionnelle @ s2=0.1 :: Oui. Ce qui compte, ce n’est pas d’être pauvre, c’est d’être **loin de sa propre cible**.
 - Tous les pays pauvres rattrapent automatiquement les riches @ s2=0.2 :: C’est vrai pour P1 seulement, parce qu’il a la même cible que R.
