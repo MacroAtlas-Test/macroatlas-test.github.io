@@ -10,6 +10,18 @@ Site de révision en français pour **Analyse économique : Macroéconomie** (HE
 
 Aucune connexion Internet ni serveur n'est nécessaire : les formules (MathJax), les graphiques, la 3D et les musiques sont fournis dans le dossier. La progression est enregistrée dans le navigateur.
 
+## Version 25 (voiture personnelle, yeux, chemises, taxis, voix)
+
+L'histoire, les textes, les corrigés et les musiques n'ont pas changé.
+
+- **Ta voiture** : elle est garée tout près au début. La touche **F** (ou le bouton voiture) l'appelle : elle arrive par la rue et se gare près de toi. À côté, F ou E fait monter le personnage, qui est vraiment assis au volant. On conduit avec les touches de la marche, **Maj** pour aller vite, **Espace** pour klaxonner. Elle ne traverse rien, freine toute seule devant les gens et les voitures, suit les pentes et allume ses phares la nuit. Quatre modèles et dix couleurs se choisissent dans la pause. Sa place est gardée dans la partie.
+- **Circulation** : les autres voitures contournent la tienne si tu la laisses sur la route.
+- **Yeux** : un visage ne pouvait appliquer que seize déformations à la fois. Quand la bouche et les sourcils bougeaient beaucoup, la fermeture d'un œil était oubliée et l'autre se fermait seul. Il en applique maintenant vingt-quatre, et les yeux passent toujours en premier.
+- **Costumes** : la chemise continue sous le gilet et sous la veste, et le col fait le tour du cou. On ne voit plus de trous, même de côté.
+- **Taxis** : l'enseigne est posée sur le toit.
+
+Limite : les portières de la voiture ne s'ouvrent pas ; le personnage pose la main sur la poignée, puis il est assis.
+
 ## Version 24 (sprint, planche volante, barbes, regards, voix)
 
 L'histoire, les textes, les corrigés et les musiques n'ont pas changé.

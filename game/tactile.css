@@ -8,6 +8,8 @@
 .repos .mv-joy:not(.prise){opacity:.38}
 /* boutons du pouce droit : sauter au coin, la planche à côté, l’action au-dessus */
 #mv.mv-doigt .mv-saut{right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:66px;height:66px}#mv.mv-doigt .mv-ride:not(.mv-saut){right:calc(98px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:54px;height:54px}
+@media (max-height:520px){.mv-doigt .past{gap:.4em;flex-basis:9.6em}#mv.mv-doigt .past button{width:1.5em;height:1.5em;min-width:0;min-height:0}}
+#mv.mv-doigt .mv-ride.mv-auto{right:calc(166px + env(safe-area-inset-right))}#mv.mv-doigt .au-volant .mv-ride.mv-auto{right:calc(98px + env(safe-area-inset-right))}#mv.mv-doigt .mv-kmh{right:calc(166px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom))}
 #mv.mv-doigt .mv-ride:active,#mv.mv-doigt .hud-n .mv-icon:active,#mv.mv-doigt .mv-prompt button:active{background:rgba(58,80,140,.96);transform:scale(.94)}
 .mv-doigt .mv-prompt{left:auto;right:calc(18px + env(safe-area-inset-right));bottom:calc(98px + env(safe-area-inset-bottom));max-width:min(19em,52vw);transform:none!important}
 #mv.mv-doigt .mv-prompt button{min-height:52px;padding:.4em 1.3em .4em .9em;font-size:1.04em;white-space:normal;text-align:left;border-width:2px;box-shadow:0 6px 18px rgba(4,8,22,.45)}.mv-doigt .mv-prompt kbd,#mv.mv-doigt .hud kbd,#mv.mv-doigt .cad kbd,#mv.mv-doigt .mv-ride kbd{display:none!important}
@@ -70,7 +72,7 @@
   #mv:has(.ms) #mv-pops{top:6.3em;font-size:.86em;gap:5px}
 }
 /* tablette au doigt : commandes un peu plus grandes */
-@media (min-width:900px) and (min-height:600px){.mv-doigt .mv-joy{width:148px;height:148px;left:calc(34px + env(safe-area-inset-left));bottom:calc(34px + env(safe-area-inset-bottom))}.mv-doigt .mv-joy-knob{width:62px;height:62px}#mv.mv-doigt .mv-saut{right:34px;bottom:34px;width:76px;height:76px}#mv.mv-doigt .mv-ride:not(.mv-saut){right:128px;bottom:34px;width:62px;height:62px}.mv-doigt .mv-prompt{right:34px;bottom:128px}}
+@media (min-width:900px) and (min-height:600px){.mv-doigt .mv-joy{width:148px;height:148px;left:calc(34px + env(safe-area-inset-left));bottom:calc(34px + env(safe-area-inset-bottom))}.mv-doigt .mv-joy-knob{width:62px;height:62px}#mv.mv-doigt .mv-saut{right:34px;bottom:34px;width:76px;height:76px}#mv.mv-doigt .mv-ride:not(.mv-saut){right:128px;bottom:34px;width:62px;height:62px}#mv.mv-doigt .mv-ride.mv-auto{right:206px}#mv.mv-doigt .au-volant .mv-ride.mv-auto{right:128px}#mv.mv-doigt .mv-kmh{right:206px;bottom:36px}.mv-doigt .mv-prompt{right:34px;bottom:128px}}
 
 .pa-ip{margin:.3em 0;padding:.6em .8em;font-size:.9em;line-height:1.4;background:var(--papier-2);color:var(--encre)}
 #mv:not(:has(.scr-monde)) .mv-gestes,#mv.cine-on .mv-gestes,#mv:has(.ci) .mv-gestes,#mv:has(.tk) .mv-gestes,#mv:has(.mv-modal) .mv-gestes{display:none}

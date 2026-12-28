@@ -5,11 +5,11 @@
    Le bloc COULEUR remplit aBase, aLit, aOmb, aRef, aSoi (valeurs linéaires) ; la lumière (direction dominante, teintes, ombre du décor) et la sortie viennent de MVAnime (anime.js, « corps »). */
 (() => {
   'use strict';
-  const T = window.THREE; if (!T) return; const v = x => ({ value: x }); const NK = 16;
+  const T = window.THREE; if (!T) return; const v = x => ({ value: x }); const NK = 24;
   const P = window.MVTetesMatiere = { NK };
   const lin = c => new T.Color(c);
   /* ---------- sommets ---------- */
-  const FORMES = `attribute float aForme; uniform highp sampler2D uFormes; uniform float uFn; uniform vec4 uFi[ 4 ], uFp[ 4 ];
+  const FORMES = `attribute float aForme; uniform highp sampler2D uFormes; uniform float uFn; uniform vec4 uFi[ ${NK >> 2} ], uFp[ ${NK >> 2} ];
 uniform vec4 uOeil; uniform float uLoin;
 /* de loin, les yeux grandissent un peu (paupières, cils et sourcils avec eux) : le regard reste lisible à toutes les distances */
 vec3 tLoin( vec3 p ) { if ( uLoin < .001 || p.z < .02 ) return p; vec2 c = vec2( sign( p.x ) * uOeil.x, uOeil.y ), d = p.xy - c; float r = length( d / uOeil.zw ); p.xy = c + d * ( 1. + uLoin * smoothstep( 1.72, .95, r ) ); return p; }

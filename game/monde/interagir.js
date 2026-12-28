@@ -53,7 +53,7 @@
     const J = { S, E, get av() { return E.player(); } }; MVI.J = J;
     let temps = 0; MVI.temps = () => temps;
     /* ---------- peut-on toucher aux objets ? jamais pendant une scène, un dialogue, un voyage, une pause ---------- */
-    const libre = MVI.libre = () => cam.mode === 'follow' && !cam.stage && !cam.focus && !E.occupe() && S.init && !(E.stage && E.stage.active && E.stage.active());
+    const libre = MVI.libre = () => cam.mode === 'follow' && !(E.auto && E.auto.dedans()) && !cam.stage && !cam.focus && !E.occupe() && S.init && !(E.stage && E.stage.active && E.stage.active());
 
     /* ---------- candidats : tout ce qui répond à moins de 14 m ---------- */
     const L = MVI.liste = [], tmpM = [], tmpV = [], arbres = [], betes = []; let lx = 1e9, lz = 1e9, lk = '?', lt = 0, lv = -1; const RAY = 14;

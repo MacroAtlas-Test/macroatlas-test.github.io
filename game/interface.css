@@ -210,6 +210,12 @@ mv-visage{position:relative;display:block;width:100%;aspect-ratio:1;overflow:hid
 #mv .mv-ride{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:grid;place-items:center;width:3.6em;height:3.6em;padding:0;border-radius:50%;border:1px solid rgba(222,192,128,.65);background:var(--verre);color:var(--clair);pointer-events:auto;cursor:pointer;transition:background-color var(--court),border-color var(--court),opacity .35s}
 #mv .mv-ride::before{content:"";position:absolute;inset:3px;border-radius:50%;border:1px solid rgba(222,192,128,.26)}#mv .mv-ride:hover{background:var(--verre-2);border-color:var(--laiton-c)}#mv .mv-ride .ico{width:1.85em;height:1.85em}#mv .mv-ride kbd{right:-.3em;bottom:-.3em}
 
+/* v25 : ma voiture, compteur */
+#mv .mv-ride.cache{display:none}#mv .mv-auto{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 4.35em)}#mv .mv-auto.on{border-color:var(--laiton-c);background:var(--verre-2)}
+#mv .mv-kmh{position:absolute;right:calc(max(18px,env(safe-area-inset-right)) + .1em);bottom:max(18px,env(safe-area-inset-bottom));width:3.4em;text-align:center;color:var(--clair);text-shadow:0 1px 4px rgba(6,10,24,.95);pointer-events:none;transition:opacity .35s}#mv .mv-kmh[hidden]{display:none}#mv .mv-kmh b{display:block;font:600 1.75em/1 var(--titre);font-variant-numeric:tabular-nums}#mv .mv-kmh small{font-size:.78em;opacity:.85}
+.mv-city-ov.paused .mv-kmh{opacity:0}
+.past{display:flex;flex-wrap:wrap;gap:.5em;justify-content:flex-end;flex:0 1 13.2em}#mv .past button{width:2.1em;height:2.1em;flex:none;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.55);cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.35)}#mv .past button.on{outline:3px solid var(--laiton-c);outline-offset:2px}.papier #mv .past button,.papier .past button{border-color:rgba(29,39,69,.35)}
+
 /* aiguille d’objectif au bord de l’écran */
 .mv-compass{position:absolute;left:0;top:0;margin:-24px 0 0 -24px;width:48px;height:48px;display:none;place-items:center;pointer-events:auto;cursor:pointer;color:#fff}.mv-compass.on{display:grid}
 .mv-compass i{grid-area:1/1;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(11,18,40,.88);border:1px solid var(--laiton);color:var(--laiton-c)}.mv-compass i .ico{width:19px;height:19px}
