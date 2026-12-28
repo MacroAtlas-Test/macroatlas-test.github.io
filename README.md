@@ -14,10 +14,11 @@ Aucune connexion Internet ni serveur n'est nécessaire : les formules (MathJax),
 
 L'histoire, les textes, les corrigés et les musiques n'ont pas changé.
 
-- **Ta voiture** : elle est garée tout près au début. La touche **F** (ou le bouton voiture) l'appelle : elle arrive par la rue et se gare près de toi. À côté, F ou E fait monter le personnage, qui est vraiment assis au volant. On conduit avec les touches de la marche, **Maj** pour aller vite, **Espace** pour klaxonner. Elle ne traverse rien, freine toute seule devant les gens et les voitures, suit les pentes et allume ses phares la nuit. Quatre modèles et dix couleurs se choisissent dans la pause. Sa place est gardée dans la partie.
+- **Ta voiture** : elle est garée tout près au début. La touche **F** (ou le bouton voiture) l'appelle : elle arrive par la rue et se gare près de toi. À côté, F ou E fait monter le personnage, qui est vraiment assis au volant. On conduit avec les touches de la marche, **Maj** pour aller vite, **Espace** pour klaxonner. Elle ne traverse rien, freine toute seule devant les gens et les voitures, suit les pentes et allume ses phares la nuit. Quatre modèles et dix couleurs se choisissent dans la pause. Sa place est gardée dans la partie. Le moteur vient de vrais enregistrements : il monte en régime, change de rapport et retombe au ralenti. Une tape sur gauche ou droite corrige à peine, une touche tenue braque fort, et la voiture se remet droite dans la rue quand on lâche.
 - **Circulation** : les autres voitures contournent la tienne si tu la laisses sur la route.
 - **Yeux** : un visage ne pouvait appliquer que seize déformations à la fois. Quand la bouche et les sourcils bougeaient beaucoup, la fermeture d'un œil était oubliée et l'autre se fermait seul. Il en applique maintenant vingt-quatre, et les yeux passent toujours en premier.
 - **Costumes** : la chemise continue sous le gilet et sous la veste, et le col fait le tour du cou. On ne voit plus de trous, même de côté.
+- **Intérieur des voitures** : un vrai plancher va d'une portière à l'autre et ferme l'avant ; on ne voit plus la route à travers.
 - **Taxis** : l'enseigne est posée sur le toit.
 
 Limite : les portières de la voiture ne s'ouvrent pas ; le personnage pose la main sur la poignée, puis il est assis.
@@ -292,6 +293,8 @@ Les bruitages sont des extraits courts d'enregistrements réels, coupés, filtr�
 - guitarguy1985 « civildefense.wav » (n° 54084) — CC0 : alarme
 - JarredGibb « Church Clock Strikes 12.wav » (n° 219044) — CC0 : cloche
 - jpkweli « Car Engine Idling.wav » (n° 154758) — CC0 : moteur
+- lovretta « Renault 19 underhood acceleration » (n° 141240) — CC0 : moteur de ta voiture (en marche)
+- ReadeOnly « engine_idle_loop.wav » (n° 186935) — CC0 : moteur de ta voiture (ralenti)
 - krissyeliot « car-horn.wav » (n° 125520) — CC0 : honk0, honk2
 - MentalSanityOff « 01-21 Footsteps, sneakers on gravel and leaves.wav » (n° 218304) — CC0 : pasTerre
 - mlsulli « Footsteps_Carpet.wav » (n° 234855) — CC0 : pasMou, pasHerbe
