@@ -8,7 +8,48 @@ Site de révision en français pour **Analyse économique : Macroéconomie** (HE
 2. Double-cliquer sur **`index.html`** pour le cours, ou sur **`jeu.html`** pour le jeu.
 3. Dans le cours : choisir un chapitre, une section ou un sous-point dans le menu de gauche.
 
-Aucune connexion Internet ni serveur n'est nécessaire : les formules (MathJax), les graphiques, la 3D et les musiques sont fournis dans le dossier. La progression est enregistrée dans le navigateur.
+Aucune connexion Internet ni serveur n'est nécessaire : les formules (MathJax), les graphiques, la 3D et les musiques sont fournis dans le dossier. La progression est enregistrée dans le navigateur ; pour continuer la même partie du jeu sur un autre appareil : pause, « Continuer sur un autre appareil ».
+
+## Version 30 (voiture, partie sur deux appareils, corps, carte)
+
+Cette version part de la version 29. L'histoire, les textes, les voix, les musiques et les corrigés n'ont pas changé.
+
+- **Voiture** : elle ne freine plus jamais toute seule, ni en virage, ni devant les gens, ni en ville. Elle ralentit seulement quand on freine, quand on lâche les gaz (très peu, sur son élan), dans une montée sans accélérer, ou contre un vrai obstacle. Elle **tourne là où on regarde** avec la souris, sans clic ; au doigt, avec le pouce droit. Les touches gauche et droite marchent toujours. À la même vitesse, le virage est deux à trois fois plus serré qu'avant, et elle accélère et freine plus fort. Contre un mur ou une autre voiture, elle glisse le long au lieu de se bloquer. Ce sont les passants qui s'écartent.
+- **Continuer sur un autre appareil** : dans la pause ou dans « Mes parties ». Un code QR à viser avec le téléphone, ou un lien à s'envoyer : la même partie s'ouvre de l'autre côté, au même endroit, avec les missions, les choix et le personnage. Pas de compte, pas de fichier, pas de serveur : toute la partie est dans le lien. Si la partie existe déjà sur l'autre appareil, le jeu montre les deux et demande laquelle garder.
+- **Parties gardées sur l'appareil** : elles s'enregistrent toutes seules, et une copie de secours dort dans une deuxième mémoire du navigateur.
+- **Corps** : revue des 122 scènes de l'histoire avec les vrais maillages, une mesure toutes les 0,6 seconde.
+  - Les jambes ne se traversent plus (assis chevilles croisées, course, demi-tours).
+  - Les cheveux longs tombent devant ou derrière l'épaule : ils la traversaient chez tout le monde.
+  - Assis, les mains se posent sur la jupe ou le manteau ; le bas des vêtements se pose sur le siège.
+  - Les pans, écharpes et capes sont repoussés hors des bras, des jambes et du buste, point par point.
+  - Coudes et genoux très pliés : plus de pointe de tissu qui ressort.
+  - Main sur l'épaule : elle se pose sur l'épaule, plus dans le cou. On range d'abord ce qu'on tient : le classeur de Maître Kaito ne passe plus dans la tête de Sora.
+- **Carte** : un repère « Toi » montre l'endroit exact et le sens du regard, avec la voiture garée et l'objectif. Un bouton « Ma position » y ramène. L'île entière ne s'affiche plus en blanc sur les téléphones, et la petite carte ronde est prête dès l'arrivée dans la première ville.
+
+Limites : le code montre la partie telle qu'elle est au moment où on l'affiche ; ce n'est pas une synchronisation automatique. Sur un tissu très plissé, un léger contact peut encore se voir de très près.
+
+## Version 29 — Dialogues
+
+Sept personnages ont reçu un nouveau doublage français généré avec Sound. Les 177 enregistrements remplacés se répartissent entre Klara (42), Nour (12), Gaspard (10), Mireille (20), Kaito (29), Elena (50) et Matthias (14). Les durées et les mouvements de bouche ont été recalculés. Les prénoms personnalisés restent à l’écran et sont omis à l’oral.
+
+Nila conserve les 42 enregistrements de la version 28. Le doublage de Perrin et le son des véhicules sont inchangés.
+
+## Version 28 — Nouvelle voix de Perrin
+
+Perrin a désormais la même nouvelle voix dans les scènes de l’usine et les conversations à Chronopolis. Les 14 enregistrements ont été produits avec Sound puis montés pour le jeu. Les durées et les mouvements de bouche suivent les nouvelles prises. Les autres voix et les voitures restent celles de la version 27.
+
+## Version 27 — Qualité sonore des dialogues
+
+742 répliques ont été retraitées à partir des fichiers de la version 25. Le nettoyage réduit le souffle aigu et les fréquences métalliques selon le spectre de chaque phrase. La hauteur et le rythme restent ceux des enregistrements sources. Ce traitement remplace celui des voix de la version 26. Les voitures conservent le son de la version 26.
+
+Les 2 731 répliques utilisent les voix d’origine. L’essai de nouveau doublage pour Perrin est fourni séparément.
+
+## Version 26 — Son du jeu
+
+- 446 répliques ont été retravaillées à partir des enregistrements existants. Selon les défauts mesurés, le traitement atténue les sifflantes, clarifie les voix sourdes ou équilibre le niveau. Pour 160 répliques peu modulées, les accents de la voix ont aussi été renforcés sans changer la durée.
+- La voiture combine les enregistrements de la version 25 avec quatre nouvelles boucles d’accélération. Le son dépend du modèle, du régime et de la charge. Pour essayer, monte avec F, accélère avec Maj et la touche de marche avant, puis relâche.
+- Les voitures proches ont deux timbres et une légère variation de hauteur quand elles passent. Le son des moteurs baisse pendant les dialogues.
+- Les nouvelles couches de moteur ont été générées avec Sound, puis découpées et stabilisées pour le jeu. Le site reste utilisable hors ligne.
 
 ## Version 25 (voiture personnelle, yeux, chemises, taxis, voix)
 

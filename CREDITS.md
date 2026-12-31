@@ -88,6 +88,10 @@ Ajouts du 24/12 (missions et menus), tout fabriqué ici, sans source extérieure
 - game/ui/courbes.svg, game/ui/rose.svg : courbes de niveau et rose des vents calculées.
 - Couleurs des graphiques : choisies puis contrôlées par calcul (daltonismes, contraste sur le papier).
 
+## Partie sur un autre appareil
+
+- game/pli.js : fflate 0.8 (© Arjun Barrett), licence MIT, https://github.com/101arrowz/fflate ; qrcode-generator 2.0 (© Kazuhiko Arase), licence MIT, https://github.com/kazuhikoarase/qrcode-generator.
+
 ## Interactions
 
 Crédits « inter » (interagir*.js, interagir.css)  
@@ -96,7 +100,7 @@ Crédits « inter » (interagir*.js, interagir.css)
 
 ## Licence MIT
 
-S'applique à three.js (© three.js authors), Microsoft Rocketbox Avatar Library (© Microsoft Corporation), meshoptimizer (© Arseny Kapoulkine), ez-tree (© Daniel Greenheck) et niagara_bistro (© Arseny Kapoulkine).
+S'applique à three.js (© three.js authors), Microsoft Rocketbox Avatar Library (© Microsoft Corporation), meshoptimizer (© Arseny Kapoulkine), ez-tree (© Daniel Greenheck), niagara_bistro (© Arseny Kapoulkine), fflate (© Arjun Barrett) et qrcode-generator (© Kazuhiko Arase).
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 

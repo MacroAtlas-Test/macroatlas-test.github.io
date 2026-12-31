@@ -289,3 +289,9 @@
 @media (pointer:coarse){#mv .mv-btn.sm,#mv .seg button,#mv .mv-chipbtn,#mv .q-seg button,#mv .jo-c button,#mv .ti-a,#mv .ms-ex-b button{min-height:42px}.titre-f a,.fi footer a{min-height:42px}#mv .cad-m::after{content:"";position:absolute;inset:-8px -6px}#mv .calculette .mv-x{width:42px;height:42px;margin-bottom:-40px}#mv .calc-e input{min-height:40px}#mv .rv-q button:not(.mv-btn){width:42px;height:44px}#mv .pa-l,#mv .ca-i,#mv .rv-m{min-height:44px}}
 /* graphique qui change selon la réponse : la légende et les chiffres gardent leur place */
 .pl-box.fixe .pl-leg{min-height:var(--h-leg,0);align-content:flex-start}.pl-box.fixe .pl-read{min-height:var(--h-read,0);align-content:start}.pl-box svg{overflow:visible}
+/* v30 : la partie voyage d’un appareil à l’autre */
+.vy{display:grid;grid-template-columns:minmax(15em,26em) minmax(0,1fr);gap:1.2em 1.8em;align-items:start;margin-top:1em}.vy-q{background:#fff;padding:6px;border:1px solid var(--trait);border-radius:4px}.vy-q svg{display:block;width:100%;height:auto}.vy-t ol{margin:.9em 0 1em;padding-left:1.3em;display:grid;gap:.5em}.vy-t p{margin:.9em 0 0}
+.vy-f{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:0 1em;align-items:center}.vy-f .slot-f{width:4.4em;height:4.4em}.vy-f b{display:block;font:600 1.35em/1.2 var(--titre)}.vy-f small{display:block;color:var(--encre-2);font-size:.94em}.vy-d{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:1em 1.6em;margin:1em 0}
+#mv .vy-c{width:100%;box-sizing:border-box;min-height:6em;padding:.7em .9em;border:1px solid var(--trait);background:var(--papier-t);color:inherit;font:500 .95em/1.4 ui-monospace,Consolas,monospace;word-break:break-all;resize:vertical;margin:.6em 0 1em}
+@media (max-width:760px){.vy{grid-template-columns:1fr}.vy-q{width:min(100%,24em);margin:0 auto}}
+@media (max-height:560px) and (orientation:landscape){.vy{grid-template-columns:minmax(11em,min(40vw,58vh)) minmax(0,1fr)}}

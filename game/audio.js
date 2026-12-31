@@ -69,18 +69,87 @@
   /* ---------- sons continus : boucles sans couture, démarrées et arrêtées en douceur ---------- */
   const LOOP = {}; const glisse = (p, v, t) => { p.cancelScheduledValues(ctx.currentTime); p.setTargetAtTime(v, ctx.currentTime, t); };
   function boucle(id, son, v, vite = 1, t = 0.15, pan = 0) { let L = LOOP[id]; if (!L) { if (v <= 0.001 || !unlocked || !ctx || !BOU[son]) return; const [buf, dur] = BOU[son], q = ctx.createBufferSource(), g = ctx.createGain(); q.buffer = buf; q.loop = true; q.loopStart = 0.1; q.loopEnd = 0.1 + dur; q.playbackRate.value = vite * (id === 'hover' ? 0.55 : 1); g.gain.value = 0; q.connect(g); let n = g, p = null; if (ctx.createStereoPanner) { p = ctx.createStereoPanner(); g.connect(p); n = p; } n.connect(mondeG); q.start(0, 0.1 + Math.random() * dur); L = LOOP[id] = { q, g, p, v: 0 }; } glisse(L.g.gain, v, t); glisse(L.q.playbackRate, vite, Math.max(0.12, t)); if (L.p) glisse(L.p.pan, pan, 0.12); if (v <= 0.001) { if (!L.fin) L.fin = setTimeout(() => { try { L.q.stop(); } catch (e) { } delete LOOP[id]; }, 2600); } else if (L.fin) { clearTimeout(L.fin); L.fin = 0; } L.v = v; }
+  // Deux bancs calés sur le même régime. La charge suit la pédale et les coupures de boîte.
+  const REG = [['mot_r',28.36],['mot_1',50],['mot_2',82],['mot_3',135],['mot_4',195]];
+  const CHARGE = [['charge1',55],['charge2',93],['charge3',139],['charge4',205]];
+  const profils = { citadine:[1,1,.76], berline:[.93,.87,.91], break:[.97,.95,.84], fourgon:[.81,.71,1] };
+  let MJ = null;
+  function allume(f) {
+    const g = ctx.createGain(), lp = ctx.createBiquadFilter(), p = ctx.createStereoPanner?.();
+    lp.type='lowpass'; lp.Q.value=.48; lp.connect(g); g.gain.value=0;
+    if (p) { g.connect(p); p.connect(mondeG); } else g.connect(mondeG);
+    const debut = ctx.currentTime + .012;
+    function banc(table) {
+      return table.filter(([n])=>BOU[n]).map(([n,hz])=>{
+        const [buf,dur]=BOU[n], q=ctx.createBufferSource(), h=ctx.createGain();
+        q.buffer=buf; q.loop=true; q.loopStart=.1; q.loopEnd=.1+dur;
+        q.playbackRate.value=f/hz; h.gain.value=0; q.connect(h); h.connect(lp);
+        q.start(debut,.1);
+        return {q,h,hz};
+      });
+    }
+    return {g,lp,p,base:banc(REG),charge:banc(CHARGE),fin:0};
+  }
+  function regime(bank,f,level) {
+    bank.forEach(({q,h,hz},i)=>{
+      const voisin=bank[f<hz ? i-1 : i+1];
+      const x=voisin ? Math.min(1,Math.log(f/hz)/Math.log(voisin.hz/hz)) : 0;
+      glisse(h.gain,level*Math.cos(x*Math.PI/2),.045);
+      glisse(q.playbackRate,f/hz,.038);
+    });
+  }
+  A.bolide = o => {
+    if (!o || o.v<=.004) {
+      if (MJ && !MJ.fin) {
+        const m=MJ; glisse(m.g.gain,0,.085);
+        m.fin=setTimeout(()=>{
+          for (const l of [...m.base,...m.charge]) l.q.stop();
+          (m.p || m.g).disconnect(); if (MJ===m) MJ=null;
+        },800);
+      }
+      boucle('pneuJ','roule',0,.9,.15); boucle('airJ','air',0,.8,.18); return;
+    }
+    if (!unlocked || !ctx || !REG.every(([n])=>BOU[n])) return;
+    const [ton,clair,force]=profils[o.modele] || profils.citadine;
+    const f=Math.max(18,Math.min(250,o.f*ton)), k=Math.min(1,o.vit||0), pan=o.pan||0;
+    if (!MJ) MJ=allume(f);
+    if (MJ.fin) { clearTimeout(MJ.fin); MJ.fin=0; }
+    const charge=MJ.charge.length ? o.gaz*Math.min(1,Math.max(0,(f-25)/32)) : 0;
+    const volume=o.v*(.52+.48*duck);
+    regime(MJ.base,f,.79-.29*charge);
+    regime(MJ.charge,f,force*charge);
+    glisse(MJ.g.gain,volume*(.59+.42*o.gaz+.23*Math.min(1,f/130)),.052);
+    glisse(MJ.lp.frequency,clair*(850+3350*o.gaz+6*f),.065);
+    if (MJ.p) glisse(MJ.p.pan,pan,.09);
+    boucle('pneuJ','roule',volume*Math.sqrt(k)*.68,.8+.36*k,.18,pan);
+    boucle('airJ','air',volume*k*k*.49,.75+.32*k,.26,pan);
+  };
   /* planche volante : un souffle électrique grave et doux ; le vent monte avec la vitesse. v : −1 à l’arrêt, sinon 0…1 */
-  /* v25 : le moteur de MA voiture : cinq vraies boucles à régime constant (28 à 195 explosions par seconde), fondues selon le régime, plus claires quand on accélère ; roulement et air avec la vitesse
-     o = { f explosions/s, gaz 0…1, v volume 0…1, vit vitesse 0…1, pan } ou null */
-  const REG = [['mot_r', 28.36], ['mot_1', 50], ['mot_2', 82], ['mot_3', 135], ['mot_4', 195]]; let MJ = null;
-  A.bolide = o => { if (!o || o.v <= 0.004) { if (MJ && !MJ.fin) { glisse(MJ.g.gain, 0, 0.12); const m = MJ; MJ.fin = setTimeout(() => { m.L.forEach(l => { try { l.q.stop(); } catch (e) { } }); try { m.g.disconnect(); } catch (e) { } if (MJ === m) MJ = null; }, 900); } boucle('pneuJ', 'roule', 0, 0.9, 0.2); boucle('airJ', 'air', 0, 0.8, 0.3); return; }
-    if (!unlocked || !ctx || !REG.every(r => BOU[r[0]])) return; if (MJ && MJ.fin) { clearTimeout(MJ.fin); MJ.fin = 0; }
-    if (!MJ) { const g = ctx.createGain(), lp = ctx.createBiquadFilter(), p = ctx.createStereoPanner ? ctx.createStereoPanner() : null; lp.type = 'lowpass'; lp.frequency.value = 900; lp.Q.value = 0.4; g.gain.value = 0; lp.connect(g); if (p) { g.connect(p); p.connect(mondeG); } else g.connect(mondeG); MJ = { g, lp, p, L: REG.map(([n]) => { const [buf, dur] = BOU[n], q = ctx.createBufferSource(), h = ctx.createGain(); q.buffer = buf; q.loop = true; q.loopStart = 0.1; q.loopEnd = 0.1 + dur; h.gain.value = 0; q.connect(h); h.connect(lp); q.start(0, 0.1 + Math.random() * dur); return { q, h }; }), fin: 0 }; }
-    const f = Math.max(16, Math.min(260, o.f)), x = Math.log2(f); REG.forEach(([, f0], i) => { const c = Math.log2(f0), a = i ? Math.log2(REG[i - 1][1]) : -9, b = i < REG.length - 1 ? Math.log2(REG[i + 1][1]) : 19; let w = x < c ? (i ? (x - a) / (c - a) : 1) : (i < REG.length - 1 ? (b - x) / (b - c) : 1); w = Math.sqrt(Math.max(0, w)); glisse(MJ.L[i].h.gain, w, 0.035); glisse(MJ.L[i].q.playbackRate, f / f0, 0.03); });
-    glisse(MJ.g.gain, o.v * (0.62 + 0.62 * o.gaz + 0.25 * Math.min(1, f / 150)), 0.06); glisse(MJ.lp.frequency, 750 + 2900 * o.gaz + f * 7, 0.08); if (MJ.p) glisse(MJ.p.pan, o.pan || 0, 0.12); const k = Math.min(1, o.vit || 0); boucle('pneuJ', 'roule', o.v * k * 0.75, 0.75 + k * 0.5, 0.25, o.pan || 0); boucle('airJ', 'air', o.v * k * k * 0.42, 0.7 + k * 0.4, 0.35); };
   A.hover = v => { if (v < 0) { if (LOOP.hover) { boucle('hover', 'hover', 0, 0.5, 0.3); boucle('hoverAir', 'air', 0, 0.8, 0.3); } return; } const k = Math.min(1, v); boucle('hover', 'hover', 0.2 + k * 0.12, 0.8 + k * 0.6, 0.3); boucle('hoverAir', 'air', 0.02 + k * k * 0.34, 0.85 + k * 0.35, 0.35); };
-  /* voitures proches (deux au plus) : [{ v proximité 0…1, sp vitesse 0…1, pan }] ; moteur feutré, roulement des pneus */
-  A.motor = (C, sp) => { if (!Array.isArray(C)) C = C > 0.01 ? [{ v: C, sp: sp || 0, pan: 0 }] : []; for (let i = 0; i < 2; i++) { const c = C[i], a = c ? c.v * c.v : 0; if (!c && !LOOP['mot' + i]) continue; boucle('mot' + i, 'moteur', a * 0.6, c ? 0.92 + c.sp * 0.5 : 0.92, 0.22, c ? c.pan : 0); boucle('pneu' + i, 'roule', c ? a * Math.min(1, c.sp * 1.3) * 0.6 : 0, c ? 0.8 + c.sp * 0.35 : 0.9, 0.25, c ? c.pan : 0); } };
+  // Garder une voie par véhicule même si les deux voisins se croisent.
+  const voies=[null,null];
+  A.motor=(C,sp)=>{
+    if (!Array.isArray(C)) C=C>.01 ? [{v:C,sp:sp||0,pan:0}] : [];
+    const now=performance.now(), libres=C.slice(0,2), slots=[null,null];
+    voies.forEach((old,i)=>{
+      const j=old && old.id ? libres.findIndex(c=>c.id===old.id) : -1;
+      if (j>=0) slots[i]=libres.splice(j,1)[0];
+    });
+    for (let i=0;i<2;i++) {
+      const c=slots[i] || libres.shift(), old=voies[i];
+      if (!c && !old) continue;
+      const dt=old ? (now-old.t)/1000 : 0;
+      const radial=c && old && old.id===c.id && dt>.001 && dt<.25 ? 34*(c.v-old.v)/dt : 0;
+      const doppler=1+Math.max(-.055,Math.min(.055,radial/343));
+      const a=c ? c.v*c.v*(.35+.65*duck) : 0, k=c ? Math.max(0,Math.min(1,c.sp)) : 0;
+      const pan=c ? c.pan : old.pan, grave=c ? c.grave : old.grave;
+      boucle('mot'+i,'moteur',a*(.26+.11*k),(.83+.38*k)*doppler,.15,pan);
+      boucle('pass'+i,'passage',a*(.15+.19*k)*(grave?1:0),(.62+.52*k)*doppler,.14,pan);
+      boucle('leger'+i,'mot_1',a*(.12+.16*k)*(grave?0:1),(.84+.78*k)*doppler,.14,pan);
+      boucle('pneu'+i,'roule',a*Math.sqrt(k)*.69,(.77+.4*k)*doppler,.15,pan);
+      voies[i]=c ? {id:c.id,t:now,v:c.v,pan,grave} : null;
+    }
+  };
   A.rain = v => boucle('pluie', 'pluie', Math.max(0, v) * 0.5, 1, 0.8);
   /* fond sonore du lieu : oiseaux, nuit, mer, ville, vent (0…1 chacun) */
   A.ambiance = o => { const N = { oiseaux: 1.05, nuit: 0.34, mer: 0.62, ville: 0.52, vent: 0.26 }; for (const k in N) { const v = (o && o[k] || 0) * N[k]; if (v > 0.001 || LOOP['amb_' + k]) boucle('amb_' + k, k, v, 1, 1.1); } };
