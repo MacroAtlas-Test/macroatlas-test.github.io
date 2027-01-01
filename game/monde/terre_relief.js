@@ -6,7 +6,7 @@
   'use strict';
   const W = window.MVW, T = window.THREE, MVT = window.MVT, { N, STEP, HALF } = W.T, { clamp } = W.U, PI = Math.PI, RL = window.MVT_RELIEF;
   const NIV = 4, PM = 16, K = 1 / RL.k, Y0 = RL.y0; /* 4 niveaux ; carré élémentaire : 16 mailles */
-  const PORTEE = q => q <= 1 ? [120, 290, 760] : q === 2 ? [180, 430, 1100] : q === 3 ? [260, 620, 1500] : [340, 800, 1900];
+  const PORTEE = q => q <= 0 ? [85, 210, 560] /* v31 : téléphones : mailles fines moins loin */ : q <= 1 ? [120, 290, 760] : q === 2 ? [180, 430, 1100] : q === 3 ? [260, 620, 1500] : [340, 800, 1900];
   /* morceaux de shader communs : hauteur et normale du terrain (eau, herbe, arbres) */
   MVT.GLSL = `uniform highp usampler2D uHaut;
 float mvH(ivec2 p){ p = clamp(p, ivec2(0), ivec2(${N - 1})); return float(texelFetch(uHaut, p, 0).r) * ${K} + (${Y0}.); }

@@ -89,7 +89,7 @@
     P(ctx, b, 'echelle', X - 1.4, 0, Z + 0.95, 0, { rx: -0.13 }); P(ctx, b, 'gravats', -1, 0, 0.4, r() * 6); });
   refait('gravats', (b, q, R, ctx) => P(ctx, b, 'gravats', 0, 0, 0, R() * 6, { e: 0.95 + R() * 0.1 }));
   /* montgolfières : posées par campagne.js sans contexte, la maille rejoint le groupe au moment de sa construction */
-  D.montgolfiere.make = (b, q = {}) => { b.build = g => { g.add(O.cree('montgolfiere', { teinte: (q.colors || ['#ff6b6b'])[0] })); return g; }; };
+  D.montgolfiere.make = (b, q = {}) => { b.build = g => { g.add(O.cree('montgolfiere', { teinte: (q.colors || ['#ff6b6b'])[0], niveau: q.niveau })); return g; }; };
   /* ---------- animaux (betes.js) : le décor donne la place, l’animal vit autour ---------- */
   const bete = (ctx, b, esp, o = {}) => { if (!O.betes) return 0; const e = O.repere(ctx, b, { x: o.dx || 0, z: o.dz || 0 }, M).elements; return O.betes.pose(esp, { ...o, x: e[12], y: e[13], z: e[14], ry: Math.atan2(e[8], e[10]) + (o.ry || 0) }); };
   const troupeau = (ctx, b, T) => { const e = O.repere(ctx, b, {}, M).elements, h = Math.abs(Math.sin(Math.floor(e[12] / 45) * 12.9898 + Math.floor(e[14] / 45) * 78.233) * 43758.5453) % 1; let k = 0; for (const [n, p] of T) { k += p; if (h < k) return n; } return T[0][0]; };

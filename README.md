@@ -10,6 +10,18 @@ Site de révision en français pour **Analyse économique : Macroéconomie** (HE
 
 Aucune connexion Internet ni serveur n'est nécessaire : les formules (MathJax), les graphiques, la 3D et les musiques sont fournis dans le dossier. La progression est enregistrée dans le navigateur ; pour continuer la même partie du jeu sur un autre appareil : pause, « Continuer sur un autre appareil ».
 
+## Version 31 (fluidité sur téléphone, voiture)
+
+Cette version part de la version 30. L'histoire, les textes, les voix et les musiques n'ont pas changé.
+
+- **Voiture** : elle tourne un peu moins vite. À la souris, elle ne suit le regard que **pendant le clic** ; sans clic, on regarde autour librement et la vue revient derrière la voiture.
+- **Ce que la caméra ne voit pas n'est plus dessiné** : les ornements des bâtiments hors du champ de vue, ou cachés derrière d'autres bâtiments, sont retirés à chaque image. L'image reste la même (comparée point par point, avec et sans).
+- **Routes, ponts et voie du monorail** : dessinés seulement à portée de vue.
+- **Formes simples plus tôt sur les appareils légers** : ferronneries, balustres et balcons ouvragés (jusqu'à 18 000 triangles pièce), personnages éloignés, relief lointain, montgolfières.
+- Mesuré sur le profil « téléphone » : 15 à 30 % de triangles et d'appels de dessin en moins selon les lieux.
+
+Déjà en place avant cette version : regroupement des objets en lots, trois niveaux de détail des personnages et des objets, arbres lointains en images plates, éclairage du sol préparé à l'avance, maillages compacts, monde fabriqué par le programme.
+
 ## Version 30 (voiture, partie sur deux appareils, corps, carte)
 
 Cette version part de la version 29. L'histoire, les textes, les voix, les musiques et les corrigés n'ont pas changé.

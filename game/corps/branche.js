@@ -22,7 +22,7 @@
   /* ================= le personnage ================= */
   const U3 = () => window.THREE;
   /* création en deux images, pour la foule : prepare() fait le squelette et la tête, build3D(look, { prep }) y ajoute le mouvement à l'image suivante. Sans prep, tout se fait d'un coup, comme avant */
-  const SL = [8.5, 24], kqDe = () => window.MVR && MVR.q < 3 ? 0.72 : 1;
+  const SL = [8.5, 24], kqDe = () => window.MVR && MVR.q <= 0 ? 0.52 /* v31 : téléphones : formes simples et trait plus tôt */ : window.MVR && MVR.q < 3 ? 0.72 : 1;
   B.prepare = (look0, opts = {}) => { const L = B.look(look0, opts); MVCorps.moteur = B.moteur; if (!MVCorps.habille(L)) return null; const kq = kqDe(), d0 = opts.d || 0, n0 = opts.niveau !== undefined ? opts.niveau : d0 > SL[1] * kq ? 2 : d0 > SL[0] * kq ? 1 : 0, c = MVCorps.cree(L, { outline: opts.outline !== false, moteur: opts.moteur, niveau: n0, scale: opts.scale, ombre: opts.ombre }); if (!c) return null; c.montre(false); let pris = false; return { L, c, n0, prends() { pris = true; }, dispose() { if (!pris) c.dispose(); pris = true; } }; };
   B.cree = (look0, opts = {}) => {
     const T = U3(), P0 = opts.prep || B.prepare(look0, opts); if (!P0) return null; P0.prends(); const { L, c, n0 } = P0, kq = kqDe(), d0 = opts.d || 0;
@@ -35,7 +35,7 @@
       la: () => etat === 2,
       /* au loin la pose est refaite moins souvent (32, 22, 15 fois par seconde) ; le temps passé n'est pas perdu */ update(dt, v) { if (etat !== 2) return; reste += dt; if (reste < (dV > 45 ? 0.066 : dV > 28 ? 0.045 : dV > 16 ? 0.031 : 0)) return; const d = reste; reste = 0; tenir.update(Math.min(d, 0.25), v); if (vieux) vieux.update(d, v); },
       /* distance à la caméra : détail des maillages, trait, finesse des mouvements */
-      lod(d) { dV = d; tenir.lod(d); const a = SL[0] * kq, b = SL[1] * kq, n = d < a * (niv === 0 ? 1.12 : 0.94) ? 0 : d < b * (niv <= 1 ? 1.1 : 0.94) ? 1 : 2; if (n !== niv) { niv = n; c.niveau(n); } c.contour(d < 40 * kq); if (vieux) vieux.lod(d); },
+      lod(d) { dV = d; tenir.lod(d); const a = SL[0] * kq, b = SL[1] * kq, n = d < a * (niv === 0 ? 1.12 : 0.94) ? 0 : d < b * (niv <= 1 ? 1.1 : 0.94) ? 1 : 2; if (n !== niv) { niv = n; c.niveau(n); } c.contour(d < (kq < 0.6 ? 26 : 40) * kq); if (vieux) vieux.lod(d); },
       niveau(n) { niv = n; c.niveau(n); },
       dispose() { if (etat === 1) return; etat = 1; B.nombre--; if (av.finMouv) av.finMouv(); if (vieux) vieux.dispose(); if (pk) { pk.geometry.dispose(); pk.material.dispose(); } c.dispose(); } });
     /* zone de clic : fabriquée seulement si quelqu'un la demande */

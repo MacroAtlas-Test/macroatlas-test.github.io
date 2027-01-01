@@ -73,7 +73,7 @@
     const ks = Object.values(cells); for (let i = 0; i < ks.length; i++) { this.finish(ks[i]); if (i % 5 === 0) yield 0.5 + 0.5 * i / ks.length; }
     /* lieux à découvrir : terre_lieux.js */ if (this.lieux) yield* this.lieux();
     /* montgolfières */
-this.balloons = [[174, 150, '#ff6b6b'], [330, 172, '#4cc9ff'], [120, 190, '#ffd166'], [30, 205, '#a78bfa'], [75, 160, '#61e294'], [250, 140, '#ff9a7a'], [210, 165, '#8ecae6']].map(([a, y, c], i) => { const b = new W.Batch(); W.decor.montgolfiere.make(b, { colors: [c, '#fff8ea'] }); const g = new THREE.Group(); b.build(g); g.scale.setScalar(1.6); this.root.add(g); return { g, a: a * PI / 180, y, r: 330 + i * 110 }; });
+this.balloons = [[174, 150, '#ff6b6b'], [330, 172, '#4cc9ff'], [120, 190, '#ffd166'], [30, 205, '#a78bfa'], [75, 160, '#61e294'], [250, 140, '#ff9a7a'], [210, 165, '#8ecae6']].map(([a, y, c], i) => { const b = new W.Batch(); W.decor.montgolfiere.make(b, { colors: [c, '#fff8ea'], niveau: window.MVR && MVR.q <= 1 ? 2 : 1 /* v31 : elles volent à des centaines de mètres : forme simple */ }); const g = new THREE.Group(); b.build(g); g.scale.setScalar(1.6); this.root.add(g); return { g, a: a * PI / 180, y, r: 330 + i * 110 }; });
   };
   W.World.prototype.extra = function (dt, t, cam) { this.trainStep(dt, cam); if (this.eauStep) this.eauStep(dt, t, cam); if (this.lieuxStep) this.lieuxStep(dt, t, cam); if (this.balloons) this.balloons.forEach((b, i) => { const a = b.a + t * 0.004; b.g.position.set(Math.sin(a) * b.r, b.y + Math.sin(t * 0.3 + i) * 2, -Math.cos(a) * b.r); }); };
 
