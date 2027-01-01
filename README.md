@@ -10,6 +10,16 @@ Site de révision en français pour **Analyse économique : Macroéconomie** (HE
 
 Aucune connexion Internet ni serveur n'est nécessaire : les formules (MathJax), les graphiques, la 3D et les musiques sont fournis dans le dossier. La progression est enregistrée dans le navigateur ; pour continuer la même partie du jeu sur un autre appareil : pause, « Continuer sur un autre appareil ».
 
+## Version 32 (toutes les cartes graphiques, voiture comme l'hoverboard)
+
+Cette version part de la version 31. L'histoire, les textes, les voix et les musiques n'ont pas changé.
+
+- **Voiture** : elle se conduit exactement comme l'hoverboard. Les touches donnent la direction par rapport à la caméra, la vue se tourne en glissant la souris, et la souris n'est plus jamais capturée au volant. Deux différences voulues : gaz lâchés, elle garde son élan ; vers soi, elle freine puis recule.
+- **Cartes graphiques modestes** (puces intégrées Intel ou AMD) : environ un quart de triangles en moins par image, ombres plus simples, réverbères calculés par une formule courte, terrain dessiné en dernier.
+- **« Automatique »** : le jeu mesure ce qui coûte vraiment. Si ce sont les formes, il les simplifie au loin et garde l'image nette, au lieu de baisser la résolution pour rien. Sur une carte modeste, il ne porte plus plus loin que « Performance ».
+- **Décor** : sur un ordinateur rapide, tout le monde est construit derrière l'écran de chargement. Sinon, la construction utilise le temps libre du processeur au lieu de 7 millisecondes fixes par image.
+- **Réglages** : la carte graphique utilisée est écrite sous « Graphismes ».
+
 ## Version 31 (fluidité sur téléphone, voiture)
 
 Cette version part de la version 30. L'histoire, les textes, les voix et les musiques n'ont pas changé.

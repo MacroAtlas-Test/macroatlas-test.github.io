@@ -124,8 +124,8 @@ float mvRelief( vec3 P ) { return 1.; }
 uniform highp sampler2D mvLampesT;
 /* L : direction vers la lampe (monde) ; renvoie couleur × atténuation */
 vec3 mvLampe( float n, vec3 P, out vec3 L ) {
-  int k = int( n + .5 ); ivec2 o = ivec2( ( k & 127 ) * 4, int( mvGrille2.y ) + ( k >> 7 ) ); vec4 a = texelFetch( mvLampesT, o, 0 ), c = texelFetch( mvLampesT, o + ivec2( 1, 0 ), 0 );
-  vec3 d = a.xyz - P; float r2 = dot( d, d ), i2 = 1. / ( a.w * a.w ); L = d * inversesqrt( max( r2, 1e-6 ) ); float f = r2 * i2; if ( f >= 1. ) return vec3( 0. );
+  int k = int( n + .5 ); ivec2 o = ivec2( ( k & 127 ) * 4, int( mvGrille2.y ) + ( k >> 7 ) ); vec4 a = texelFetch( mvLampesT, o, 0 );
+  vec3 d = a.xyz - P; float r2 = dot( d, d ), i2 = 1. / ( a.w * a.w ); L = d * inversesqrt( max( r2, 1e-6 ) ); float f = r2 * i2; if ( f >= 1. ) return vec3( 0. ); vec4 c = texelFetch( mvLampesT, o + ivec2( 1, 0 ), 0 );
   f = 1. - f * f; f = f * f / ( r2 + .25 ); vec4 e = texelFetch( mvLampesT, o + ivec2( 2, 0 ), 0 ); if ( e.w > -1. ) f *= smoothstep( e.w, mix( e.w, 1., .55 ), dot( - L, e.xyz ) );
   return c.rgb * f * mix( 1., mvGrille2.z, c.w );
 }
@@ -173,14 +173,20 @@ directLight.color = mvSoleilC.rgb * mvLumSoleil;
 RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
 /* reflet du soleil : plafond doux, sinon un barreau de quelques pixels vaut mille fois le blanc */ { float mvE = max( reflectedLight.directSpecular.r, max( reflectedLight.directSpecular.g, reflectedLight.directSpecular.b ) ); reflectedLight.directSpecular *= 14. / ( 14. + mvE ); }
 mvPartSoleil = reflectedLight.directDiffuse + reflectedLight.directSpecular;
+#if MV_Q == 1 && defined( STANDARD )
+/* v32 : cartes modestes : le reflet de chaque réverbère par une formule courte ; la nuit, huit lampes par pixel coûtaient plus que tout le reste */
+#define MV_LAMPE_BRDF { float mvNl = dot( geometryNormal, directLight.direction ); if ( mvNl > 0. ) { vec3 mvCl = directLight.color * mvNl, mvH = normalize( directLight.direction + geometryViewDir ); reflectedLight.directDiffuse += mvCl * material.diffuseContribution * RECIPROCAL_PI; float mvA1 = material.roughness * material.roughness, mvA2 = mvA1 * mvA1, mvNh = max( dot( geometryNormal, mvH ), 0. ), mvLh = dot( directLight.direction, mvH ), mvDd1 = mvNh * mvNh * ( mvA2 - 1. ) + 1.; reflectedLight.directSpecular += mvCl * material.specularColorBlended * min( mvA2 / ( PI * mvDd1 * mvDd1 * 4. * max( .1, mvLh * mvLh ) * ( mvA1 + .5 ) ), 60. ); } }
+#else
+#define MV_LAMPE_BRDF RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
+#endif
 #if MV_Q >= 1
 { ivec2 mvO = mvCase( vMvPos ); vec3 mvD;
   #ifdef MV_SANS_LAMPE_DIFFUSE
   vec3 mvDd = reflectedLight.directDiffuse; /* lumière des lampes déjà cuite dans la matière : on n’ajoute que leur reflet */
   #endif
   if ( mvO.x >= 0 ) for ( int i = 0; i < 2; i ++ ) { vec4 n = texelFetch( mvLampesT, mvO + ivec2( i, 0 ), 0 ); if ( n.x < 0. ) break;
-    for ( int j = 0; j < 4; j ++ ) { float k = n[ j ]; if ( k < 0. ) break; directLight.color = mvLampe( k, vMvPos, mvD ); if ( directLight.color.r + directLight.color.g + directLight.color.b > .0015 ) { directLight.direction = normalize( ( viewMatrix * vec4( mvD, 0. ) ).xyz ); RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight ); } } }
-  int nm = int( mvGrille2.w ); for ( int i = 0; i < 4; i ++ ) { if ( i >= nm ) break; directLight.color = mvLampeMob( i, vMvPos, mvD ); if ( directLight.color.r + directLight.color.g + directLight.color.b > .0015 ) { directLight.direction = normalize( ( viewMatrix * vec4( mvD, 0. ) ).xyz ); RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight ); } }
+    for ( int j = 0; j < 4; j ++ ) { float k = n[ j ]; if ( k < 0. ) break; if ( mvGrille2.z < .004 && fract( k ) > .2 ) continue; /* v32 : réverbère éteint le jour : rien à lire */ directLight.color = mvLampe( k, vMvPos, mvD ); if ( directLight.color.r + directLight.color.g + directLight.color.b > .0015 ) { directLight.direction = normalize( ( viewMatrix * vec4( mvD, 0. ) ).xyz ); MV_LAMPE_BRDF } } }
+  int nm = int( mvGrille2.w ); for ( int i = 0; i < 4; i ++ ) { if ( i >= nm ) break; directLight.color = mvLampeMob( i, vMvPos, mvD ); if ( directLight.color.r + directLight.color.g + directLight.color.b > .0015 ) { directLight.direction = normalize( ( viewMatrix * vec4( mvD, 0. ) ).xyz ); MV_LAMPE_BRDF } }
   #ifdef MV_SANS_LAMPE_DIFFUSE
   reflectedLight.directDiffuse = mvDd;
   #endif
@@ -246,9 +252,10 @@ if ( mvFou( gl_FragColor.rgb ) ) gl_FragColor.rgb = vec3( 0. ); gl_FragColor.rgb
   const lampesInit = () => { if (lampes.data) return; const h = LR + PR + Math.ceil(GN * GN * 2 / LW); lampes.h = h; lampes.data = new Float32Array(LW * h * 4); lampes.data.fill(-1, LR * LW * 4); const t = lampes.tex = new T.DataTexture(lampes.data, LW, h, T.RGBAFormat, T.FloatType); t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true; t.name = 'lampes'; };
   const ligne = y => lampes.sale.add(y);
   const ecritLampe = l => { const d = lampes.data, o = (Math.floor(l.n / 128) * LW + (l.n % 128) * 4) * 4, c = l.C, f = l.vivante ? l.force : 0; d[o] = l.x; d[o + 1] = l.y; d[o + 2] = l.z; d[o + 3] = l.rayon; d[o + 4] = c.r * f; d[o + 5] = c.g * f; d[o + 6] = c.b * f; d[o + 7] = l.nuit; if (l.dir) { d[o + 8] = l.dir[0]; d[o + 9] = l.dir[1]; d[o + 10] = l.dir[2]; d[o + 11] = Math.cos(l.angle * PI / 180); } else d[o + 11] = -2; ligne(Math.floor(l.n / 128)); };
-  /* place une lampe dans une case : garde les huit plus fortes */
-  const caseAjoute = (o, l, i, j, x0, z0, c) => { const d = lampes.data, px = clamp(l.x, x0 + i * c, x0 + (i + 1) * c) - l.x, pz = clamp(l.z, z0 + j * c, z0 + (j + 1) * c) - l.z; if (px * px + pz * pz > l.rayon * l.rayon) return; const poids = n => { const q = lampes.liste[n]; if (!q) return 0; const dx = x0 + (i + 0.5) * c - q.x, dz = z0 + (j + 0.5) * c - q.z; return q.force * (1 - Math.min(0.98, Math.hypot(dx, dz) / (q.rayon + c))) / (4 + dx * dx + dz * dz); }; let k = 0; while (k < 8 && d[o + k] >= 0) { if (d[o + k] === l.n) return; k++; } if (k < 8) d[o + k] = l.n; else { let p = 0, pm = 1e9; for (let q = 0; q < 8; q++) { const w = poids(d[o + q]); if (w < pm) { pm = w; p = q; } } if (poids(l.n) > pm) d[o + p] = l.n; } };
-  const X0 = -GN * GC / 2; const pose = (l, enleve) => { const R = l.rayon, i0 = Math.max(0, Math.floor((l.x - R - X0) / GC)), i1 = Math.min(GN - 1, Math.floor((l.x + R - X0) / GC)), j0 = Math.max(0, Math.floor((l.z - R - X0) / GC)), j1 = Math.min(GN - 1, Math.floor((l.z + R - X0) / GC)), d = lampes.data; for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const t = (j * GN + i) * 2, o = ((LR + PR + (t >> 9)) * LW + (t & 511)) * 4; ligne(LR + PR + (t >> 9)); if (enleve) { let k = 0; for (let q = 0; q < 8; q++) if (d[o + q] >= 0 && d[o + q] !== l.n) d[o + k++] = d[o + q]; for (; k < 8; k++) d[o + k] = -1; } else caseAjoute(o, l, i, j, X0, X0, GC); } };
+  /* place une lampe dans une case : garde les huit plus fortes ; v32 : + 0,25 pour une lampe qui ne s’allume que la nuit (le numéro reste la partie entière) */
+  const codeL = l => l.n + (l.nuit >= 1 ? 0.25 : 0);
+  const caseAjoute = (o, l, i, j, x0, z0, c) => { const d = lampes.data, px = clamp(l.x, x0 + i * c, x0 + (i + 1) * c) - l.x, pz = clamp(l.z, z0 + j * c, z0 + (j + 1) * c) - l.z; if (px * px + pz * pz > l.rayon * l.rayon) return; const poids = n => { const q = lampes.liste[Math.floor(n)]; if (!q) return 0; const dx = x0 + (i + 0.5) * c - q.x, dz = z0 + (j + 0.5) * c - q.z; return q.force * (1 - Math.min(0.98, Math.hypot(dx, dz) / (q.rayon + c))) / (4 + dx * dx + dz * dz); }; let k = 0; while (k < 8 && d[o + k] >= 0) { if (Math.floor(d[o + k]) === l.n) return; k++; } if (k < 8) d[o + k] = codeL(l); else { let p = 0, pm = 1e9; for (let q = 0; q < 8; q++) { const w = poids(d[o + q]); if (w < pm) { pm = w; p = q; } } if (poids(l.n) > pm) d[o + p] = codeL(l); } };
+  const X0 = -GN * GC / 2; const pose = (l, enleve) => { const R = l.rayon, i0 = Math.max(0, Math.floor((l.x - R - X0) / GC)), i1 = Math.min(GN - 1, Math.floor((l.x + R - X0) / GC)), j0 = Math.max(0, Math.floor((l.z - R - X0) / GC)), j1 = Math.min(GN - 1, Math.floor((l.z + R - X0) / GC)), d = lampes.data; for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const t = (j * GN + i) * 2, o = ((LR + PR + (t >> 9)) * LW + (t & 511)) * 4; ligne(LR + PR + (t >> 9)); if (enleve) { let k = 0; for (let q = 0; q < 8; q++) if (d[o + q] >= 0 && Math.floor(d[o + q]) !== l.n) d[o + k++] = d[o + q]; for (; k < 8; k++) d[o + k] = -1; } else caseAjoute(o, l, i, j, X0, X0, GC); } };
   /* grille de la pièce montrée : 16 × 16 cases de 3 m */
   const PN = 16, PC = 3, posePiece = k => { lampes.courante = k; const d = lampes.data; d.fill(-1, LR * LW * 4, (LR + PR) * LW * 4); for (const l of lampes.pieces.get(k) || []) for (let j = 0; j < PN; j++) for (let i = 0; i < PN; i++) { const t = (j * PN + i) * 2; caseAjoute(((LR + (t >> 9)) * LW + (t & 511)) * 4, l, i, j, -PN * PC / 2, -PN * PC / 2, PC); } for (let y = LR; y < LR + PR; y++) ligne(y); };
   /* réverbères des rues et des routes (posés par putProp de monde.js) : hauteur, avancée, couleur, force, portée ; W.decor.<nom>.lampe l’emporte */

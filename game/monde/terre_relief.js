@@ -6,7 +6,7 @@
   'use strict';
   const W = window.MVW, T = window.THREE, MVT = window.MVT, { N, STEP, HALF } = W.T, { clamp } = W.U, PI = Math.PI, RL = window.MVT_RELIEF;
   const NIV = 4, PM = 16, K = 1 / RL.k, Y0 = RL.y0; /* 4 niveaux ; carré élémentaire : 16 mailles */
-  const PORTEE = q => q <= 0 ? [85, 210, 560] /* v31 : téléphones : mailles fines moins loin */ : q <= 1 ? [95, 235, 620] : q === 2 ? [180, 430, 1100] : q === 3 ? [260, 620, 1500] : [340, 800, 1900];
+  const PORTEE = q => q <= 0 ? [85, 210, 560] /* v31 : téléphones : mailles fines moins loin */ : q <= 1 ? [80, 200, 520] : q === 2 ? [180, 430, 1100] : q === 3 ? [260, 620, 1500] : [340, 800, 1900];
   /* morceaux de shader communs : hauteur et normale du terrain (eau, herbe, arbres) */
   MVT.GLSL = `uniform highp usampler2D uHaut;
 float mvH(ivec2 p){ p = clamp(p, ivec2(0), ivec2(${N - 1})); return float(texelFetch(uHaut, p, 0).r) * ${K} + (${Y0}.); }
@@ -31,7 +31,7 @@ void mvBloc(out vec3 P){ int e = int(aBloc.z + .5); ivec2 o = ivec2(aBloc.xy + .
 `;
     const mat = MVT.solMat ? MVT.solMat(u) : new T.MeshStandardMaterial({ color: '#7f9a55', roughness: 0.95 }); const avant = mat.onBeforeCompile;
     mat.onBeforeCompile = (s, r) => { Object.assign(s.uniforms, u); s.vertexShader = SOMMET + s.vertexShader.replace('#include <beginnormal_vertex>', 'vec3 objectNormal = vec3(0., 1., 0.);').replace('#include <begin_vertex>', 'vec3 transformed; mvBloc(transformed); vSol = transformed;'); if (avant) avant(s, r); };
-    const gA = geo(MAX), gB = geo(700), me = new T.Mesh(gA, mat); me.receiveShadow = true; me.castShadow = false; me.frustumCulled = false; me.name = 'sol'; me.matrixAutoUpdate = false; grp.add(me);
+    const gA = geo(MAX), gB = geo(700), me = new T.Mesh(gA, mat); me.receiveShadow = true; me.castShadow = false; me.frustumCulled = false; me.name = 'sol'; me.renderOrder = 20; /* v32 : après les villes et les objets : le terrain caché dessous n’est plus calculé pour rien, et sa matière est une des plus lourdes */ me.matrixAutoUpdate = false; grp.add(me);
     /* les mêmes carrés, sans élagage par la caméra, pour les ombres seulement */
     const dep = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }); dep.onBeforeCompile = s => { Object.assign(s.uniforms, u); s.vertexShader = SOMMET + s.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed; mvBloc(transformed);'); };
     const om = new T.Mesh(gB, new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); om.customDepthMaterial = dep; om.castShadow = true; om.frustumCulled = false; om.matrixAutoUpdate = false; om.name = 'sol-ombre'; let nOmbre = 0; const dO = new Float32Array(700), bO = []; om.onBeforeRender = () => { gB.instanceCount = 0; }; om.onBeforeShadow = (rd, o, cam, sh) => { /* v32 : carrés rangés du plus proche au plus loin ; chaque tranche d’ombre ne prend que ceux qui peuvent la toucher */ const R = (sh && sh.right > 0 ? sh.right * 2 : 300) + 150; let n = nOmbre; if (R < 330) { let a = 0, b = nOmbre; while (a < b) { const m = (a + b) >> 1; if (dO[m] < R * R) a = m + 1; else b = m; } n = a; } gB.instanceCount = n; }; grp.add(om);
