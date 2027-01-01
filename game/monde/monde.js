@@ -35,7 +35,7 @@
 
   class World {
     constructor(scene, o = {}) {
-      if (W.couches) W.couches.demarre(); if (W.chargeSols) W.chargeSols(); /* envoi étalé des textures (en attendant que la chaîne d’affichage s’en charge) */ scene.onBeforeRender = r => { if (window.MVA && !(window.MVR && MVR.envoie)) MVA.envoie(r, 3); }; this.scene = scene; this.o = o; this.eco = o.quality === 'eco'; this.cells = []; this.spins = []; this.waters = []; this.jets = []; this.fires = []; this.doors = []; this.state = {}; this.root = new THREE.Group(); scene.add(this.root); this.t = 0; this.hash = new Map(); this.smokes = [];
+      if (W.couches) W.couches.demarre(); if (W.chargeSols) W.chargeSols(); /* envoi étalé des textures (en attendant que la chaîne d’affichage s’en charge) */ scene.onBeforeRender = r => { if (window.MVA && !(window.MVR && MVR.envoie)) MVA.envoie(r, 3); }; this.scene = scene; this.o = o; this.eco = o.quality === 'eco' || !!(window.MVR && MVR.q <= 1) /* v32 : d’après le niveau réel : « Automatique » sur une carte modeste portait plus loin que « Performance », et perdait des images par seconde */; this.cells = []; this.spins = []; this.waters = []; this.jets = []; this.fires = []; this.doors = []; this.state = {}; this.root = new THREE.Group(); scene.add(this.root); this.t = 0; this.hash = new Map(); this.smokes = [];
       this.D1 = this.eco ? 62 : 105; this.D2 = this.eco ? 380 : 640; this.reserves = []; this.villes = []; this.DL = 340; /* au-delà : silhouette de la ville (murs, toits, vitres) */
     }
     /* ---------- collisions : grille spatiale de 8 m ---------- */
