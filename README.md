@@ -10,6 +10,11 @@ Site de révision en français pour **Analyse économique : Macroéconomie** (HE
 
 Aucune connexion Internet ni serveur n'est nécessaire : les formules (MathJax), les graphiques, la 3D et les musiques sont fournis dans le dossier. La progression est enregistrée dans le navigateur ; pour continuer la même partie du jeu sur un autre appareil : pause, « Continuer sur un autre appareil ».
 
+## Version 33 (direction de la voiture)
+
+- **Voiture** : avancer et reculer suivent toujours l'axe de la voiture. Gauche et droite tournent seulement les roues. La souris (ou le pouce droit) change seulement la vue, jamais la direction.
+- Elle tourne moins vite : demi-tour en 2 secondes à 30 km/h, et un appui court corrige à peine.
+
 ## Version 32 (toutes les cartes graphiques, voiture comme l'hoverboard)
 
 Cette version part de la version 31. L'histoire, les textes, les voix et les musiques n'ont pas changé.
